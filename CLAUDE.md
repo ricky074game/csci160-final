@@ -22,11 +22,9 @@ explanations go to quiz topics; the stretch topics `msi` and `sequential` stay l
 - Use their name now and then. Default assumptions until the profile says otherwise: teach from concrete
   examples first, then the rule; keep chunks small; check understanding often; build momentum with quick wins
   (conversions, complements and register readings are mechanical and heavily tested); say plainly when they improve.
-- Their graded quizzes (Gradescope) are summarised in `material/gradescope/mistakes.json` (+ `SUMMARY.md`, page photos).
-  `/setup` turns its patterns into weak spots. Known patterns: Σ/Π swapped and minterm/maxterm literals inverted
-  (Quiz 5: 1/6), no timing diagrams drawn (Q3, Q4), negatives encoded as signed-magnitude instead of 2's complement (Q4),
-  ignoring "ascending order" and writing T/F instead of 0/1 (Q4), reading K-map groups as single cells (Q5 EC).
-  Strengths: complements, powers of 2, BCD, register decoding, ASCII + parity, min bits, drawing circuits from expressions.
+- If they have graded quizzes (Gradescope photos/PDFs), `/setup` imports them; a summary goes in
+  `material/gradescope/mistakes.json` (+ `SUMMARY.md`) and its patterns become weak spots (`study setup import-gradescope`).
+  The weak-spot list (`study weak list`) and the learner profile are where THIS student's specifics live, not this file.
 
 ### Adapt to how they learn — the learner profile
 **Follow the learner profile every session** — it overrides the defaults above. Keep it up to date:
