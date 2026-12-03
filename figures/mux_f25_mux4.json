@@ -1,0 +1,106 @@
+{
+ "kind": "circuit",
+ "caption": "final-f25 Part IV Q1: F(A, B, C) = Σ(1, 3, 4) with a 4x1 MUX",
+ "components": [
+  {
+   "id": "A",
+   "type": "IN",
+   "name": "A",
+   "x": 40,
+   "y": 40
+  },
+  {
+   "id": "B",
+   "type": "IN",
+   "name": "B",
+   "x": 40,
+   "y": 120
+  },
+  {
+   "id": "C",
+   "type": "IN",
+   "name": "C",
+   "x": 40,
+   "y": 200
+  },
+  {
+   "id": "mux",
+   "type": "MUX",
+   "size": 4,
+   "x": 320,
+   "y": 40
+  },
+  {
+   "id": "g1",
+   "type": "NOT",
+   "x": 180,
+   "y": 40
+  },
+  {
+   "id": "k0",
+   "type": "CONST",
+   "value": 0,
+   "x": 40,
+   "y": 280
+  },
+  {
+   "id": "o_F",
+   "type": "OUT",
+   "name": "F",
+   "x": 600,
+   "y": 40
+  }
+ ],
+ "wires": [
+  {
+   "from": "B.out",
+   "to": "mux.s0"
+  },
+  {
+   "from": "A.out",
+   "to": "mux.s1"
+  },
+  {
+   "from": "C.out",
+   "to": "mux.i0"
+  },
+  {
+   "from": "C.out",
+   "to": "mux.i1"
+  },
+  {
+   "from": "C.out",
+   "to": "g1.in"
+  },
+  {
+   "from": "g1.out",
+   "to": "mux.i2"
+  },
+  {
+   "from": "k0.out",
+   "to": "mux.i3"
+  },
+  {
+   "from": "mux.y",
+   "to": "o_F.in"
+  }
+ ],
+ "meta": {
+  "source": "final-f25 Part IV Q1",
+  "answer": {
+   "data": [
+    "C",
+    "C",
+    "C'",
+    "0"
+   ],
+   "steps": [
+    "F(A, B, C) = Σ(1, 3, 4); 4x1 MUX: selects S1=A, S0=B (S1 = A is the MSB select)",
+    "  AB = 00 -> I0 (minterms 0, 1): F = C",
+    "  AB = 01 -> I1 (minterms 2, 3): F = C",
+    "  AB = 10 -> I2 (minterms 4, 5): F = C'",
+    "  AB = 11 -> I3 (minterms 6, 7): F = 0"
+   ]
+  }
+ }
+}

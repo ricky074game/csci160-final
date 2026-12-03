@@ -1,0 +1,190 @@
+{
+ "kind": "circuit",
+ "caption": "Priority encoder with D0 highest priority",
+ "components": [
+  {
+   "id": "D0",
+   "type": "IN",
+   "name": "D0",
+   "x": 0,
+   "y": -10
+  },
+  {
+   "id": "D1",
+   "type": "IN",
+   "name": "D1",
+   "x": 0,
+   "y": 30
+  },
+  {
+   "id": "D2",
+   "type": "IN",
+   "name": "D2",
+   "x": 0,
+   "y": 100
+  },
+  {
+   "id": "D3",
+   "type": "IN",
+   "name": "D3",
+   "x": 0,
+   "y": 140
+  },
+  {
+   "id": "g1",
+   "type": "NOT",
+   "x": 90,
+   "y": -60
+  },
+  {
+   "id": "g2",
+   "type": "NOT",
+   "x": 90,
+   "y": -10
+  },
+  {
+   "id": "g3",
+   "type": "AND",
+   "n": 2,
+   "x": 220,
+   "y": -90
+  },
+  {
+   "id": "o_x",
+   "type": "OUT",
+   "name": "x",
+   "x": 440,
+   "y": -80
+  },
+  {
+   "id": "g4",
+   "type": "AND",
+   "n": 2,
+   "x": 220,
+   "y": -20
+  },
+  {
+   "id": "g5",
+   "type": "NOT",
+   "x": 90,
+   "y": 160
+  },
+  {
+   "id": "g6",
+   "type": "AND",
+   "n": 2,
+   "x": 220,
+   "y": 50
+  },
+  {
+   "id": "g7",
+   "type": "OR",
+   "n": 2,
+   "x": 330,
+   "y": 20
+  },
+  {
+   "id": "o_y",
+   "type": "OUT",
+   "name": "y",
+   "x": 440,
+   "y": 30
+  },
+  {
+   "id": "g8",
+   "type": "OR",
+   "n": 4,
+   "x": 90,
+   "y": 50
+  },
+  {
+   "id": "o_V",
+   "type": "OUT",
+   "name": "V",
+   "x": 440,
+   "y": 100
+  }
+ ],
+ "wires": [
+  {
+   "from": "D0.out",
+   "to": "g1.in"
+  },
+  {
+   "from": "D1.out",
+   "to": "g2.in"
+  },
+  {
+   "from": "g1.out",
+   "to": "g3.in0"
+  },
+  {
+   "from": "g2.out",
+   "to": "g3.in1"
+  },
+  {
+   "from": "g3.out",
+   "to": "o_x.in"
+  },
+  {
+   "from": "g1.out",
+   "to": "g4.in0"
+  },
+  {
+   "from": "D1.out",
+   "to": "g4.in1"
+  },
+  {
+   "from": "D2.out",
+   "to": "g5.in"
+  },
+  {
+   "from": "g1.out",
+   "to": "g6.in0"
+  },
+  {
+   "from": "g5.out",
+   "to": "g6.in1"
+  },
+  {
+   "from": "g4.out",
+   "to": "g7.in0"
+  },
+  {
+   "from": "g6.out",
+   "to": "g7.in1"
+  },
+  {
+   "from": "g7.out",
+   "to": "o_y.in"
+  },
+  {
+   "from": "D0.out",
+   "to": "g8.in0"
+  },
+  {
+   "from": "D1.out",
+   "to": "g8.in1"
+  },
+  {
+   "from": "D2.out",
+   "to": "g8.in2"
+  },
+  {
+   "from": "D3.out",
+   "to": "g8.in3"
+  },
+  {
+   "from": "g8.out",
+   "to": "o_V.in"
+  }
+ ],
+ "meta": {
+  "source": "final-s25 Part III Q2 (textbook Problem 4.29)",
+  "answer": {
+   "x": "D0'D1'",
+   "y": "D0'D1 + D0'D2'",
+   "V": "D0 + D1 + D2 + D3"
+  }
+ }
+}

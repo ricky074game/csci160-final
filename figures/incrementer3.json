@@ -1,0 +1,181 @@
+{
+ "kind": "circuit",
+ "caption": "3-bit incrementer from three half adders",
+ "components": [
+  {
+   "id": "A2",
+   "type": "IN",
+   "name": "A2",
+   "orient": "down",
+   "x": 140,
+   "y": 40
+  },
+  {
+   "id": "A1",
+   "type": "IN",
+   "name": "A1",
+   "orient": "down",
+   "x": 320,
+   "y": 40
+  },
+  {
+   "id": "A0",
+   "type": "IN",
+   "name": "A0",
+   "orient": "down",
+   "x": 500,
+   "y": 40
+  },
+  {
+   "id": "k1",
+   "type": "CONST",
+   "value": 1,
+   "x": 450,
+   "y": 100
+  },
+  {
+   "id": "ha0",
+   "type": "HA",
+   "orient": "down",
+   "x": 460,
+   "y": 140
+  },
+  {
+   "id": "o_S0",
+   "type": "OUT",
+   "name": "S0",
+   "orient": "down",
+   "x": 490,
+   "y": 260
+  },
+  {
+   "id": "ha1",
+   "type": "HA",
+   "orient": "down",
+   "x": 280,
+   "y": 140
+  },
+  {
+   "id": "o_S1",
+   "type": "OUT",
+   "name": "S1",
+   "orient": "down",
+   "x": 310,
+   "y": 260
+  },
+  {
+   "id": "ha2",
+   "type": "HA",
+   "orient": "down",
+   "x": 100,
+   "y": 140
+  },
+  {
+   "id": "o_S2",
+   "type": "OUT",
+   "name": "S2",
+   "orient": "down",
+   "x": 130,
+   "y": 260
+  },
+  {
+   "id": "o_C3",
+   "type": "OUT",
+   "name": "C3",
+   "orient": "down",
+   "x": 40,
+   "y": 260
+  }
+ ],
+ "wires": [
+  {
+   "from": "A0.out",
+   "to": "ha0.a"
+  },
+  {
+   "from": "k1.out",
+   "to": "ha0.b",
+   "points": [
+    [
+     490,
+     110
+    ]
+   ]
+  },
+  {
+   "from": "ha0.s",
+   "to": "o_S0.in"
+  },
+  {
+   "from": "A1.out",
+   "to": "ha1.a"
+  },
+  {
+   "from": "ha0.c",
+   "to": "ha1.b",
+   "points": [
+    [
+     440,
+     180
+    ],
+    [
+     440,
+     110
+    ],
+    [
+     310,
+     110
+    ]
+   ]
+  },
+  {
+   "from": "ha1.s",
+   "to": "o_S1.in"
+  },
+  {
+   "from": "A2.out",
+   "to": "ha2.a"
+  },
+  {
+   "from": "ha1.c",
+   "to": "ha2.b",
+   "points": [
+    [
+     260,
+     180
+    ],
+    [
+     260,
+     110
+    ],
+    [
+     130,
+     110
+    ]
+   ]
+  },
+  {
+   "from": "ha2.s",
+   "to": "o_S2.in"
+  },
+  {
+   "from": "ha2.c",
+   "to": "o_C3.in",
+   "points": [
+    [
+     50,
+     180
+    ]
+   ]
+  }
+ ],
+ "meta": {
+  "source": "final-s25 Part II Q1; final-f25 Part I Q1",
+  "answer": {
+   "S0": "A0'",
+   "S1": "A1 ⊕ A0",
+   "S2": "A2 ⊕ A1A0",
+   "C3": "A2A1A0"
+  }
+ }
+}

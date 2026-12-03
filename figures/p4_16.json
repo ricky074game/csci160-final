@@ -1,0 +1,311 @@
+{
+ "kind": "circuit",
+ "caption": "Mano Fig. P4.16: first stage of a parallel adder (74283)",
+ "components": [
+  {
+   "id": "B0",
+   "type": "IN",
+   "name": "B0",
+   "x": 20,
+   "y": 190
+  },
+  {
+   "id": "A0",
+   "type": "IN",
+   "name": "A0",
+   "x": 20,
+   "y": 280
+  },
+  {
+   "id": "C0",
+   "type": "IN",
+   "name": "C0",
+   "x": 20,
+   "y": 370
+  },
+  {
+   "id": "g1",
+   "type": "NAND",
+   "n": 2,
+   "x": 160,
+   "y": 190
+  },
+  {
+   "id": "g2",
+   "type": "NOR",
+   "n": 2,
+   "x": 160,
+   "y": 260
+  },
+  {
+   "id": "n1",
+   "type": "NOT",
+   "x": 160,
+   "y": 370
+  },
+  {
+   "id": "g3",
+   "type": "AND",
+   "n": 2,
+   "x": 350,
+   "y": 120
+  },
+  {
+   "id": "g4",
+   "type": "AND",
+   "n": 2,
+   "invert": [
+    1
+   ],
+   "x": 350,
+   "y": 200
+  },
+  {
+   "id": "n2",
+   "type": "NOT",
+   "x": 350,
+   "y": 370
+  },
+  {
+   "id": "g5",
+   "type": "NOR",
+   "n": 2,
+   "x": 490,
+   "y": 30
+  },
+  {
+   "id": "g6",
+   "type": "XOR",
+   "n": 2,
+   "x": 490,
+   "y": 210
+  },
+  {
+   "id": "C1",
+   "type": "OUT",
+   "name": "C1",
+   "x": 600,
+   "y": 40
+  },
+  {
+   "id": "S0",
+   "type": "OUT",
+   "name": "S0",
+   "x": 600,
+   "y": 220
+  }
+ ],
+ "wires": [
+  {
+   "from": "B0.out",
+   "to": "g1.in0",
+   "points": [
+    [
+     110,
+     200
+    ]
+   ]
+  },
+  {
+   "from": "A0.out",
+   "to": "g1.in1",
+   "points": [
+    [
+     120,
+     290
+    ],
+    [
+     120,
+     220
+    ]
+   ]
+  },
+  {
+   "from": "B0.out",
+   "to": "g2.in0",
+   "points": [
+    [
+     100,
+     200
+    ],
+    [
+     100,
+     270
+    ]
+   ]
+  },
+  {
+   "from": "A0.out",
+   "to": "g2.in1",
+   "points": [
+    [
+     110,
+     290
+    ]
+   ]
+  },
+  {
+   "from": "C0.out",
+   "to": "n1.in",
+   "points": [
+    [
+     110,
+     380
+    ]
+   ]
+  },
+  {
+   "from": "g1.out",
+   "to": "g3.in0",
+   "points": [
+    [
+     270,
+     210
+    ],
+    [
+     270,
+     130
+    ]
+   ]
+  },
+  {
+   "from": "n1.out",
+   "to": "g3.in1",
+   "points": [
+    [
+     300,
+     380
+    ],
+    [
+     300,
+     150
+    ]
+   ]
+  },
+  {
+   "from": "g1.out",
+   "to": "g4.in0",
+   "points": [
+    [
+     290,
+     210
+    ]
+   ]
+  },
+  {
+   "from": "g2.out",
+   "to": "g4.in1",
+   "points": [
+    [
+     250,
+     280
+    ],
+    [
+     250,
+     230
+    ]
+   ]
+  },
+  {
+   "from": "n1.out",
+   "to": "n2.in",
+   "points": [
+    [
+     280,
+     380
+    ]
+   ]
+  },
+  {
+   "from": "g2.out",
+   "to": "g5.in0",
+   "points": [
+    [
+     250,
+     280
+    ],
+    [
+     250,
+     40
+    ]
+   ]
+  },
+  {
+   "from": "g3.out",
+   "to": "g5.in1",
+   "points": [
+    [
+     450,
+     140
+    ],
+    [
+     450,
+     60
+    ]
+   ]
+  },
+  {
+   "from": "g4.out",
+   "to": "g6.in0",
+   "points": [
+    [
+     450,
+     220
+    ]
+   ]
+  },
+  {
+   "from": "n2.out",
+   "to": "g6.in1",
+   "points": [
+    [
+     460,
+     380
+    ],
+    [
+     460,
+     240
+    ]
+   ]
+  },
+  {
+   "from": "g5.out",
+   "to": "C1.in",
+   "points": [
+    [
+     580,
+     50
+    ]
+   ]
+  },
+  {
+   "from": "g6.out",
+   "to": "S0.in",
+   "points": [
+    [
+     580,
+     230
+    ]
+   ]
+  }
+ ],
+ "meta": {
+  "source": "Mano 5e Fig. P4.16 (Problem 4.16, p.184); final-s25 Part III Q1 (reference sheet) and final-s26 Q1",
+  "note": "g4 is an AND gate with a bubble on its lower input (\"invert\":[1]); the bubble is part of the gate and adds no delay. If a separate inverter were counted for it the answers would be 20 ns and 45 ns.",
+  "answer": {
+   "function": {
+    "S0": "A0 ⊕ B0 ⊕ C0",
+    "C1": "A0B0 + A0C0 + B0C0"
+   },
+   "full_adder": true,
+   "P_G_terminals": "NAND output = G0' = (A0B0)', NOR output = P0' = (A0 + B0)' (with Pi = Ai + Bi); AND with inverted input = G0'P0 = A0 ⊕ B0",
+   "delay_all_gates_5ns": 15,
+   "delay_all_gates_5ns_path": "A0 (or B0) -> NAND -> AND (inverted input) -> XOR -> S0 = 5 + 5 + 5; also C0 -> NOT -> NOT -> XOR -> S0 = 15",
+   "delay_xor20_not5_other10": 40,
+   "delay_xor20_not5_other10_path": "A0 -> NAND (10) -> AND (10) -> XOR (20) -> S0 = 40 ns (C0 -> NOT -> NOT -> XOR = 30; C1 paths = 30)",
+   "final-s26 Q1": "15 ns",
+   "final-s25 Part III Q1": "40 ns"
+  },
+  "labels": "NAND output = G0' = (A0B0)'; NOR output = P0' = (A0 + B0)'; the bubble on the lower input of the middle AND is an inverted input (part of the gate)"
+ }
+}

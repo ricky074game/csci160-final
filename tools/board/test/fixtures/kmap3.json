@@ -1,0 +1,1 @@
+{"kind":"kmap","caption":"F(x,y,z) = Σ(0,2,4,6,7): wraparound","vars":["x","y","z"],"cells":{"0":"1","2":"1","4":"1","6":"1","7":"1"},"groups":[[0,2,4,6],[6,7]],"show_minterm_numbers":true}

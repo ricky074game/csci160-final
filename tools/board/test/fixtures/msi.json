@@ -1,0 +1,9 @@
+{"kind":"circuit","caption":"MSI blocks","components":[
+ {"id":"a","type":"IN","name":"I0"},{"id":"b","type":"IN","name":"I1"},{"id":"c","type":"IN","name":"I2"},{"id":"d","type":"IN","name":"I3"},
+ {"id":"s0","type":"IN","name":"S0"},{"id":"s1","type":"IN","name":"S1"},
+ {"id":"m","type":"MUX","n":4},{"id":"dec","type":"DEC","n":2,"enable":"high"},{"id":"en","type":"IN","name":"E"},
+ {"id":"t","type":"TRI"},{"id":"ff","type":"DFF"},{"id":"clk","type":"IN","name":"CLK"},
+ {"id":"Y","type":"OUT","name":"Y"},{"id":"D0","type":"OUT","name":"D0"},{"id":"D3","type":"OUT","name":"D3"},{"id":"Q","type":"OUT","name":"Q"}],
+ "wires":[{"from":"a.out","to":"m.i0"},{"from":"b.out","to":"m.i1"},{"from":"c.out","to":"m.i2"},{"from":"d.out","to":"m.i3"},{"from":"s0.out","to":"m.s0"},{"from":"s1.out","to":"m.s1"},
+ {"from":"s0.out","to":"dec.a0"},{"from":"s1.out","to":"dec.a1"},{"from":"en.out","to":"dec.en"},{"from":"m.y","to":"t.in"},{"from":"en.out","to":"t.en"},{"from":"t.out","to":"Y.in"},
+ {"from":"dec.d0","to":"D0.in"},{"from":"dec.d3","to":"D3.in"},{"from":"m.y","to":"ff.d"},{"from":"clk.out","to":"ff.clk"},{"from":"ff.q","to":"Q.in"}]}

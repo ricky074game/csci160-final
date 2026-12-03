@@ -1,0 +1,88 @@
+{
+ "kind": "circuit",
+ "caption": "Mano Fig. 4.30(a): 2-to-1-line MUX with three-state gates",
+ "components": [
+  {
+   "id": "A",
+   "type": "IN",
+   "name": "A",
+   "x": 40,
+   "y": 40
+  },
+  {
+   "id": "B",
+   "type": "IN",
+   "name": "B",
+   "x": 40,
+   "y": 140
+  },
+  {
+   "id": "S",
+   "type": "IN",
+   "name": "S",
+   "x": 40,
+   "y": 240
+  },
+  {
+   "id": "ns",
+   "type": "NOT",
+   "x": 120,
+   "y": 200
+  },
+  {
+   "id": "t0",
+   "type": "TRI",
+   "x": 220,
+   "y": 40
+  },
+  {
+   "id": "t1",
+   "type": "TRI",
+   "x": 220,
+   "y": 140
+  },
+  {
+   "id": "o_Y",
+   "type": "OUT",
+   "name": "Y",
+   "x": 380,
+   "y": 80
+  }
+ ],
+ "wires": [
+  {
+   "from": "S.out",
+   "to": "ns.in"
+  },
+  {
+   "from": "A.out",
+   "to": "t0.in"
+  },
+  {
+   "from": "ns.out",
+   "to": "t0.en"
+  },
+  {
+   "from": "B.out",
+   "to": "t1.in"
+  },
+  {
+   "from": "S.out",
+   "to": "t1.en"
+  },
+  {
+   "from": "t0.out",
+   "to": "o_Y.in"
+  },
+  {
+   "from": "t1.out",
+   "to": "o_Y.in"
+  }
+ ],
+ "meta": {
+  "source": "Mano 5e Fig. 4.30(a) (p.163); final-s25 Part VI Q2",
+  "answer": {
+   "Y": "AS' + BS"
+  }
+ }
+}

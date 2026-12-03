@@ -1,0 +1,162 @@
+{
+ "kind": "circuit",
+ "caption": "Mano Fig. 4.30(b): 4-to-1-line MUX with three-state gates",
+ "components": [
+  {
+   "id": "I0",
+   "type": "IN",
+   "name": "I0",
+   "x": 40,
+   "y": 40
+  },
+  {
+   "id": "I1",
+   "type": "IN",
+   "name": "I1",
+   "x": 40,
+   "y": 120
+  },
+  {
+   "id": "I2",
+   "type": "IN",
+   "name": "I2",
+   "x": 40,
+   "y": 200
+  },
+  {
+   "id": "I3",
+   "type": "IN",
+   "name": "I3",
+   "x": 40,
+   "y": 280
+  },
+  {
+   "id": "S1",
+   "type": "IN",
+   "name": "S1",
+   "x": 40,
+   "y": 380
+  },
+  {
+   "id": "S0",
+   "type": "IN",
+   "name": "S0",
+   "x": 40,
+   "y": 440
+  },
+  {
+   "id": "E",
+   "type": "IN",
+   "name": "E",
+   "x": 40,
+   "y": 500
+  },
+  {
+   "id": "dec",
+   "type": "DEC",
+   "n": 2,
+   "enable": "high",
+   "x": 180,
+   "y": 400
+  },
+  {
+   "id": "o_Y",
+   "type": "OUT",
+   "name": "Y",
+   "x": 440,
+   "y": 160
+  },
+  {
+   "id": "t0",
+   "type": "TRI",
+   "x": 300,
+   "y": 40
+  },
+  {
+   "id": "t1",
+   "type": "TRI",
+   "x": 300,
+   "y": 120
+  },
+  {
+   "id": "t2",
+   "type": "TRI",
+   "x": 300,
+   "y": 200
+  },
+  {
+   "id": "t3",
+   "type": "TRI",
+   "x": 300,
+   "y": 280
+  }
+ ],
+ "wires": [
+  {
+   "from": "S0.out",
+   "to": "dec.a0"
+  },
+  {
+   "from": "S1.out",
+   "to": "dec.a1"
+  },
+  {
+   "from": "E.out",
+   "to": "dec.en"
+  },
+  {
+   "from": "I0.out",
+   "to": "t0.in"
+  },
+  {
+   "from": "dec.d0",
+   "to": "t0.en"
+  },
+  {
+   "from": "t0.out",
+   "to": "o_Y.in"
+  },
+  {
+   "from": "I1.out",
+   "to": "t1.in"
+  },
+  {
+   "from": "dec.d1",
+   "to": "t1.en"
+  },
+  {
+   "from": "t1.out",
+   "to": "o_Y.in"
+  },
+  {
+   "from": "I2.out",
+   "to": "t2.in"
+  },
+  {
+   "from": "dec.d2",
+   "to": "t2.en"
+  },
+  {
+   "from": "t2.out",
+   "to": "o_Y.in"
+  },
+  {
+   "from": "I3.out",
+   "to": "t3.in"
+  },
+  {
+   "from": "dec.d3",
+   "to": "t3.en"
+  },
+  {
+   "from": "t3.out",
+   "to": "o_Y.in"
+  }
+ ],
+ "meta": {
+  "source": "Mano 5e Fig. 4.30(b) (p.163); final-s25 Part VI Q3",
+  "answer": {
+   "Y": "E(S1'S0'I0 + S1'S0I1 + S1S0'I2 + S1S0I3)"
+  }
+ }
+}

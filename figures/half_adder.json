@@ -1,0 +1,109 @@
+{
+ "kind": "circuit",
+ "caption": "Mano Fig. 4.5(b): half adder S = x ⊕ y, C = xy",
+ "components": [
+  {
+   "id": "x",
+   "type": "IN",
+   "name": "x",
+   "x": 40,
+   "y": 60
+  },
+  {
+   "id": "y",
+   "type": "IN",
+   "name": "y",
+   "x": 40,
+   "y": 140
+  },
+  {
+   "id": "g1",
+   "type": "XOR",
+   "n": 2,
+   "x": 200,
+   "y": 60
+  },
+  {
+   "id": "g2",
+   "type": "AND",
+   "n": 2,
+   "x": 200,
+   "y": 160
+  },
+  {
+   "id": "o_S",
+   "type": "OUT",
+   "name": "S",
+   "x": 480,
+   "y": 60
+  },
+  {
+   "id": "o_C",
+   "type": "OUT",
+   "name": "C",
+   "x": 480,
+   "y": 160
+  }
+ ],
+ "wires": [
+  {
+   "from": "x.out",
+   "to": "g1.in0"
+  },
+  {
+   "from": "y.out",
+   "to": "g1.in1"
+  },
+  {
+   "from": "x.out",
+   "to": "g2.in0"
+  },
+  {
+   "from": "y.out",
+   "to": "g2.in1"
+  },
+  {
+   "from": "g1.out",
+   "to": "o_S.in"
+  },
+  {
+   "from": "g2.out",
+   "to": "o_C.in"
+  }
+ ],
+ "meta": {
+  "source": "Mano 5e Fig. 4.5(b), Table 4.3 (p.134); Quiz 7; final-s26 Q2",
+  "answer": {
+   "S": "x ⊕ y = x'y + xy'",
+   "C": "xy",
+   "truth_table": {
+    "inputs": [
+     "x",
+     "y"
+    ],
+    "outputs": [
+     "C",
+     "S"
+    ],
+    "rows": [
+     [
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "1"
+     ],
+     [
+      "0",
+      "1"
+     ],
+     [
+      "1",
+      "0"
+     ]
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,123 @@
+{
+ "kind": "circuit",
+ "caption": "Mano Fig. 4.21: full adder with a 3x8 decoder and two OR gates",
+ "components": [
+  {
+   "id": "x",
+   "type": "IN",
+   "name": "x",
+   "x": 40,
+   "y": 40
+  },
+  {
+   "id": "y",
+   "type": "IN",
+   "name": "y",
+   "x": 40,
+   "y": 120
+  },
+  {
+   "id": "z",
+   "type": "IN",
+   "name": "z",
+   "x": 40,
+   "y": 200
+  },
+  {
+   "id": "dec",
+   "type": "DEC",
+   "n": 3,
+   "x": 180,
+   "y": 40
+  },
+  {
+   "id": "g1",
+   "type": "OR",
+   "n": 4,
+   "x": 320,
+   "y": 40
+  },
+  {
+   "id": "o_S",
+   "type": "OUT",
+   "name": "S",
+   "x": 600,
+   "y": 40
+  },
+  {
+   "id": "g2",
+   "type": "OR",
+   "n": 4,
+   "x": 320,
+   "y": 120
+  },
+  {
+   "id": "o_C",
+   "type": "OUT",
+   "name": "C",
+   "x": 600,
+   "y": 120
+  }
+ ],
+ "wires": [
+  {
+   "from": "z.out",
+   "to": "dec.a0"
+  },
+  {
+   "from": "y.out",
+   "to": "dec.a1"
+  },
+  {
+   "from": "x.out",
+   "to": "dec.a2"
+  },
+  {
+   "from": "dec.d1",
+   "to": "g1.in0"
+  },
+  {
+   "from": "dec.d2",
+   "to": "g1.in1"
+  },
+  {
+   "from": "dec.d4",
+   "to": "g1.in2"
+  },
+  {
+   "from": "dec.d7",
+   "to": "g1.in3"
+  },
+  {
+   "from": "g1.out",
+   "to": "o_S.in"
+  },
+  {
+   "from": "dec.d3",
+   "to": "g2.in0"
+  },
+  {
+   "from": "dec.d5",
+   "to": "g2.in1"
+  },
+  {
+   "from": "dec.d6",
+   "to": "g2.in2"
+  },
+  {
+   "from": "dec.d7",
+   "to": "g2.in3"
+  },
+  {
+   "from": "g2.out",
+   "to": "o_C.in"
+  }
+ ],
+ "meta": {
+  "source": "Mano 5e Fig. 4.21 (p.155)",
+  "answer": {
+   "S": "Σ(1,2,4,7)",
+   "C": "Σ(3,5,6,7)"
+  }
+ }
+}

@@ -1,0 +1,930 @@
+{
+  "topic": "sequential",
+  "title": "Stretch: latches, flip-flops, clock edges, state diagrams (Ch 5)",
+  "questions": [
+    {
+      "id": "sequential-001",
+      "type": "knowledge",
+      "points": 2,
+      "difficulty": 3,
+      "source": "final-s25",
+      "tags": [
+        "stretch",
+        "knowledge"
+      ],
+      "prompt": "(Spring 2025 final, Part V.1) What is the difference between a combinational and a sequential circuit?",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Answer",
+          "points": 2,
+          "answer_kind": "text",
+          "config": {
+            "lines": 4
+          },
+          "answer": {
+            "text": "A combinational circuit’s outputs depend only on the **present** inputs (no memory; gates only). A sequential circuit has **storage elements** (latches/flip-flops), so its outputs depend on the present inputs **and the present state**, i.e. on the past sequence of inputs; the state is fed back through the storage elements."
+          },
+          "rubric": "2 = present inputs only vs inputs + stored state/memory (mentions storage elements or feedback); 1 = vague 'has memory'; 0 = otherwise"
+        }
+      ],
+      "answer": "Combinational: outputs = f(present inputs). Sequential: outputs = f(present inputs, present state) — it has memory (flip-flops) and feedback.",
+      "rubric": [
+        "2 = both definitions with the memory/state idea"
+      ]
+    },
+    {
+      "id": "sequential-002",
+      "type": "knowledge",
+      "points": 2,
+      "difficulty": 3,
+      "source": "final-s25",
+      "tags": [
+        "stretch",
+        "latch",
+        "flip-flop"
+      ],
+      "prompt": "(Spring 2025 final, Part V.2) What is the difference between a latch and a flip-flop?",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Answer",
+          "points": 2,
+          "answer_kind": "text",
+          "config": {
+            "lines": 4
+          },
+          "answer": {
+            "text": "Both store one bit. A **latch** is level-sensitive: while its enable (clock) is active its output follows/changes with the inputs (transparent). A **flip-flop** is edge-triggered: it samples its input and changes state only at a clock **edge** (the positive or negative transition), so the output is stable for the rest of the clock cycle."
+          },
+          "rubric": "2 = level-sensitive (transparent while enabled) vs edge-triggered (changes only on the clock transition); 1 = only one side right"
+        }
+      ],
+      "answer": "Latch: level-triggered/transparent. Flip-flop: edge-triggered.",
+      "rubric": [
+        "2 = both"
+      ]
+    },
+    {
+      "id": "sequential-003",
+      "type": "knowledge",
+      "points": 2,
+      "difficulty": 3,
+      "source": "final-s25",
+      "tags": [
+        "stretch",
+        "clock"
+      ],
+      "prompt": "(Spring 2025 final, Part V.3) Draw one clock pulse. Label the positive edge and negative edge transitions on the clock pulse.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Draw the pulse (or describe it) and label both edges.",
+          "points": 2,
+          "answer_kind": "text",
+          "config": {
+            "lines": 4
+          },
+          "answer": {
+            "text": "A pulse goes low → high → low. The rising transition (0 → 1) is the **positive edge**; the falling transition (1 → 0) is the **negative edge**."
+          },
+          "rubric": "1 = pulse drawn; 1 = both edges labelled correctly (positive = rising, negative = falling)"
+        }
+      ],
+      "answer": "See the figure: the positive edge is the 0→1 (rising) transition; the negative edge is the 1→0 (falling) transition.",
+      "rubric": [
+        "2 = pulse + correct labels"
+      ]
+    },
+    {
+      "id": "sequential-004",
+      "type": "knowledge",
+      "points": 1,
+      "difficulty": 3,
+      "source": "final-s25",
+      "tags": [
+        "stretch",
+        "flip-flop",
+        "min-bits"
+      ],
+      "prompt": "(Spring 2025 final, Part V.4) Suppose we have a binary code representing the letters of the alphabet. How many flip-flops are needed to store the code for one letter? (Hint: a flip-flop stores one bit; how many bits are needed to represent a set of 26 distinct values?)",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Number of flip-flops",
+          "points": 1,
+          "answer_kind": "number",
+          "config": {
+            "label": "",
+            "unit": ""
+          },
+          "answer": {
+            "text": "5"
+          },
+          "rubric": "1 = 5 (2⁴ = 16 < 26 ≤ 32 = 2⁵)",
+          "check": {
+            "text_any": [
+              "5"
+            ],
+            "normalize": "spaces"
+          }
+        }
+      ],
+      "answer": "One flip-flop per bit; 26 letters need ⌈log₂ 26⌉ = 5 bits (2⁴ = 16 is too few, 2⁵ = 32 is enough) → 5 flip-flops.",
+      "rubric": [
+        "1 = 5"
+      ]
+    },
+    {
+      "id": "sequential-005",
+      "type": "sequential",
+      "points": 4,
+      "difficulty": 3,
+      "source": "final-s25",
+      "tags": [
+        "stretch",
+        "state-diagram"
+      ],
+      "prompt": "(Spring 2025 final, Extra Credit 2) Determine the state transitions and output sequence that will be generated when an input sequence of 010110111011110 is applied to the circuit and it is initially in the state 00.",
+      "figures": [
+        {
+          "kind": "statediagram",
+          "caption": "Final s25 extra credit: state diagram (= Mano Fig. 5.16, the circuit of Fig. 5.15)",
+          "states": [
+            {
+              "id": "00",
+              "x": 100,
+              "y": 80
+            },
+            {
+              "id": "10",
+              "x": 340,
+              "y": 80
+            },
+            {
+              "id": "01",
+              "x": 100,
+              "y": 320
+            },
+            {
+              "id": "11",
+              "x": 340,
+              "y": 320
+            }
+          ],
+          "transitions": [
+            {
+              "from": "00",
+              "to": "00",
+              "label": "0/0"
+            },
+            {
+              "from": "00",
+              "to": "01",
+              "label": "1/0"
+            },
+            {
+              "from": "01",
+              "to": "00",
+              "label": "0/1"
+            },
+            {
+              "from": "01",
+              "to": "11",
+              "label": "1/0"
+            },
+            {
+              "from": "11",
+              "to": "00",
+              "label": "0/1"
+            },
+            {
+              "from": "11",
+              "to": "10",
+              "label": "1/0"
+            },
+            {
+              "from": "10",
+              "to": "10",
+              "label": "1/0"
+            },
+            {
+              "from": "10",
+              "to": "00",
+              "label": "0/1"
+            }
+          ],
+          "initial": "00"
+        }
+      ],
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "State sequence (the initial state followed by the state after each input bit)",
+          "points": 2,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "00 00 01 00 01 11 00 01 11 10 00 01 11 10 10 00"
+          },
+          "rubric": "2 = every transition right; 1 = one slip that propagates",
+          "check": {
+            "text_any": [
+              "00 00 01 00 01 11 00 01 11 10 00 01 11 10 10 00",
+              "00,00,01,00,01,11,00,01,11,10,00,01,11,10,10,00",
+              "00→00→01→00→01→11→00→01→11→10→00→01→11→10→10→00"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "b",
+          "prompt": "Output sequence (one output bit per input bit)",
+          "points": 2,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "001001000100001"
+          },
+          "rubric": "2 = all outputs right",
+          "check": {
+            "text_any": [
+              "001001000100001",
+              "0,0,1,0,0,1,0,0,0,1,0,0,0,0,1"
+            ],
+            "normalize": "spaces"
+          }
+        }
+      ],
+      "answer": "Follow the arrow labelled input/output from the current state for each input bit:\n\n| step | state | input | next state | output |\n|---|---|---|---|---|\n| 1 | 00 | 0 | 00 | 0 |\n| 2 | 00 | 1 | 01 | 0 |\n| 3 | 01 | 0 | 00 | 1 |\n| 4 | 00 | 1 | 01 | 0 |\n| 5 | 01 | 1 | 11 | 0 |\n| 6 | 11 | 0 | 00 | 1 |\n| 7 | 00 | 1 | 01 | 0 |\n| 8 | 01 | 1 | 11 | 0 |\n| 9 | 11 | 1 | 10 | 0 |\n| 10 | 10 | 0 | 00 | 1 |\n| 11 | 00 | 1 | 01 | 0 |\n| 12 | 01 | 1 | 11 | 0 |\n| 13 | 11 | 1 | 10 | 0 |\n| 14 | 10 | 1 | 10 | 0 |\n| 15 | 10 | 0 | 00 | 1 |\n\nStates: 00 00 01 00 01 11 00 01 11 10 00 01 11 10 10 00\n\nOutputs: 001001000100001",
+      "rubric": [
+        "2 points states, 2 points outputs",
+        "a label x/y means input x, output y on that transition"
+      ]
+    },
+    {
+      "id": "sequential-006",
+      "type": "sequential",
+      "points": 4,
+      "difficulty": 2,
+      "source": "generated",
+      "tags": [
+        "state-diagram"
+      ],
+      "prompt": "Using the same state diagram, determine the state sequence and the output sequence for the input sequence 1101001110, starting in state 00.",
+      "figures": [
+        {
+          "kind": "statediagram",
+          "caption": "Final s25 extra credit: state diagram (= Mano Fig. 5.16, the circuit of Fig. 5.15)",
+          "states": [
+            {
+              "id": "00",
+              "x": 100,
+              "y": 80
+            },
+            {
+              "id": "10",
+              "x": 340,
+              "y": 80
+            },
+            {
+              "id": "01",
+              "x": 100,
+              "y": 320
+            },
+            {
+              "id": "11",
+              "x": 340,
+              "y": 320
+            }
+          ],
+          "transitions": [
+            {
+              "from": "00",
+              "to": "00",
+              "label": "0/0"
+            },
+            {
+              "from": "00",
+              "to": "01",
+              "label": "1/0"
+            },
+            {
+              "from": "01",
+              "to": "00",
+              "label": "0/1"
+            },
+            {
+              "from": "01",
+              "to": "11",
+              "label": "1/0"
+            },
+            {
+              "from": "11",
+              "to": "00",
+              "label": "0/1"
+            },
+            {
+              "from": "11",
+              "to": "10",
+              "label": "1/0"
+            },
+            {
+              "from": "10",
+              "to": "10",
+              "label": "1/0"
+            },
+            {
+              "from": "10",
+              "to": "00",
+              "label": "0/1"
+            }
+          ],
+          "initial": "00"
+        }
+      ],
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "State sequence (the initial state followed by the state after each input bit)",
+          "points": 2,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "00 01 11 00 01 00 00 01 11 10 00"
+          },
+          "rubric": "2 = every transition right; 1 = one slip that propagates",
+          "check": {
+            "text_any": [
+              "00 01 11 00 01 00 00 01 11 10 00",
+              "00,01,11,00,01,00,00,01,11,10,00",
+              "00→01→11→00→01→00→00→01→11→10→00"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "b",
+          "prompt": "Output sequence (one output bit per input bit)",
+          "points": 2,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "0010100001"
+          },
+          "rubric": "2 = all outputs right",
+          "check": {
+            "text_any": [
+              "0010100001",
+              "0,0,1,0,1,0,0,0,0,1"
+            ],
+            "normalize": "spaces"
+          }
+        }
+      ],
+      "answer": "Follow the arrow labelled input/output from the current state for each input bit:\n\n| step | state | input | next state | output |\n|---|---|---|---|---|\n| 1 | 00 | 1 | 01 | 0 |\n| 2 | 01 | 1 | 11 | 0 |\n| 3 | 11 | 0 | 00 | 1 |\n| 4 | 00 | 1 | 01 | 0 |\n| 5 | 01 | 0 | 00 | 1 |\n| 6 | 00 | 0 | 00 | 0 |\n| 7 | 00 | 1 | 01 | 0 |\n| 8 | 01 | 1 | 11 | 0 |\n| 9 | 11 | 1 | 10 | 0 |\n| 10 | 10 | 0 | 00 | 1 |\n\nStates: 00 01 11 00 01 00 00 01 11 10 00\n\nOutputs: 0010100001",
+      "rubric": [
+        "2 points states, 2 points outputs",
+        "a label x/y means input x, output y on that transition"
+      ]
+    },
+    {
+      "id": "sequential-007",
+      "type": "sequential",
+      "points": 4,
+      "difficulty": 2,
+      "source": "generated",
+      "tags": [
+        "state-diagram"
+      ],
+      "prompt": "For the state diagram below (labels input/output), determine the state sequence and output sequence for the input 1011010110 starting in state 00.",
+      "figures": [
+        {
+          "kind": "statediagram",
+          "states": [
+            {
+              "id": "00"
+            },
+            {
+              "id": "01"
+            },
+            {
+              "id": "10"
+            },
+            {
+              "id": "11"
+            }
+          ],
+          "transitions": [
+            {
+              "from": "00",
+              "to": "00",
+              "label": "0/0"
+            },
+            {
+              "from": "00",
+              "to": "01",
+              "label": "1/0"
+            },
+            {
+              "from": "01",
+              "to": "10",
+              "label": "0/0"
+            },
+            {
+              "from": "01",
+              "to": "01",
+              "label": "1/0"
+            },
+            {
+              "from": "10",
+              "to": "00",
+              "label": "0/0"
+            },
+            {
+              "from": "10",
+              "to": "11",
+              "label": "1/1"
+            },
+            {
+              "from": "11",
+              "to": "10",
+              "label": "0/0"
+            },
+            {
+              "from": "11",
+              "to": "01",
+              "label": "1/0"
+            }
+          ],
+          "initial": "00",
+          "caption": "Mealy machine (labels input/output)"
+        }
+      ],
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "State sequence (the initial state followed by the state after each input bit)",
+          "points": 2,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "00 01 10 11 01 10 11 10 11 01 10"
+          },
+          "rubric": "2 = every transition right; 1 = one slip that propagates",
+          "check": {
+            "text_any": [
+              "00 01 10 11 01 10 11 10 11 01 10",
+              "00,01,10,11,01,10,11,10,11,01,10",
+              "00→01→10→11→01→10→11→10→11→01→10"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "b",
+          "prompt": "Output sequence (one output bit per input bit)",
+          "points": 2,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "0010010100"
+          },
+          "rubric": "2 = all outputs right",
+          "check": {
+            "text_any": [
+              "0010010100",
+              "0,0,1,0,0,1,0,1,0,0"
+            ],
+            "normalize": "spaces"
+          }
+        }
+      ],
+      "answer": "Follow the arrow labelled input/output from the current state for each input bit:\n\n| step | state | input | next state | output |\n|---|---|---|---|---|\n| 1 | 00 | 1 | 01 | 0 |\n| 2 | 01 | 0 | 10 | 0 |\n| 3 | 10 | 1 | 11 | 1 |\n| 4 | 11 | 1 | 01 | 0 |\n| 5 | 01 | 0 | 10 | 0 |\n| 6 | 10 | 1 | 11 | 1 |\n| 7 | 11 | 0 | 10 | 0 |\n| 8 | 10 | 1 | 11 | 1 |\n| 9 | 11 | 1 | 01 | 0 |\n| 10 | 01 | 0 | 10 | 0 |\n\nStates: 00 01 10 11 01 10 11 10 11 01 10\n\nOutputs: 0010010100",
+      "rubric": [
+        "2 points states, 2 points outputs",
+        "a label x/y means input x, output y on that transition"
+      ]
+    },
+    {
+      "id": "sequential-008",
+      "type": "sequential",
+      "points": 2,
+      "difficulty": 2,
+      "source": "generated",
+      "tags": [
+        "flip-flop",
+        "characteristic"
+      ],
+      "prompt": "D flip-flop: give the characteristic table (Q(t+1) for each D) and the characteristic equation.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Characteristic table (inputs D, Q = present state; output Qn = next state)",
+          "points": 1,
+          "answer_kind": "truthtable",
+          "config": {
+            "inputs": [
+              "D",
+              "Q"
+            ],
+            "outputs": [
+              "Qn"
+            ],
+            "editable_headers": false,
+            "dontcare": false
+          },
+          "answer": {
+            "inputs": [
+              "D",
+              "Q"
+            ],
+            "outputs": [
+              "Qn"
+            ],
+            "rows": [
+              [
+                "0"
+              ],
+              [
+                "0"
+              ],
+              [
+                "1"
+              ],
+              [
+                "1"
+              ]
+            ]
+          },
+          "check": {
+            "rows": {
+              "Qn": [
+                0,
+                0,
+                1,
+                1
+              ]
+            }
+          },
+          "rubric": "1 = all rows correct and listed in ascending order (000 first); 0 = any wrong row or wrong order"
+        },
+        {
+          "id": "b",
+          "prompt": "Q(t+1) =",
+          "points": 1,
+          "answer_kind": "expr",
+          "config": {
+            "vars": [
+              "D",
+              "Q"
+            ],
+            "label": "Q(t+1) ="
+          },
+          "answer": {
+            "text": "D"
+          },
+          "check": {
+            "equiv": "D",
+            "vars": [
+              "D",
+              "Q"
+            ]
+          },
+          "rubric": "1 = correct simplified expression; 0 = otherwise"
+        }
+      ],
+      "answer": "A D flip-flop copies D at the clock edge: Q(t+1) = D (the present state does not matter).",
+      "rubric": [
+        "1 point each"
+      ]
+    },
+    {
+      "id": "sequential-009",
+      "type": "sequential",
+      "points": 2,
+      "difficulty": 2,
+      "source": "generated",
+      "tags": [
+        "flip-flop",
+        "characteristic"
+      ],
+      "prompt": "JK flip-flop: give the characteristic table and the characteristic equation (Mano Table 5.1).",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Characteristic table (J, K, Q ascending; Qn = next state)",
+          "points": 1,
+          "answer_kind": "truthtable",
+          "config": {
+            "inputs": [
+              "J",
+              "K",
+              "Q"
+            ],
+            "outputs": [
+              "Qn"
+            ],
+            "editable_headers": false,
+            "dontcare": false
+          },
+          "answer": {
+            "inputs": [
+              "J",
+              "K",
+              "Q"
+            ],
+            "outputs": [
+              "Qn"
+            ],
+            "rows": [
+              [
+                "0"
+              ],
+              [
+                "1"
+              ],
+              [
+                "0"
+              ],
+              [
+                "0"
+              ],
+              [
+                "1"
+              ],
+              [
+                "1"
+              ],
+              [
+                "1"
+              ],
+              [
+                "0"
+              ]
+            ]
+          },
+          "check": {
+            "rows": {
+              "Qn": [
+                0,
+                1,
+                0,
+                0,
+                1,
+                1,
+                1,
+                0
+              ]
+            }
+          },
+          "rubric": "1 = all rows correct and listed in ascending order (000 first); 0 = any wrong row or wrong order"
+        },
+        {
+          "id": "b",
+          "prompt": "Q(t+1) =",
+          "points": 1,
+          "answer_kind": "expr",
+          "config": {
+            "vars": [
+              "J",
+              "K",
+              "Q"
+            ],
+            "label": "Q(t+1) ="
+          },
+          "answer": {
+            "text": "JQ' + K'Q"
+          },
+          "check": {
+            "equiv": "JQ' + K'Q",
+            "vars": [
+              "J",
+              "K",
+              "Q"
+            ],
+            "form": "sop"
+          },
+          "rubric": "1 = correct simplified expression; 0 = otherwise"
+        }
+      ],
+      "answer": "JK = 00 no change, 01 reset (0), 10 set (1), 11 complement. Q(t+1) = JQ′ + K′Q.",
+      "rubric": [
+        "1 point each"
+      ]
+    },
+    {
+      "id": "sequential-010",
+      "type": "sequential",
+      "points": 2,
+      "difficulty": 2,
+      "source": "generated",
+      "tags": [
+        "flip-flop",
+        "characteristic"
+      ],
+      "prompt": "T flip-flop: give the characteristic table and the characteristic equation.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Characteristic table (T, Q ascending; Qn = next state)",
+          "points": 1,
+          "answer_kind": "truthtable",
+          "config": {
+            "inputs": [
+              "T",
+              "Q"
+            ],
+            "outputs": [
+              "Qn"
+            ],
+            "editable_headers": false,
+            "dontcare": false
+          },
+          "answer": {
+            "inputs": [
+              "T",
+              "Q"
+            ],
+            "outputs": [
+              "Qn"
+            ],
+            "rows": [
+              [
+                "0"
+              ],
+              [
+                "1"
+              ],
+              [
+                "1"
+              ],
+              [
+                "0"
+              ]
+            ]
+          },
+          "check": {
+            "rows": {
+              "Qn": [
+                0,
+                1,
+                1,
+                0
+              ]
+            }
+          },
+          "rubric": "1 = all rows correct and listed in ascending order (000 first); 0 = any wrong row or wrong order"
+        },
+        {
+          "id": "b",
+          "prompt": "Q(t+1) =",
+          "points": 1,
+          "answer_kind": "expr",
+          "config": {
+            "vars": [
+              "T",
+              "Q"
+            ],
+            "label": "Q(t+1) ="
+          },
+          "answer": {
+            "text": "(T ⊕ Q)"
+          },
+          "check": {
+            "equiv": "(T ⊕ Q)",
+            "vars": [
+              "T",
+              "Q"
+            ]
+          },
+          "rubric": "1 = correct simplified expression; 0 = otherwise"
+        }
+      ],
+      "answer": "T = 0 keeps the state, T = 1 toggles it: Q(t+1) = T ⊕ Q = TQ′ + T′Q.",
+      "rubric": [
+        "1 point each"
+      ]
+    },
+    {
+      "id": "sequential-011",
+      "type": "timing",
+      "points": 2,
+      "difficulty": 2,
+      "source": "generated",
+      "tags": [
+        "flip-flop",
+        "timing",
+        "clock"
+      ],
+      "prompt": "A positive-edge-triggered D flip-flop starts with Q = 0. CLK and D are shown (one value per time slot). Q takes the value that D has at each rising edge (a slot where CLK goes 0 → 1) and holds it until the next rising edge. Draw Q.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Draw Q",
+          "points": 2,
+          "answer_kind": "timing",
+          "config": {
+            "signals": [
+              {
+                "name": "CLK",
+                "wave": "01010101",
+                "given": true
+              },
+              {
+                "name": "D",
+                "wave": "01101100",
+                "given": true
+              },
+              {
+                "name": "Q",
+                "given": false
+              }
+            ],
+            "slots": 8,
+            "labels": [
+              "t0",
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6",
+              "t7"
+            ]
+          },
+          "answer": {
+            "signals": [
+              {
+                "name": "CLK",
+                "wave": "01010101"
+              },
+              {
+                "name": "D",
+                "wave": "01101100"
+              },
+              {
+                "name": "Q",
+                "wave": "01100110"
+              }
+            ]
+          },
+          "check": {
+            "timing": {
+              "signals": {
+                "Q": "01100110"
+              }
+            }
+          },
+          "rubric": "2 = Q changes only at rising edges and copies D there; 1 = one slot wrong; 0 = Q follows D like a latch"
+        }
+      ],
+      "answer": "Rising edges at t1, t3, t5, t7 where D = 1, 0, 1, 0. Q = 01100110 (starts 0, then changes only at those edges).",
+      "rubric": [
+        "2 = edge-triggered behaviour"
+      ]
+    },
+    {
+      "id": "sequential-012",
+      "type": "knowledge",
+      "points": 2,
+      "difficulty": 2,
+      "source": "generated",
+      "tags": [
+        "latch"
+      ],
+      "prompt": "SR latch built from two cross-coupled NOR gates (Mano Fig. 5.3): what do the inputs S = 1, R = 0; S = 0, R = 1; S = 0, R = 0; and S = 1, R = 1 do?",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Answer",
+          "points": 2,
+          "answer_kind": "text",
+          "config": {
+            "lines": 4
+          },
+          "answer": {
+            "text": "S = 1, R = 0: set (Q = 1). S = 0, R = 1: reset (Q = 0). S = 0, R = 0: no change (holds the stored bit). S = 1, R = 1: forbidden/undefined — both outputs go to 0 (Q = Q′ = 0), and the next state is unpredictable when the inputs return to 00."
+          },
+          "rubric": "2 = all four cases incl. the forbidden 11 state; 1 = three right"
+        }
+      ],
+      "answer": "Set, reset, hold, forbidden (both outputs 0).",
+      "rubric": [
+        "2 = all four"
+      ]
+    }
+  ]
+}

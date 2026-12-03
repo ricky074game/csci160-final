@@ -1,0 +1,101 @@
+{
+ "kind": "circuit",
+ "caption": "Full adder from two half-adder blocks and an OR gate",
+ "components": [
+  {
+   "id": "x",
+   "type": "IN",
+   "name": "x",
+   "x": 40,
+   "y": 60
+  },
+  {
+   "id": "y",
+   "type": "IN",
+   "name": "y",
+   "x": 40,
+   "y": 140
+  },
+  {
+   "id": "z",
+   "type": "IN",
+   "name": "z",
+   "x": 40,
+   "y": 220
+  },
+  {
+   "id": "ha1",
+   "type": "HA",
+   "x": 160,
+   "y": 80
+  },
+  {
+   "id": "ha2",
+   "type": "HA",
+   "x": 300,
+   "y": 140
+  },
+  {
+   "id": "g1",
+   "type": "OR",
+   "n": 2,
+   "x": 440,
+   "y": 220
+  },
+  {
+   "id": "o_S",
+   "type": "OUT",
+   "name": "S",
+   "x": 560,
+   "y": 140
+  },
+  {
+   "id": "o_C",
+   "type": "OUT",
+   "name": "C",
+   "x": 560,
+   "y": 220
+  }
+ ],
+ "wires": [
+  {
+   "from": "x.out",
+   "to": "ha1.a"
+  },
+  {
+   "from": "y.out",
+   "to": "ha1.b"
+  },
+  {
+   "from": "ha1.s",
+   "to": "ha2.a"
+  },
+  {
+   "from": "z.out",
+   "to": "ha2.b"
+  },
+  {
+   "from": "ha2.c",
+   "to": "g1.in0"
+  },
+  {
+   "from": "ha1.c",
+   "to": "g1.in1"
+  },
+  {
+   "from": "ha2.s",
+   "to": "o_S.in"
+  },
+  {
+   "from": "g1.out",
+   "to": "o_C.in"
+  }
+ ],
+ "meta": {
+  "source": "Mano 5e Fig. 4.8 in block form; Quiz 7",
+  "answer": {
+   "S": "(x ⊕ y) ⊕ z",
+   "C": "(x ⊕ y)z + xy"
+  }
+ }
+}

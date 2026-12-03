@@ -1,0 +1,296 @@
+{
+ "kind": "circuit",
+ "caption": "Mano Fig. 4.7: full adder in sum-of-products form",
+ "components": [
+  {
+   "id": "x",
+   "type": "IN",
+   "name": "x",
+   "x": 40,
+   "y": 60
+  },
+  {
+   "id": "y",
+   "type": "IN",
+   "name": "y",
+   "x": 40,
+   "y": 140
+  },
+  {
+   "id": "z",
+   "type": "IN",
+   "name": "z",
+   "x": 40,
+   "y": 220
+  },
+  {
+   "id": "g1",
+   "type": "NOT",
+   "x": 120,
+   "y": 20
+  },
+  {
+   "id": "g2",
+   "type": "NOT",
+   "x": 120,
+   "y": 100
+  },
+  {
+   "id": "g3",
+   "type": "NOT",
+   "x": 120,
+   "y": 180
+  },
+  {
+   "id": "g4",
+   "type": "AND",
+   "n": 3,
+   "x": 240,
+   "y": 20
+  },
+  {
+   "id": "g5",
+   "type": "AND",
+   "n": 3,
+   "x": 240,
+   "y": 100
+  },
+  {
+   "id": "g6",
+   "type": "AND",
+   "n": 3,
+   "x": 240,
+   "y": 180
+  },
+  {
+   "id": "g7",
+   "type": "AND",
+   "n": 3,
+   "x": 240,
+   "y": 260
+  },
+  {
+   "id": "g8",
+   "type": "OR",
+   "n": 4,
+   "x": 380,
+   "y": 140
+  },
+  {
+   "id": "g9",
+   "type": "AND",
+   "n": 2,
+   "x": 240,
+   "y": 360
+  },
+  {
+   "id": "g10",
+   "type": "AND",
+   "n": 2,
+   "x": 240,
+   "y": 440
+  },
+  {
+   "id": "g11",
+   "type": "AND",
+   "n": 2,
+   "x": 240,
+   "y": 520
+  },
+  {
+   "id": "g12",
+   "type": "OR",
+   "n": 3,
+   "x": 380,
+   "y": 440
+  },
+  {
+   "id": "o_S",
+   "type": "OUT",
+   "name": "S",
+   "x": 520,
+   "y": 140
+  },
+  {
+   "id": "o_C",
+   "type": "OUT",
+   "name": "C",
+   "x": 520,
+   "y": 440
+  }
+ ],
+ "wires": [
+  {
+   "from": "x.out",
+   "to": "g1.in"
+  },
+  {
+   "from": "y.out",
+   "to": "g2.in"
+  },
+  {
+   "from": "z.out",
+   "to": "g3.in"
+  },
+  {
+   "from": "g1.out",
+   "to": "g4.in0"
+  },
+  {
+   "from": "g2.out",
+   "to": "g4.in1"
+  },
+  {
+   "from": "z.out",
+   "to": "g4.in2"
+  },
+  {
+   "from": "g1.out",
+   "to": "g5.in0"
+  },
+  {
+   "from": "y.out",
+   "to": "g5.in1"
+  },
+  {
+   "from": "g3.out",
+   "to": "g5.in2"
+  },
+  {
+   "from": "x.out",
+   "to": "g6.in0"
+  },
+  {
+   "from": "g2.out",
+   "to": "g6.in1"
+  },
+  {
+   "from": "g3.out",
+   "to": "g6.in2"
+  },
+  {
+   "from": "x.out",
+   "to": "g7.in0"
+  },
+  {
+   "from": "y.out",
+   "to": "g7.in1"
+  },
+  {
+   "from": "z.out",
+   "to": "g7.in2"
+  },
+  {
+   "from": "g4.out",
+   "to": "g8.in0"
+  },
+  {
+   "from": "g5.out",
+   "to": "g8.in1"
+  },
+  {
+   "from": "g6.out",
+   "to": "g8.in2"
+  },
+  {
+   "from": "g7.out",
+   "to": "g8.in3"
+  },
+  {
+   "from": "x.out",
+   "to": "g9.in0"
+  },
+  {
+   "from": "y.out",
+   "to": "g9.in1"
+  },
+  {
+   "from": "x.out",
+   "to": "g10.in0"
+  },
+  {
+   "from": "z.out",
+   "to": "g10.in1"
+  },
+  {
+   "from": "y.out",
+   "to": "g11.in0"
+  },
+  {
+   "from": "z.out",
+   "to": "g11.in1"
+  },
+  {
+   "from": "g9.out",
+   "to": "g12.in0"
+  },
+  {
+   "from": "g10.out",
+   "to": "g12.in1"
+  },
+  {
+   "from": "g11.out",
+   "to": "g12.in2"
+  },
+  {
+   "from": "g8.out",
+   "to": "o_S.in"
+  },
+  {
+   "from": "g12.out",
+   "to": "o_C.in"
+  }
+ ],
+ "meta": {
+  "source": "Mano 5e Fig. 4.7, Table 4.4 (p.135); Quiz 7; final-s26 Q2",
+  "answer": {
+   "S": "x'y'z + x'yz' + xy'z' + xyz = Σ(1,2,4,7)",
+   "C": "xy + xz + yz = Σ(3,5,6,7)",
+   "truth_table": {
+    "inputs": [
+     "x",
+     "y",
+     "z"
+    ],
+    "outputs": [
+     "C",
+     "S"
+    ],
+    "rows": [
+     [
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "1"
+     ],
+     [
+      "0",
+      "1"
+     ],
+     [
+      "1",
+      "0"
+     ],
+     [
+      "0",
+      "1"
+     ],
+     [
+      "1",
+      "0"
+     ],
+     [
+      "1",
+      "0"
+     ],
+     [
+      "1",
+      "1"
+     ]
+    ]
+   }
+  }
+ }
+}

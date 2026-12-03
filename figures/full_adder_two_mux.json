@@ -1,0 +1,154 @@
+{
+ "kind": "circuit",
+ "caption": "Full adder with two 4x1 multiplexers",
+ "components": [
+  {
+   "id": "x",
+   "type": "IN",
+   "name": "x",
+   "x": 0,
+   "y": 220
+  },
+  {
+   "id": "y",
+   "type": "IN",
+   "name": "y",
+   "x": 0,
+   "y": 250
+  },
+  {
+   "id": "z",
+   "type": "IN",
+   "name": "z",
+   "x": 0,
+   "y": 30
+  },
+  {
+   "id": "nz",
+   "type": "NOT",
+   "x": 80,
+   "y": -10
+  },
+  {
+   "id": "k0",
+   "type": "CONST",
+   "value": 0,
+   "x": 0,
+   "y": 70
+  },
+  {
+   "id": "k1",
+   "type": "CONST",
+   "value": 1,
+   "x": 0,
+   "y": 120
+  },
+  {
+   "id": "muxS",
+   "type": "MUX",
+   "size": 4,
+   "x": 210,
+   "y": -50
+  },
+  {
+   "id": "o_S",
+   "type": "OUT",
+   "name": "S",
+   "x": 330,
+   "y": 0
+  },
+  {
+   "id": "muxC",
+   "type": "MUX",
+   "size": 4,
+   "x": 80,
+   "y": 50
+  },
+  {
+   "id": "o_C",
+   "type": "OUT",
+   "name": "C",
+   "x": 330,
+   "y": 110
+  }
+ ],
+ "wires": [
+  {
+   "from": "z.out",
+   "to": "nz.in"
+  },
+  {
+   "from": "x.out",
+   "to": "muxS.s1"
+  },
+  {
+   "from": "y.out",
+   "to": "muxS.s0"
+  },
+  {
+   "from": "z.out",
+   "to": "muxS.i0"
+  },
+  {
+   "from": "nz.out",
+   "to": "muxS.i1"
+  },
+  {
+   "from": "nz.out",
+   "to": "muxS.i2"
+  },
+  {
+   "from": "z.out",
+   "to": "muxS.i3"
+  },
+  {
+   "from": "muxS.y",
+   "to": "o_S.in"
+  },
+  {
+   "from": "x.out",
+   "to": "muxC.s1"
+  },
+  {
+   "from": "y.out",
+   "to": "muxC.s0"
+  },
+  {
+   "from": "k0.out",
+   "to": "muxC.i0"
+  },
+  {
+   "from": "z.out",
+   "to": "muxC.i1"
+  },
+  {
+   "from": "z.out",
+   "to": "muxC.i2"
+  },
+  {
+   "from": "k1.out",
+   "to": "muxC.i3"
+  },
+  {
+   "from": "muxC.y",
+   "to": "o_C.in"
+  }
+ ],
+ "meta": {
+  "source": "final-f25 Part IV Q3; final-s25 Part IV Q1",
+  "answer": {
+   "S data (xy=00..11)": [
+    "z",
+    "z'",
+    "z'",
+    "z"
+   ],
+   "C data": [
+    "0",
+    "z",
+    "z",
+    "1"
+   ]
+  }
+ }
+}

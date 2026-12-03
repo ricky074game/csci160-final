@@ -1,0 +1,56 @@
+{
+ "kind": "circuit",
+ "caption": "Mano Fig. 4.2: logic diagram for analysis example",
+ "components": [
+  {"id": "a1", "type": "IN", "name": "A", "x": 40, "y": 40},
+  {"id": "b1", "type": "IN", "name": "B", "x": 40, "y": 60},
+  {"id": "c1", "type": "IN", "name": "C", "x": 40, "y": 80},
+  {"id": "a2", "type": "IN", "name": "A", "x": 40, "y": 120},
+  {"id": "b2", "type": "IN", "name": "B", "x": 40, "y": 140},
+  {"id": "c2", "type": "IN", "name": "C", "x": 40, "y": 160},
+  {"id": "a3", "type": "IN", "name": "A", "x": 40, "y": 240},
+  {"id": "b3", "type": "IN", "name": "B", "x": 40, "y": 280},
+  {"id": "a4", "type": "IN", "name": "A", "x": 40, "y": 320},
+  {"id": "c4", "type": "IN", "name": "C", "x": 40, "y": 360},
+  {"id": "b5", "type": "IN", "name": "B", "x": 40, "y": 400},
+  {"id": "c5", "type": "IN", "name": "C", "x": 40, "y": 440},
+  {"id": "gT2", "type": "AND", "n": 3, "label": "T2", "x": 140, "y": 60},
+  {"id": "gT1", "type": "OR", "n": 3, "label": "T1", "x": 140, "y": 140},
+  {"id": "gAB", "type": "AND", "n": 2, "x": 140, "y": 260},
+  {"id": "gAC", "type": "AND", "n": 2, "x": 140, "y": 340},
+  {"id": "gBC", "type": "AND", "n": 2, "x": 140, "y": 420},
+  {"id": "gF2", "type": "OR", "n": 3, "x": 280, "y": 340},
+  {"id": "nF2", "type": "NOT", "label": "F2'", "x": 360, "y": 220},
+  {"id": "gT3", "type": "AND", "n": 2, "label": "T3", "x": 480, "y": 200},
+  {"id": "gF1", "type": "OR", "n": 2, "x": 600, "y": 80},
+  {"id": "F1", "type": "OUT", "name": "F1", "x": 720, "y": 80},
+  {"id": "F2", "type": "OUT", "name": "F2", "x": 720, "y": 340}
+ ],
+ "wires": [
+  {"from": "a1.out", "to": "gT2.in0"}, {"from": "b1.out", "to": "gT2.in1"}, {"from": "c1.out", "to": "gT2.in2"},
+  {"from": "a2.out", "to": "gT1.in0"}, {"from": "b2.out", "to": "gT1.in1"}, {"from": "c2.out", "to": "gT1.in2"},
+  {"from": "a3.out", "to": "gAB.in0"}, {"from": "b3.out", "to": "gAB.in1"},
+  {"from": "a4.out", "to": "gAC.in0"}, {"from": "c4.out", "to": "gAC.in1"},
+  {"from": "b5.out", "to": "gBC.in0"}, {"from": "c5.out", "to": "gBC.in1"},
+  {"from": "gAB.out", "to": "gF2.in0"}, {"from": "gAC.out", "to": "gF2.in1"}, {"from": "gBC.out", "to": "gF2.in2"},
+  {"from": "gF2.out", "to": "nF2.in"},
+  {"from": "nF2.out", "to": "gT3.in0"}, {"from": "gT1.out", "to": "gT3.in1"},
+  {"from": "gT3.out", "to": "gF1.in0"}, {"from": "gT2.out", "to": "gF1.in1"},
+  {"from": "gF1.out", "to": "F1.in"},
+  {"from": "gF2.out", "to": "F2.in"}
+ ],
+ "notes": [
+  {"text": "T2", "x": 190, "y": 50}, {"text": "T1", "x": 190, "y": 130},
+  {"text": "F'2", "x": 380, "y": 240}, {"text": "T3", "x": 530, "y": 220}
+ ],
+ "meta": {
+  "source": "Mano 5e Fig. 4.2 (Section 4.3 Analysis Procedure, p.128); final-s25 Part I Q1",
+  "answer": {
+   "T1": "A + B + C", "T2": "ABC", "F2": "AB + AC + BC", "T3": "F2'T1",
+   "F1": "T3 + T2 = F2'T1 + ABC = (AB + AC + BC)'(A + B + C) + ABC = A'BC' + A'B'C + AB'C' + ABC",
+   "F1_minterms": [1, 2, 4, 7], "F2_minterms": [3, 5, 6, 7],
+   "meaning": "full adder: F1 = sum S, F2 = carry C (Table 4.1)",
+   "truth_table_rows_columns_7_inputs_5_outputs": "128 rows, 12 columns (2^7 rows; 7 input + 5 output columns)"
+  }
+ }
+}

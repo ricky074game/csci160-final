@@ -1,0 +1,155 @@
+{
+ "kind": "circuit",
+ "caption": "Mano Fig. 4.23: four-input priority encoder (D3 highest)",
+ "components": [
+  {
+   "id": "D0",
+   "type": "IN",
+   "name": "D0",
+   "x": 0,
+   "y": -60
+  },
+  {
+   "id": "D1",
+   "type": "IN",
+   "name": "D1",
+   "x": 0,
+   "y": -20
+  },
+  {
+   "id": "D2",
+   "type": "IN",
+   "name": "D2",
+   "x": 0,
+   "y": 60
+  },
+  {
+   "id": "D3",
+   "type": "IN",
+   "name": "D3",
+   "x": 0,
+   "y": 110
+  },
+  {
+   "id": "g1",
+   "type": "OR",
+   "n": 2,
+   "x": 90,
+   "y": 110
+  },
+  {
+   "id": "o_x",
+   "type": "OUT",
+   "name": "x",
+   "x": 440,
+   "y": 120
+  },
+  {
+   "id": "g2",
+   "type": "NOT",
+   "x": 90,
+   "y": 60
+  },
+  {
+   "id": "g3",
+   "type": "AND",
+   "n": 2,
+   "x": 220,
+   "y": -10
+  },
+  {
+   "id": "g4",
+   "type": "OR",
+   "n": 2,
+   "x": 330,
+   "y": 70
+  },
+  {
+   "id": "o_y",
+   "type": "OUT",
+   "name": "y",
+   "x": 440,
+   "y": 80
+  },
+  {
+   "id": "g5",
+   "type": "OR",
+   "n": 4,
+   "x": 90,
+   "y": -50
+  },
+  {
+   "id": "o_V",
+   "type": "OUT",
+   "name": "V",
+   "x": 440,
+   "y": -40
+  }
+ ],
+ "wires": [
+  {
+   "from": "D2.out",
+   "to": "g1.in0"
+  },
+  {
+   "from": "D3.out",
+   "to": "g1.in1"
+  },
+  {
+   "from": "g1.out",
+   "to": "o_x.in"
+  },
+  {
+   "from": "D2.out",
+   "to": "g2.in"
+  },
+  {
+   "from": "D1.out",
+   "to": "g3.in0"
+  },
+  {
+   "from": "g2.out",
+   "to": "g3.in1"
+  },
+  {
+   "from": "g3.out",
+   "to": "g4.in0"
+  },
+  {
+   "from": "D3.out",
+   "to": "g4.in1"
+  },
+  {
+   "from": "g4.out",
+   "to": "o_y.in"
+  },
+  {
+   "from": "D0.out",
+   "to": "g5.in0"
+  },
+  {
+   "from": "D1.out",
+   "to": "g5.in1"
+  },
+  {
+   "from": "D2.out",
+   "to": "g5.in2"
+  },
+  {
+   "from": "D3.out",
+   "to": "g5.in3"
+  },
+  {
+   "from": "g5.out",
+   "to": "o_V.in"
+  }
+ ],
+ "meta": {
+  "source": "Mano 5e Table 4.8, Fig. 4.22-4.23 (p.157)",
+  "answer": {
+   "x": "D2 + D3",
+   "y": "D1D2' + D3",
+   "V": "D0 + D1 + D2 + D3"
+  }
+ }
+}

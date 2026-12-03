@@ -1,0 +1,7 @@
+{"kind":"circuit","caption":"Full adder (auto-layout)","components":[
+ {"id":"x","type":"IN","name":"x"},{"id":"y","type":"IN","name":"y"},{"id":"z","type":"IN","name":"z"},
+ {"id":"g1","type":"XOR"},{"id":"g2","type":"XOR"},{"id":"g3","type":"AND"},{"id":"g4","type":"AND"},{"id":"g5","type":"OR"},
+ {"id":"S","type":"OUT","name":"S"},{"id":"C","type":"OUT","name":"C"}],
+ "wires":[{"from":"x.out","to":"g1.in0"},{"from":"y.out","to":"g1.in1"},{"from":"g1.out","to":"g2.in0"},{"from":"z.out","to":"g2.in1"},
+ {"from":"x.out","to":"g3.in0"},{"from":"y.out","to":"g3.in1"},{"from":"g1.out","to":"g4.in0"},{"from":"z.out","to":"g4.in1"},
+ {"from":"g3.out","to":"g5.in0"},{"from":"g4.out","to":"g5.in1"},{"from":"g2.out","to":"S.in"},{"from":"g5.out","to":"C.in"}]}

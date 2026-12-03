@@ -1,0 +1,5913 @@
+{
+  "topic": "boolean",
+  "title": "Boolean algebra, gates, truth tables, logic diagrams, timing diagrams (Ch 2)",
+  "questions": [
+    {
+      "id": "boolean-001",
+      "type": "timing",
+      "points": 1,
+      "difficulty": 1,
+      "source": "quiz3",
+      "tags": [
+        "timing"
+      ],
+      "prompt": "Use a timing diagram showing the signals of the output for all possible input combinations. Enter input combinations in ascending order.",
+      "figures": [
+        {
+          "kind": "circuit",
+          "components": [
+            {
+              "id": "x",
+              "type": "IN",
+              "name": "x",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "y",
+              "type": "IN",
+              "name": "y",
+              "x": 0,
+              "y": 40
+            },
+            {
+              "id": "n1",
+              "type": "NOT",
+              "x": 80,
+              "y": 40
+            },
+            {
+              "id": "g1",
+              "type": "OR",
+              "n": 2,
+              "x": 170,
+              "y": 10
+            },
+            {
+              "id": "A",
+              "type": "OUT",
+              "name": "A",
+              "x": 280,
+              "y": 20
+            }
+          ],
+          "wires": [
+            {
+              "from": "y.out",
+              "to": "n1.in"
+            },
+            {
+              "from": "n1.out",
+              "to": "g1.in1"
+            },
+            {
+              "from": "x.out",
+              "to": "g1.in0"
+            },
+            {
+              "from": "g1.out",
+              "to": "A.in"
+            }
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Draw the timing diagram: the inputs x, y in ascending order (00 first) and the output A.",
+          "points": 1,
+          "answer_kind": "timing",
+          "config": {
+            "signals": [
+              {
+                "name": "x",
+                "wave": "0011",
+                "given": true
+              },
+              {
+                "name": "y",
+                "wave": "0101",
+                "given": true
+              },
+              {
+                "name": "A",
+                "given": false
+              }
+            ],
+            "slots": 4,
+            "labels": [
+              "00",
+              "01",
+              "10",
+              "11"
+            ]
+          },
+          "answer": {
+            "signals": [
+              {
+                "name": "x",
+                "wave": "0011"
+              },
+              {
+                "name": "y",
+                "wave": "0101"
+              },
+              {
+                "name": "A",
+                "wave": "1011"
+              }
+            ]
+          },
+          "check": {
+            "timing": {
+              "signals": {
+                "A": "1011"
+              }
+            }
+          },
+          "rubric": "1 = every input drawn in ascending order (00 first) and each output wave correct in every slot; 0 = any wrong slot, inputs not ascending, or a value list instead of waveforms"
+        }
+      ],
+      "answer": "Slots in ascending order 00, 01, 10, 11. Inputs: x = 0011; y = 0101. Evaluate the circuit in each slot: A = x + y' → 1011. Draw each signal as a square wave (high = 1, low = 0) under the same time slots.",
+      "rubric": [
+        "1 = all input waves drawn in ascending order and every output slot right",
+        "0 = output values listed as a table instead of waveforms (the quiz gave 0 for that)",
+        "0 = inputs not in ascending order"
+      ]
+    },
+    {
+      "id": "boolean-002",
+      "type": "timing",
+      "points": 1,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "timing",
+        "weak-spot"
+      ],
+      "prompt": "Use a timing diagram showing the signals of the output for all possible input combinations. Enter input combinations in ascending order.",
+      "figures": [
+        {
+          "kind": "circuit",
+          "components": [
+            {
+              "id": "x",
+              "type": "IN",
+              "name": "x"
+            },
+            {
+              "id": "y",
+              "type": "IN",
+              "name": "y"
+            },
+            {
+              "id": "g1",
+              "type": "NOT"
+            },
+            {
+              "id": "g2",
+              "type": "AND",
+              "n": 2
+            },
+            {
+              "id": "outA",
+              "type": "OUT",
+              "name": "A"
+            }
+          ],
+          "wires": [
+            {
+              "from": "x.out",
+              "to": "g1.in"
+            },
+            {
+              "from": "g1.out",
+              "to": "g2.in0"
+            },
+            {
+              "from": "y.out",
+              "to": "g2.in1"
+            },
+            {
+              "from": "g2.out",
+              "to": "outA.in"
+            }
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Draw the timing diagram: the inputs x, y in ascending order (00 first) and the output A.",
+          "points": 1,
+          "answer_kind": "timing",
+          "config": {
+            "signals": [
+              {
+                "name": "x",
+                "wave": "0011",
+                "given": true
+              },
+              {
+                "name": "y",
+                "wave": "0101",
+                "given": true
+              },
+              {
+                "name": "A",
+                "given": false
+              }
+            ],
+            "slots": 4,
+            "labels": [
+              "00",
+              "01",
+              "10",
+              "11"
+            ]
+          },
+          "answer": {
+            "signals": [
+              {
+                "name": "x",
+                "wave": "0011"
+              },
+              {
+                "name": "y",
+                "wave": "0101"
+              },
+              {
+                "name": "A",
+                "wave": "0100"
+              }
+            ]
+          },
+          "check": {
+            "timing": {
+              "signals": {
+                "A": "0100"
+              }
+            }
+          },
+          "rubric": "1 = every input drawn in ascending order (00 first) and each output wave correct in every slot; 0 = any wrong slot, inputs not ascending, or a value list instead of waveforms"
+        }
+      ],
+      "answer": "Slots in ascending order 00, 01, 10, 11. Inputs: x = 0011; y = 0101. Evaluate the circuit in each slot: A = x'y → 0100. Draw each signal as a square wave (high = 1, low = 0) under the same time slots.",
+      "rubric": [
+        "1 = all input waves drawn in ascending order and every output slot right",
+        "0 = output values listed as a table instead of waveforms (the quiz gave 0 for that)",
+        "0 = inputs not in ascending order"
+      ]
+    },
+    {
+      "id": "boolean-003",
+      "type": "timing",
+      "points": 1,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "timing",
+        "weak-spot"
+      ],
+      "prompt": "Use a timing diagram showing the signals of the output for all possible input combinations. Enter input combinations in ascending order.",
+      "figures": [
+        {
+          "kind": "circuit",
+          "components": [
+            {
+              "id": "x",
+              "type": "IN",
+              "name": "x"
+            },
+            {
+              "id": "y",
+              "type": "IN",
+              "name": "y"
+            },
+            {
+              "id": "g1",
+              "type": "OR",
+              "n": 2
+            },
+            {
+              "id": "g2",
+              "type": "NOT"
+            },
+            {
+              "id": "outA",
+              "type": "OUT",
+              "name": "A"
+            }
+          ],
+          "wires": [
+            {
+              "from": "x.out",
+              "to": "g1.in0"
+            },
+            {
+              "from": "y.out",
+              "to": "g1.in1"
+            },
+            {
+              "from": "g1.out",
+              "to": "g2.in"
+            },
+            {
+              "from": "g2.out",
+              "to": "outA.in"
+            }
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Draw the timing diagram: the inputs x, y in ascending order (00 first) and the output A.",
+          "points": 1,
+          "answer_kind": "timing",
+          "config": {
+            "signals": [
+              {
+                "name": "x",
+                "wave": "0011",
+                "given": true
+              },
+              {
+                "name": "y",
+                "wave": "0101",
+                "given": true
+              },
+              {
+                "name": "A",
+                "given": false
+              }
+            ],
+            "slots": 4,
+            "labels": [
+              "00",
+              "01",
+              "10",
+              "11"
+            ]
+          },
+          "answer": {
+            "signals": [
+              {
+                "name": "x",
+                "wave": "0011"
+              },
+              {
+                "name": "y",
+                "wave": "0101"
+              },
+              {
+                "name": "A",
+                "wave": "1000"
+              }
+            ]
+          },
+          "check": {
+            "timing": {
+              "signals": {
+                "A": "1000"
+              }
+            }
+          },
+          "rubric": "1 = every input drawn in ascending order (00 first) and each output wave correct in every slot; 0 = any wrong slot, inputs not ascending, or a value list instead of waveforms"
+        }
+      ],
+      "answer": "Slots in ascending order 00, 01, 10, 11. Inputs: x = 0011; y = 0101. Evaluate the circuit in each slot: A = (x + y)' → 1000. Draw each signal as a square wave (high = 1, low = 0) under the same time slots.",
+      "rubric": [
+        "1 = all input waves drawn in ascending order and every output slot right",
+        "0 = output values listed as a table instead of waveforms (the quiz gave 0 for that)",
+        "0 = inputs not in ascending order"
+      ]
+    },
+    {
+      "id": "boolean-004",
+      "type": "timing",
+      "points": 1,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "timing",
+        "weak-spot"
+      ],
+      "prompt": "Use a timing diagram showing the signals of the output for all possible input combinations. Enter input combinations in ascending order.",
+      "figures": [
+        {
+          "kind": "circuit",
+          "components": [
+            {
+              "id": "x",
+              "type": "IN",
+              "name": "x"
+            },
+            {
+              "id": "y",
+              "type": "IN",
+              "name": "y"
+            },
+            {
+              "id": "g1",
+              "type": "XOR",
+              "n": 2
+            },
+            {
+              "id": "outA",
+              "type": "OUT",
+              "name": "A"
+            }
+          ],
+          "wires": [
+            {
+              "from": "x.out",
+              "to": "g1.in0"
+            },
+            {
+              "from": "y.out",
+              "to": "g1.in1"
+            },
+            {
+              "from": "g1.out",
+              "to": "outA.in"
+            }
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Draw the timing diagram: the inputs x, y in ascending order (00 first) and the output A.",
+          "points": 1,
+          "answer_kind": "timing",
+          "config": {
+            "signals": [
+              {
+                "name": "x",
+                "wave": "0011",
+                "given": true
+              },
+              {
+                "name": "y",
+                "wave": "0101",
+                "given": true
+              },
+              {
+                "name": "A",
+                "given": false
+              }
+            ],
+            "slots": 4,
+            "labels": [
+              "00",
+              "01",
+              "10",
+              "11"
+            ]
+          },
+          "answer": {
+            "signals": [
+              {
+                "name": "x",
+                "wave": "0011"
+              },
+              {
+                "name": "y",
+                "wave": "0101"
+              },
+              {
+                "name": "A",
+                "wave": "0110"
+              }
+            ]
+          },
+          "check": {
+            "timing": {
+              "signals": {
+                "A": "0110"
+              }
+            }
+          },
+          "rubric": "1 = every input drawn in ascending order (00 first) and each output wave correct in every slot; 0 = any wrong slot, inputs not ascending, or a value list instead of waveforms"
+        }
+      ],
+      "answer": "Slots in ascending order 00, 01, 10, 11. Inputs: x = 0011; y = 0101. Evaluate the circuit in each slot: A = (x ⊕ y) → 0110. Draw each signal as a square wave (high = 1, low = 0) under the same time slots.",
+      "rubric": [
+        "1 = all input waves drawn in ascending order and every output slot right",
+        "0 = output values listed as a table instead of waveforms (the quiz gave 0 for that)",
+        "0 = inputs not in ascending order"
+      ]
+    },
+    {
+      "id": "boolean-005",
+      "type": "timing",
+      "points": 1,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "timing",
+        "weak-spot"
+      ],
+      "prompt": "Use a timing diagram showing the signals of the output for all possible input combinations. Enter input combinations in ascending order.",
+      "figures": [
+        {
+          "kind": "circuit",
+          "components": [
+            {
+              "id": "x",
+              "type": "IN",
+              "name": "x"
+            },
+            {
+              "id": "y",
+              "type": "IN",
+              "name": "y"
+            },
+            {
+              "id": "g1",
+              "type": "AND",
+              "n": 2
+            },
+            {
+              "id": "g2",
+              "type": "NOT"
+            },
+            {
+              "id": "outA",
+              "type": "OUT",
+              "name": "A"
+            }
+          ],
+          "wires": [
+            {
+              "from": "x.out",
+              "to": "g1.in0"
+            },
+            {
+              "from": "y.out",
+              "to": "g1.in1"
+            },
+            {
+              "from": "g1.out",
+              "to": "g2.in"
+            },
+            {
+              "from": "g2.out",
+              "to": "outA.in"
+            }
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Draw the timing diagram: the inputs x, y in ascending order (00 first) and the output A.",
+          "points": 1,
+          "answer_kind": "timing",
+          "config": {
+            "signals": [
+              {
+                "name": "x",
+                "wave": "0011",
+                "given": true
+              },
+              {
+                "name": "y",
+                "wave": "0101",
+                "given": true
+              },
+              {
+                "name": "A",
+                "given": false
+              }
+            ],
+            "slots": 4,
+            "labels": [
+              "00",
+              "01",
+              "10",
+              "11"
+            ]
+          },
+          "answer": {
+            "signals": [
+              {
+                "name": "x",
+                "wave": "0011"
+              },
+              {
+                "name": "y",
+                "wave": "0101"
+              },
+              {
+                "name": "A",
+                "wave": "1110"
+              }
+            ]
+          },
+          "check": {
+            "timing": {
+              "signals": {
+                "A": "1110"
+              }
+            }
+          },
+          "rubric": "1 = every input drawn in ascending order (00 first) and each output wave correct in every slot; 0 = any wrong slot, inputs not ascending, or a value list instead of waveforms"
+        }
+      ],
+      "answer": "Slots in ascending order 00, 01, 10, 11. Inputs: x = 0011; y = 0101. Evaluate the circuit in each slot: A = (xy)' → 1110. Draw each signal as a square wave (high = 1, low = 0) under the same time slots.",
+      "rubric": [
+        "1 = all input waves drawn in ascending order and every output slot right",
+        "0 = output values listed as a table instead of waveforms (the quiz gave 0 for that)",
+        "0 = inputs not in ascending order"
+      ]
+    },
+    {
+      "id": "boolean-006",
+      "type": "timing",
+      "points": 1,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "timing",
+        "weak-spot"
+      ],
+      "prompt": "Use a timing diagram showing the signals of the output for all possible input combinations. Enter input combinations in ascending order.",
+      "figures": [
+        {
+          "kind": "circuit",
+          "components": [
+            {
+              "id": "x",
+              "type": "IN",
+              "name": "x"
+            },
+            {
+              "id": "y",
+              "type": "IN",
+              "name": "y"
+            },
+            {
+              "id": "z",
+              "type": "IN",
+              "name": "z"
+            },
+            {
+              "id": "g1",
+              "type": "AND",
+              "n": 2
+            },
+            {
+              "id": "g2",
+              "type": "NOT"
+            },
+            {
+              "id": "g3",
+              "type": "OR",
+              "n": 2
+            },
+            {
+              "id": "outF",
+              "type": "OUT",
+              "name": "F"
+            }
+          ],
+          "wires": [
+            {
+              "from": "x.out",
+              "to": "g1.in0"
+            },
+            {
+              "from": "y.out",
+              "to": "g1.in1"
+            },
+            {
+              "from": "z.out",
+              "to": "g2.in"
+            },
+            {
+              "from": "g1.out",
+              "to": "g3.in0"
+            },
+            {
+              "from": "g2.out",
+              "to": "g3.in1"
+            },
+            {
+              "from": "g3.out",
+              "to": "outF.in"
+            }
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Draw the timing diagram: the inputs x, y, z in ascending order (000 first) and the output F.",
+          "points": 1,
+          "answer_kind": "timing",
+          "config": {
+            "signals": [
+              {
+                "name": "x",
+                "wave": "00001111",
+                "given": true
+              },
+              {
+                "name": "y",
+                "wave": "00110011",
+                "given": true
+              },
+              {
+                "name": "z",
+                "wave": "01010101",
+                "given": true
+              },
+              {
+                "name": "F",
+                "given": false
+              }
+            ],
+            "slots": 8,
+            "labels": [
+              "000",
+              "001",
+              "010",
+              "011",
+              "100",
+              "101",
+              "110",
+              "111"
+            ]
+          },
+          "answer": {
+            "signals": [
+              {
+                "name": "x",
+                "wave": "00001111"
+              },
+              {
+                "name": "y",
+                "wave": "00110011"
+              },
+              {
+                "name": "z",
+                "wave": "01010101"
+              },
+              {
+                "name": "F",
+                "wave": "10101011"
+              }
+            ]
+          },
+          "check": {
+            "timing": {
+              "signals": {
+                "F": "10101011"
+              }
+            }
+          },
+          "rubric": "1 = every input drawn in ascending order (000 first) and each output wave correct in every slot; 0 = any wrong slot, inputs not ascending, or a value list instead of waveforms"
+        }
+      ],
+      "answer": "Slots in ascending order 000, 001, 010, 011, 100, 101, 110, 111. Inputs: x = 00001111; y = 00110011; z = 01010101. Evaluate the circuit in each slot: F = xy + z' → 10101011. Draw each signal as a square wave (high = 1, low = 0) under the same time slots.",
+      "rubric": [
+        "1 = all input waves drawn in ascending order and every output slot right",
+        "0 = output values listed as a table instead of waveforms (the quiz gave 0 for that)",
+        "0 = inputs not in ascending order"
+      ]
+    },
+    {
+      "id": "boolean-007",
+      "type": "timing",
+      "points": 1,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "timing",
+        "weak-spot"
+      ],
+      "prompt": "Use a timing diagram showing the signals of the output for all possible input combinations. Enter input combinations in ascending order.",
+      "figures": [
+        {
+          "kind": "circuit",
+          "components": [
+            {
+              "id": "x",
+              "type": "IN",
+              "name": "x"
+            },
+            {
+              "id": "y",
+              "type": "IN",
+              "name": "y"
+            },
+            {
+              "id": "z",
+              "type": "IN",
+              "name": "z"
+            },
+            {
+              "id": "g1",
+              "type": "OR",
+              "n": 2
+            },
+            {
+              "id": "g2",
+              "type": "NOT"
+            },
+            {
+              "id": "g3",
+              "type": "AND",
+              "n": 2
+            },
+            {
+              "id": "outF",
+              "type": "OUT",
+              "name": "F"
+            }
+          ],
+          "wires": [
+            {
+              "from": "x.out",
+              "to": "g1.in0"
+            },
+            {
+              "from": "y.out",
+              "to": "g1.in1"
+            },
+            {
+              "from": "z.out",
+              "to": "g2.in"
+            },
+            {
+              "from": "g1.out",
+              "to": "g3.in0"
+            },
+            {
+              "from": "g2.out",
+              "to": "g3.in1"
+            },
+            {
+              "from": "g3.out",
+              "to": "outF.in"
+            }
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Draw the timing diagram: the inputs x, y, z in ascending order (000 first) and the output F.",
+          "points": 1,
+          "answer_kind": "timing",
+          "config": {
+            "signals": [
+              {
+                "name": "x",
+                "wave": "00001111",
+                "given": true
+              },
+              {
+                "name": "y",
+                "wave": "00110011",
+                "given": true
+              },
+              {
+                "name": "z",
+                "wave": "01010101",
+                "given": true
+              },
+              {
+                "name": "F",
+                "given": false
+              }
+            ],
+            "slots": 8,
+            "labels": [
+              "000",
+              "001",
+              "010",
+              "011",
+              "100",
+              "101",
+              "110",
+              "111"
+            ]
+          },
+          "answer": {
+            "signals": [
+              {
+                "name": "x",
+                "wave": "00001111"
+              },
+              {
+                "name": "y",
+                "wave": "00110011"
+              },
+              {
+                "name": "z",
+                "wave": "01010101"
+              },
+              {
+                "name": "F",
+                "wave": "00101010"
+              }
+            ]
+          },
+          "check": {
+            "timing": {
+              "signals": {
+                "F": "00101010"
+              }
+            }
+          },
+          "rubric": "1 = every input drawn in ascending order (000 first) and each output wave correct in every slot; 0 = any wrong slot, inputs not ascending, or a value list instead of waveforms"
+        }
+      ],
+      "answer": "Slots in ascending order 000, 001, 010, 011, 100, 101, 110, 111. Inputs: x = 00001111; y = 00110011; z = 01010101. Evaluate the circuit in each slot: F = (x + y)z' → 00101010. Draw each signal as a square wave (high = 1, low = 0) under the same time slots.",
+      "rubric": [
+        "1 = all input waves drawn in ascending order and every output slot right",
+        "0 = output values listed as a table instead of waveforms (the quiz gave 0 for that)",
+        "0 = inputs not in ascending order"
+      ]
+    },
+    {
+      "id": "boolean-008",
+      "type": "timing",
+      "points": 1,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "timing",
+        "weak-spot"
+      ],
+      "prompt": "Use a timing diagram showing the signals of the output for all possible input combinations. Enter input combinations in ascending order.",
+      "figures": [
+        {
+          "kind": "circuit",
+          "components": [
+            {
+              "id": "a",
+              "type": "IN",
+              "name": "a"
+            },
+            {
+              "id": "b",
+              "type": "IN",
+              "name": "b"
+            },
+            {
+              "id": "c",
+              "type": "IN",
+              "name": "c"
+            },
+            {
+              "id": "g1",
+              "type": "AND",
+              "n": 2
+            },
+            {
+              "id": "g2",
+              "type": "NOT"
+            },
+            {
+              "id": "g3",
+              "type": "OR",
+              "n": 2
+            },
+            {
+              "id": "outf",
+              "type": "OUT",
+              "name": "f"
+            },
+            {
+              "id": "g4",
+              "type": "OR",
+              "n": 2
+            },
+            {
+              "id": "g5",
+              "type": "AND",
+              "n": 2
+            },
+            {
+              "id": "outg",
+              "type": "OUT",
+              "name": "g"
+            }
+          ],
+          "wires": [
+            {
+              "from": "a.out",
+              "to": "g1.in0"
+            },
+            {
+              "from": "b.out",
+              "to": "g1.in1"
+            },
+            {
+              "from": "c.out",
+              "to": "g2.in"
+            },
+            {
+              "from": "g1.out",
+              "to": "g3.in0"
+            },
+            {
+              "from": "g2.out",
+              "to": "g3.in1"
+            },
+            {
+              "from": "g3.out",
+              "to": "outf.in"
+            },
+            {
+              "from": "a.out",
+              "to": "g4.in0"
+            },
+            {
+              "from": "b.out",
+              "to": "g4.in1"
+            },
+            {
+              "from": "g4.out",
+              "to": "g5.in0"
+            },
+            {
+              "from": "c.out",
+              "to": "g5.in1"
+            },
+            {
+              "from": "g5.out",
+              "to": "outg.in"
+            }
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Draw the timing diagram: the inputs a, b, c in ascending order (000 first) and the outputs f, g.",
+          "points": 1,
+          "answer_kind": "timing",
+          "config": {
+            "signals": [
+              {
+                "name": "a",
+                "wave": "00001111",
+                "given": true
+              },
+              {
+                "name": "b",
+                "wave": "00110011",
+                "given": true
+              },
+              {
+                "name": "c",
+                "wave": "01010101",
+                "given": true
+              },
+              {
+                "name": "f",
+                "given": false
+              },
+              {
+                "name": "g",
+                "given": false
+              }
+            ],
+            "slots": 8,
+            "labels": [
+              "000",
+              "001",
+              "010",
+              "011",
+              "100",
+              "101",
+              "110",
+              "111"
+            ]
+          },
+          "answer": {
+            "signals": [
+              {
+                "name": "a",
+                "wave": "00001111"
+              },
+              {
+                "name": "b",
+                "wave": "00110011"
+              },
+              {
+                "name": "c",
+                "wave": "01010101"
+              },
+              {
+                "name": "f",
+                "wave": "10101011"
+              },
+              {
+                "name": "g",
+                "wave": "00010101"
+              }
+            ]
+          },
+          "check": {
+            "timing": {
+              "signals": {
+                "f": "10101011",
+                "g": "00010101"
+              }
+            }
+          },
+          "rubric": "1 = every input drawn in ascending order (000 first) and each output wave correct in every slot; 0 = any wrong slot, inputs not ascending, or a value list instead of waveforms"
+        }
+      ],
+      "answer": "Slots in ascending order 000, 001, 010, 011, 100, 101, 110, 111. Inputs: a = 00001111; b = 00110011; c = 01010101. Evaluate the circuit in each slot: f = ab + c' → 10101011; g = (a + b)c → 00010101. Draw each signal as a square wave (high = 1, low = 0) under the same time slots.",
+      "rubric": [
+        "1 = all input waves drawn in ascending order and every output slot right",
+        "0 = output values listed as a table instead of waveforms (the quiz gave 0 for that)",
+        "0 = inputs not in ascending order"
+      ]
+    },
+    {
+      "id": "boolean-009",
+      "type": "timing",
+      "points": 1,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "timing",
+        "weak-spot"
+      ],
+      "prompt": "Use a timing diagram showing the signals of the output for all possible input combinations. Enter input combinations in ascending order.",
+      "figures": [
+        {
+          "kind": "circuit",
+          "components": [
+            {
+              "id": "x",
+              "type": "IN",
+              "name": "x"
+            },
+            {
+              "id": "y",
+              "type": "IN",
+              "name": "y"
+            },
+            {
+              "id": "z",
+              "type": "IN",
+              "name": "z"
+            },
+            {
+              "id": "g1",
+              "type": "NOT"
+            },
+            {
+              "id": "g2",
+              "type": "AND",
+              "n": 2
+            },
+            {
+              "id": "g3",
+              "type": "NOT"
+            },
+            {
+              "id": "g4",
+              "type": "AND",
+              "n": 2
+            },
+            {
+              "id": "g5",
+              "type": "OR",
+              "n": 2
+            },
+            {
+              "id": "outF",
+              "type": "OUT",
+              "name": "F"
+            }
+          ],
+          "wires": [
+            {
+              "from": "x.out",
+              "to": "g1.in"
+            },
+            {
+              "from": "g1.out",
+              "to": "g2.in0"
+            },
+            {
+              "from": "z.out",
+              "to": "g2.in1"
+            },
+            {
+              "from": "z.out",
+              "to": "g3.in"
+            },
+            {
+              "from": "y.out",
+              "to": "g4.in0"
+            },
+            {
+              "from": "g3.out",
+              "to": "g4.in1"
+            },
+            {
+              "from": "g2.out",
+              "to": "g5.in0"
+            },
+            {
+              "from": "g4.out",
+              "to": "g5.in1"
+            },
+            {
+              "from": "g5.out",
+              "to": "outF.in"
+            }
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Draw the timing diagram: the inputs x, y, z in ascending order (000 first) and the output F.",
+          "points": 1,
+          "answer_kind": "timing",
+          "config": {
+            "signals": [
+              {
+                "name": "x",
+                "wave": "00001111",
+                "given": true
+              },
+              {
+                "name": "y",
+                "wave": "00110011",
+                "given": true
+              },
+              {
+                "name": "z",
+                "wave": "01010101",
+                "given": true
+              },
+              {
+                "name": "F",
+                "given": false
+              }
+            ],
+            "slots": 8,
+            "labels": [
+              "000",
+              "001",
+              "010",
+              "011",
+              "100",
+              "101",
+              "110",
+              "111"
+            ]
+          },
+          "answer": {
+            "signals": [
+              {
+                "name": "x",
+                "wave": "00001111"
+              },
+              {
+                "name": "y",
+                "wave": "00110011"
+              },
+              {
+                "name": "z",
+                "wave": "01010101"
+              },
+              {
+                "name": "F",
+                "wave": "01110010"
+              }
+            ]
+          },
+          "check": {
+            "timing": {
+              "signals": {
+                "F": "01110010"
+              }
+            }
+          },
+          "rubric": "1 = every input drawn in ascending order (000 first) and each output wave correct in every slot; 0 = any wrong slot, inputs not ascending, or a value list instead of waveforms"
+        }
+      ],
+      "answer": "Slots in ascending order 000, 001, 010, 011, 100, 101, 110, 111. Inputs: x = 00001111; y = 00110011; z = 01010101. Evaluate the circuit in each slot: F = x'z + yz' → 01110010. Draw each signal as a square wave (high = 1, low = 0) under the same time slots.",
+      "rubric": [
+        "1 = all input waves drawn in ascending order and every output slot right",
+        "0 = output values listed as a table instead of waveforms (the quiz gave 0 for that)",
+        "0 = inputs not in ascending order"
+      ]
+    },
+    {
+      "id": "boolean-010",
+      "type": "timing",
+      "points": 1,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "timing",
+        "weak-spot"
+      ],
+      "prompt": "Use a timing diagram showing the signals of the output for all possible input combinations. Enter input combinations in ascending order.\n\nThe circuit computes F = x'y + z.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Draw the timing diagram: the inputs x, y, z in ascending order (000 first) and the output F.",
+          "points": 1,
+          "answer_kind": "timing",
+          "config": {
+            "signals": [
+              {
+                "name": "x",
+                "wave": "00001111",
+                "given": true
+              },
+              {
+                "name": "y",
+                "wave": "00110011",
+                "given": true
+              },
+              {
+                "name": "z",
+                "wave": "01010101",
+                "given": true
+              },
+              {
+                "name": "F",
+                "given": false
+              }
+            ],
+            "slots": 8,
+            "labels": [
+              "000",
+              "001",
+              "010",
+              "011",
+              "100",
+              "101",
+              "110",
+              "111"
+            ]
+          },
+          "answer": {
+            "signals": [
+              {
+                "name": "x",
+                "wave": "00001111"
+              },
+              {
+                "name": "y",
+                "wave": "00110011"
+              },
+              {
+                "name": "z",
+                "wave": "01010101"
+              },
+              {
+                "name": "F",
+                "wave": "01110101"
+              }
+            ]
+          },
+          "check": {
+            "timing": {
+              "signals": {
+                "F": "01110101"
+              }
+            }
+          },
+          "rubric": "1 = every input drawn in ascending order (000 first) and each output wave correct in every slot; 0 = any wrong slot, inputs not ascending, or a value list instead of waveforms"
+        }
+      ],
+      "answer": "Slots in ascending order 000, 001, 010, 011, 100, 101, 110, 111. Inputs: x = 00001111; y = 00110011; z = 01010101. Evaluate the circuit in each slot: F = x'y + z → 01110101. Draw each signal as a square wave (high = 1, low = 0) under the same time slots.",
+      "rubric": [
+        "1 = all input waves drawn in ascending order and every output slot right",
+        "0 = output values listed as a table instead of waveforms (the quiz gave 0 for that)",
+        "0 = inputs not in ascending order"
+      ]
+    },
+    {
+      "id": "boolean-011",
+      "type": "timing",
+      "points": 1,
+      "difficulty": 2,
+      "source": "generated",
+      "tags": [
+        "timing",
+        "1.36"
+      ],
+      "prompt": "By means of a timing diagram similar to Mano Fig. 1.5, show the signals of the outputs f and g as functions of the inputs a and b. Use all four combinations in ascending order.\n\nThe circuit computes f = a'b + ab', g = ab.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Draw the timing diagram: the inputs a, b in ascending order (00 first) and the outputs f, g.",
+          "points": 1,
+          "answer_kind": "timing",
+          "config": {
+            "signals": [
+              {
+                "name": "a",
+                "wave": "0011",
+                "given": true
+              },
+              {
+                "name": "b",
+                "wave": "0101",
+                "given": true
+              },
+              {
+                "name": "f",
+                "given": false
+              },
+              {
+                "name": "g",
+                "given": false
+              }
+            ],
+            "slots": 4,
+            "labels": [
+              "00",
+              "01",
+              "10",
+              "11"
+            ]
+          },
+          "answer": {
+            "signals": [
+              {
+                "name": "a",
+                "wave": "0011"
+              },
+              {
+                "name": "b",
+                "wave": "0101"
+              },
+              {
+                "name": "f",
+                "wave": "0110"
+              },
+              {
+                "name": "g",
+                "wave": "0001"
+              }
+            ]
+          },
+          "check": {
+            "timing": {
+              "signals": {
+                "f": "0110",
+                "g": "0001"
+              }
+            }
+          },
+          "rubric": "1 = every input drawn in ascending order (00 first) and each output wave correct in every slot; 0 = any wrong slot, inputs not ascending, or a value list instead of waveforms"
+        }
+      ],
+      "answer": "Slots in ascending order 00, 01, 10, 11. Inputs: a = 0011; b = 0101. Evaluate the circuit in each slot: f = a'b + ab' → 0110; g = ab → 0001. Draw each signal as a square wave (high = 1, low = 0) under the same time slots.",
+      "rubric": [
+        "1 = all input waves drawn in ascending order and every output slot right",
+        "0 = output values listed as a table instead of waveforms (the quiz gave 0 for that)",
+        "0 = inputs not in ascending order"
+      ]
+    },
+    {
+      "id": "boolean-012",
+      "type": "truthtable",
+      "points": 3,
+      "difficulty": 1,
+      "source": "quiz4",
+      "tags": [
+        "truth-table",
+        "logic-diagram",
+        "ascending-order",
+        "timing"
+      ],
+      "prompt": "Provide truth table and logic diagram for the following function: A(x, y, z) = (x + z)y'\n\nYour diagram should consist only of AND, OR, and NOT gates. Write all input combinations for your truth table in **ascending order**. Extra Credit: draw a timing diagram based on your truth table.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Truth table for A(x, y, z) = (x + z)y' (input combinations in ascending order, 0/1 not T/F).",
+          "points": 1,
+          "answer_kind": "truthtable",
+          "config": {
+            "inputs": [
+              "x",
+              "y",
+              "z"
+            ],
+            "outputs": [
+              "A"
+            ],
+            "editable_headers": false,
+            "dontcare": false
+          },
+          "answer": {
+            "inputs": [
+              "x",
+              "y",
+              "z"
+            ],
+            "outputs": [
+              "A"
+            ],
+            "rows": [
+              [
+                "0"
+              ],
+              [
+                "1"
+              ],
+              [
+                "0"
+              ],
+              [
+                "0"
+              ],
+              [
+                "1"
+              ],
+              [
+                "1"
+              ],
+              [
+                "0"
+              ],
+              [
+                "0"
+              ]
+            ]
+          },
+          "check": {
+            "rows": {
+              "A": [
+                0,
+                1,
+                0,
+                0,
+                1,
+                1,
+                0,
+                0
+              ]
+            }
+          },
+          "rubric": "1 = all rows correct and listed in ascending order (000 first); 0 = any wrong row or wrong order"
+        },
+        {
+          "id": "b",
+          "prompt": "Logic diagram using only AND, OR, and NOT gates.",
+          "points": 1,
+          "answer_kind": "circuit",
+          "config": {
+            "inputs": [
+              "x",
+              "y",
+              "z"
+            ],
+            "outputs": [
+              "A"
+            ],
+            "palette": [
+              "AND",
+              "OR",
+              "NOT"
+            ]
+          },
+          "answer": {
+            "kind": "circuit",
+            "components": [
+              {
+                "id": "x",
+                "type": "IN",
+                "name": "x"
+              },
+              {
+                "id": "y",
+                "type": "IN",
+                "name": "y"
+              },
+              {
+                "id": "z",
+                "type": "IN",
+                "name": "z"
+              },
+              {
+                "id": "g1",
+                "type": "OR",
+                "n": 2
+              },
+              {
+                "id": "g2",
+                "type": "NOT"
+              },
+              {
+                "id": "g3",
+                "type": "AND",
+                "n": 2
+              },
+              {
+                "id": "outA",
+                "type": "OUT",
+                "name": "A"
+              }
+            ],
+            "wires": [
+              {
+                "from": "x.out",
+                "to": "g1.in0"
+              },
+              {
+                "from": "z.out",
+                "to": "g1.in1"
+              },
+              {
+                "from": "y.out",
+                "to": "g2.in"
+              },
+              {
+                "from": "g1.out",
+                "to": "g3.in0"
+              },
+              {
+                "from": "g2.out",
+                "to": "g3.in1"
+              },
+              {
+                "from": "g3.out",
+                "to": "outA.in"
+              }
+            ]
+          },
+          "check": {
+            "circuit": {
+              "outputs": {
+                "A": "(x + z)y'"
+              },
+              "allowed": [
+                "AND",
+                "OR",
+                "NOT"
+              ]
+            }
+          },
+          "rubric": "1 = circuit computes the function with the allowed gates, every input wired; 0 = wrong function or forbidden gates"
+        },
+        {
+          "id": "c",
+          "prompt": "Extra credit: draw a timing diagram based on your truth table.",
+          "points": 1,
+          "answer_kind": "timing",
+          "config": {
+            "signals": [
+              {
+                "name": "x",
+                "wave": "00001111",
+                "given": true
+              },
+              {
+                "name": "y",
+                "wave": "00110011",
+                "given": true
+              },
+              {
+                "name": "z",
+                "wave": "01010101",
+                "given": true
+              },
+              {
+                "name": "A",
+                "given": false
+              }
+            ],
+            "slots": 8,
+            "labels": [
+              "000",
+              "001",
+              "010",
+              "011",
+              "100",
+              "101",
+              "110",
+              "111"
+            ]
+          },
+          "answer": {
+            "signals": [
+              {
+                "name": "x",
+                "wave": "00001111"
+              },
+              {
+                "name": "y",
+                "wave": "00110011"
+              },
+              {
+                "name": "z",
+                "wave": "01010101"
+              },
+              {
+                "name": "A",
+                "wave": "01001100"
+              }
+            ]
+          },
+          "check": {
+            "timing": {
+              "signals": {
+                "A": "01001100"
+              }
+            }
+          },
+          "rubric": "1 = every input drawn in ascending order (000 first) and each output wave correct in every slot; 0 = any wrong slot, inputs not ascending, or a value list instead of waveforms"
+        }
+      ],
+      "answer": "| x | y | z | A |\n|---|---|---|---|\n| 0 | 0 | 0 | 0 |\n| 0 | 0 | 1 | 1 |\n| 0 | 1 | 0 | 0 |\n| 0 | 1 | 1 | 0 |\n| 1 | 0 | 0 | 1 |\n| 1 | 0 | 1 | 1 |\n| 1 | 1 | 0 | 0 |\n| 1 | 1 | 1 | 0 |\n\nA = 1 on rows 001, 100, 101, i.e. A = Σ(1,4,5). Diagram (AND/OR/NOT only): T1 = OR(x, z); T2 = NOT(y); A = AND(T1, T2). Timing: the output wave is the output column read top to bottom: 01001100.",
+      "rubric": [
+        "truth table: rows in ascending order 000 … 111 with 0/1 (the quiz gave 0 for a descending table)",
+        "diagram: only AND, OR, NOT; correct function",
+        "extra credit timing: waves match the table"
+      ]
+    },
+    {
+      "id": "boolean-013",
+      "type": "truthtable",
+      "points": 3,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "truth-table",
+        "logic-diagram",
+        "ascending-order",
+        "timing"
+      ],
+      "prompt": "Provide truth table and logic diagram for the following function: B(x, y, z) = (x' + y)z\n\nYour diagram should consist only of AND, OR, and NOT gates. Write all input combinations for your truth table in **ascending order**. Extra Credit: draw a timing diagram based on your truth table.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Truth table for B(x, y, z) = (x' + y)z (input combinations in ascending order, 0/1 not T/F).",
+          "points": 1,
+          "answer_kind": "truthtable",
+          "config": {
+            "inputs": [
+              "x",
+              "y",
+              "z"
+            ],
+            "outputs": [
+              "B"
+            ],
+            "editable_headers": false,
+            "dontcare": false
+          },
+          "answer": {
+            "inputs": [
+              "x",
+              "y",
+              "z"
+            ],
+            "outputs": [
+              "B"
+            ],
+            "rows": [
+              [
+                "0"
+              ],
+              [
+                "1"
+              ],
+              [
+                "0"
+              ],
+              [
+                "1"
+              ],
+              [
+                "0"
+              ],
+              [
+                "0"
+              ],
+              [
+                "0"
+              ],
+              [
+                "1"
+              ]
+            ]
+          },
+          "check": {
+            "rows": {
+              "B": [
+                0,
+                1,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          },
+          "rubric": "1 = all rows correct and listed in ascending order (000 first); 0 = any wrong row or wrong order"
+        },
+        {
+          "id": "b",
+          "prompt": "Logic diagram using only AND, OR, and NOT gates.",
+          "points": 1,
+          "answer_kind": "circuit",
+          "config": {
+            "inputs": [
+              "x",
+              "y",
+              "z"
+            ],
+            "outputs": [
+              "B"
+            ],
+            "palette": [
+              "AND",
+              "OR",
+              "NOT"
+            ]
+          },
+          "answer": {
+            "kind": "circuit",
+            "components": [
+              {
+                "id": "x",
+                "type": "IN",
+                "name": "x"
+              },
+              {
+                "id": "y",
+                "type": "IN",
+                "name": "y"
+              },
+              {
+                "id": "z",
+                "type": "IN",
+                "name": "z"
+              },
+              {
+                "id": "g1",
+                "type": "NOT"
+              },
+              {
+                "id": "g2",
+                "type": "OR",
+                "n": 2
+              },
+              {
+                "id": "g3",
+                "type": "AND",
+                "n": 2
+              },
+              {
+                "id": "outB",
+                "type": "OUT",
+                "name": "B"
+              }
+            ],
+            "wires": [
+              {
+                "from": "x.out",
+                "to": "g1.in"
+              },
+              {
+                "from": "g1.out",
+                "to": "g2.in0"
+              },
+              {
+                "from": "y.out",
+                "to": "g2.in1"
+              },
+              {
+                "from": "g2.out",
+                "to": "g3.in0"
+              },
+              {
+                "from": "z.out",
+                "to": "g3.in1"
+              },
+              {
+                "from": "g3.out",
+                "to": "outB.in"
+              }
+            ]
+          },
+          "check": {
+            "circuit": {
+              "outputs": {
+                "B": "(x' + y)z"
+              },
+              "allowed": [
+                "AND",
+                "OR",
+                "NOT"
+              ]
+            }
+          },
+          "rubric": "1 = circuit computes the function with the allowed gates, every input wired; 0 = wrong function or forbidden gates"
+        },
+        {
+          "id": "c",
+          "prompt": "Extra credit: draw a timing diagram based on your truth table.",
+          "points": 1,
+          "answer_kind": "timing",
+          "config": {
+            "signals": [
+              {
+                "name": "x",
+                "wave": "00001111",
+                "given": true
+              },
+              {
+                "name": "y",
+                "wave": "00110011",
+                "given": true
+              },
+              {
+                "name": "z",
+                "wave": "01010101",
+                "given": true
+              },
+              {
+                "name": "B",
+                "given": false
+              }
+            ],
+            "slots": 8,
+            "labels": [
+              "000",
+              "001",
+              "010",
+              "011",
+              "100",
+              "101",
+              "110",
+              "111"
+            ]
+          },
+          "answer": {
+            "signals": [
+              {
+                "name": "x",
+                "wave": "00001111"
+              },
+              {
+                "name": "y",
+                "wave": "00110011"
+              },
+              {
+                "name": "z",
+                "wave": "01010101"
+              },
+              {
+                "name": "B",
+                "wave": "01010001"
+              }
+            ]
+          },
+          "check": {
+            "timing": {
+              "signals": {
+                "B": "01010001"
+              }
+            }
+          },
+          "rubric": "1 = every input drawn in ascending order (000 first) and each output wave correct in every slot; 0 = any wrong slot, inputs not ascending, or a value list instead of waveforms"
+        }
+      ],
+      "answer": "| x | y | z | B |\n|---|---|---|---|\n| 0 | 0 | 0 | 0 |\n| 0 | 0 | 1 | 1 |\n| 0 | 1 | 0 | 0 |\n| 0 | 1 | 1 | 1 |\n| 1 | 0 | 0 | 0 |\n| 1 | 0 | 1 | 0 |\n| 1 | 1 | 0 | 0 |\n| 1 | 1 | 1 | 1 |\n\nB = 1 on rows 001, 011, 111, i.e. B = Σ(1,3,7). Diagram (AND/OR/NOT only): T1 = NOT(x); T2 = OR(T1, y); B = AND(T2, z). Timing: the output wave is the output column read top to bottom: 01010001.",
+      "rubric": [
+        "truth table: rows in ascending order 000 … 111 with 0/1 (the quiz gave 0 for a descending table)",
+        "diagram: only AND, OR, NOT; correct function",
+        "extra credit timing: waves match the table"
+      ]
+    },
+    {
+      "id": "boolean-014",
+      "type": "truthtable",
+      "points": 3,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "truth-table",
+        "logic-diagram",
+        "ascending-order",
+        "timing"
+      ],
+      "prompt": "Provide truth table and logic diagram for the following function: C(x, y, z) = xy' + z\n\nYour diagram should consist only of AND, OR, and NOT gates. Write all input combinations for your truth table in **ascending order**. Extra Credit: draw a timing diagram based on your truth table.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Truth table for C(x, y, z) = xy' + z (input combinations in ascending order, 0/1 not T/F).",
+          "points": 1,
+          "answer_kind": "truthtable",
+          "config": {
+            "inputs": [
+              "x",
+              "y",
+              "z"
+            ],
+            "outputs": [
+              "C"
+            ],
+            "editable_headers": false,
+            "dontcare": false
+          },
+          "answer": {
+            "inputs": [
+              "x",
+              "y",
+              "z"
+            ],
+            "outputs": [
+              "C"
+            ],
+            "rows": [
+              [
+                "0"
+              ],
+              [
+                "1"
+              ],
+              [
+                "0"
+              ],
+              [
+                "1"
+              ],
+              [
+                "1"
+              ],
+              [
+                "1"
+              ],
+              [
+                "0"
+              ],
+              [
+                "1"
+              ]
+            ]
+          },
+          "check": {
+            "rows": {
+              "C": [
+                0,
+                1,
+                0,
+                1,
+                1,
+                1,
+                0,
+                1
+              ]
+            }
+          },
+          "rubric": "1 = all rows correct and listed in ascending order (000 first); 0 = any wrong row or wrong order"
+        },
+        {
+          "id": "b",
+          "prompt": "Logic diagram using only AND, OR, and NOT gates.",
+          "points": 1,
+          "answer_kind": "circuit",
+          "config": {
+            "inputs": [
+              "x",
+              "y",
+              "z"
+            ],
+            "outputs": [
+              "C"
+            ],
+            "palette": [
+              "AND",
+              "OR",
+              "NOT"
+            ]
+          },
+          "answer": {
+            "kind": "circuit",
+            "components": [
+              {
+                "id": "x",
+                "type": "IN",
+                "name": "x"
+              },
+              {
+                "id": "y",
+                "type": "IN",
+                "name": "y"
+              },
+              {
+                "id": "z",
+                "type": "IN",
+                "name": "z"
+              },
+              {
+                "id": "g1",
+                "type": "NOT"
+              },
+              {
+                "id": "g2",
+                "type": "AND",
+                "n": 2
+              },
+              {
+                "id": "g3",
+                "type": "OR",
+                "n": 2
+              },
+              {
+                "id": "outC",
+                "type": "OUT",
+                "name": "C"
+              }
+            ],
+            "wires": [
+              {
+                "from": "y.out",
+                "to": "g1.in"
+              },
+              {
+                "from": "x.out",
+                "to": "g2.in0"
+              },
+              {
+                "from": "g1.out",
+                "to": "g2.in1"
+              },
+              {
+                "from": "g2.out",
+                "to": "g3.in0"
+              },
+              {
+                "from": "z.out",
+                "to": "g3.in1"
+              },
+              {
+                "from": "g3.out",
+                "to": "outC.in"
+              }
+            ]
+          },
+          "check": {
+            "circuit": {
+              "outputs": {
+                "C": "xy' + z"
+              },
+              "allowed": [
+                "AND",
+                "OR",
+                "NOT"
+              ]
+            }
+          },
+          "rubric": "1 = circuit computes the function with the allowed gates, every input wired; 0 = wrong function or forbidden gates"
+        },
+        {
+          "id": "c",
+          "prompt": "Extra credit: draw a timing diagram based on your truth table.",
+          "points": 1,
+          "answer_kind": "timing",
+          "config": {
+            "signals": [
+              {
+                "name": "x",
+                "wave": "00001111",
+                "given": true
+              },
+              {
+                "name": "y",
+                "wave": "00110011",
+                "given": true
+              },
+              {
+                "name": "z",
+                "wave": "01010101",
+                "given": true
+              },
+              {
+                "name": "C",
+                "given": false
+              }
+            ],
+            "slots": 8,
+            "labels": [
+              "000",
+              "001",
+              "010",
+              "011",
+              "100",
+              "101",
+              "110",
+              "111"
+            ]
+          },
+          "answer": {
+            "signals": [
+              {
+                "name": "x",
+                "wave": "00001111"
+              },
+              {
+                "name": "y",
+                "wave": "00110011"
+              },
+              {
+                "name": "z",
+                "wave": "01010101"
+              },
+              {
+                "name": "C",
+                "wave": "01011101"
+              }
+            ]
+          },
+          "check": {
+            "timing": {
+              "signals": {
+                "C": "01011101"
+              }
+            }
+          },
+          "rubric": "1 = every input drawn in ascending order (000 first) and each output wave correct in every slot; 0 = any wrong slot, inputs not ascending, or a value list instead of waveforms"
+        }
+      ],
+      "answer": "| x | y | z | C |\n|---|---|---|---|\n| 0 | 0 | 0 | 0 |\n| 0 | 0 | 1 | 1 |\n| 0 | 1 | 0 | 0 |\n| 0 | 1 | 1 | 1 |\n| 1 | 0 | 0 | 1 |\n| 1 | 0 | 1 | 1 |\n| 1 | 1 | 0 | 0 |\n| 1 | 1 | 1 | 1 |\n\nC = 1 on rows 001, 011, 100, 101, 111, i.e. C = Σ(1,3,4,5,7). Diagram (AND/OR/NOT only): T1 = NOT(y); T2 = AND(x, T1); C = OR(T2, z). Timing: the output wave is the output column read top to bottom: 01011101.",
+      "rubric": [
+        "truth table: rows in ascending order 000 … 111 with 0/1 (the quiz gave 0 for a descending table)",
+        "diagram: only AND, OR, NOT; correct function",
+        "extra credit timing: waves match the table"
+      ]
+    },
+    {
+      "id": "boolean-015",
+      "type": "truthtable",
+      "points": 3,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "truth-table",
+        "logic-diagram",
+        "ascending-order",
+        "timing"
+      ],
+      "prompt": "Provide truth table and logic diagram for the following function: F(x, y, z) = (x + y')(y + z)\n\nYour diagram should consist only of AND, OR, and NOT gates. Write all input combinations for your truth table in **ascending order**. Extra Credit: draw a timing diagram based on your truth table.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Truth table for F(x, y, z) = (x + y')(y + z) (input combinations in ascending order, 0/1 not T/F).",
+          "points": 1,
+          "answer_kind": "truthtable",
+          "config": {
+            "inputs": [
+              "x",
+              "y",
+              "z"
+            ],
+            "outputs": [
+              "F"
+            ],
+            "editable_headers": false,
+            "dontcare": false
+          },
+          "answer": {
+            "inputs": [
+              "x",
+              "y",
+              "z"
+            ],
+            "outputs": [
+              "F"
+            ],
+            "rows": [
+              [
+                "0"
+              ],
+              [
+                "1"
+              ],
+              [
+                "0"
+              ],
+              [
+                "0"
+              ],
+              [
+                "0"
+              ],
+              [
+                "1"
+              ],
+              [
+                "1"
+              ],
+              [
+                "1"
+              ]
+            ]
+          },
+          "check": {
+            "rows": {
+              "F": [
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            }
+          },
+          "rubric": "1 = all rows correct and listed in ascending order (000 first); 0 = any wrong row or wrong order"
+        },
+        {
+          "id": "b",
+          "prompt": "Logic diagram using only AND, OR, and NOT gates.",
+          "points": 1,
+          "answer_kind": "circuit",
+          "config": {
+            "inputs": [
+              "x",
+              "y",
+              "z"
+            ],
+            "outputs": [
+              "F"
+            ],
+            "palette": [
+              "AND",
+              "OR",
+              "NOT"
+            ]
+          },
+          "answer": {
+            "kind": "circuit",
+            "components": [
+              {
+                "id": "x",
+                "type": "IN",
+                "name": "x"
+              },
+              {
+                "id": "y",
+                "type": "IN",
+                "name": "y"
+              },
+              {
+                "id": "z",
+                "type": "IN",
+                "name": "z"
+              },
+              {
+                "id": "g1",
+                "type": "NOT"
+              },
+              {
+                "id": "g2",
+                "type": "OR",
+                "n": 2
+              },
+              {
+                "id": "g3",
+                "type": "OR",
+                "n": 2
+              },
+              {
+                "id": "g4",
+                "type": "AND",
+                "n": 2
+              },
+              {
+                "id": "outF",
+                "type": "OUT",
+                "name": "F"
+              }
+            ],
+            "wires": [
+              {
+                "from": "y.out",
+                "to": "g1.in"
+              },
+              {
+                "from": "x.out",
+                "to": "g2.in0"
+              },
+              {
+                "from": "g1.out",
+                "to": "g2.in1"
+              },
+              {
+                "from": "y.out",
+                "to": "g3.in0"
+              },
+              {
+                "from": "z.out",
+                "to": "g3.in1"
+              },
+              {
+                "from": "g2.out",
+                "to": "g4.in0"
+              },
+              {
+                "from": "g3.out",
+                "to": "g4.in1"
+              },
+              {
+                "from": "g4.out",
+                "to": "outF.in"
+              }
+            ]
+          },
+          "check": {
+            "circuit": {
+              "outputs": {
+                "F": "(x + y')(y + z)"
+              },
+              "allowed": [
+                "AND",
+                "OR",
+                "NOT"
+              ]
+            }
+          },
+          "rubric": "1 = circuit computes the function with the allowed gates, every input wired; 0 = wrong function or forbidden gates"
+        },
+        {
+          "id": "c",
+          "prompt": "Extra credit: draw a timing diagram based on your truth table.",
+          "points": 1,
+          "answer_kind": "timing",
+          "config": {
+            "signals": [
+              {
+                "name": "x",
+                "wave": "00001111",
+                "given": true
+              },
+              {
+                "name": "y",
+                "wave": "00110011",
+                "given": true
+              },
+              {
+                "name": "z",
+                "wave": "01010101",
+                "given": true
+              },
+              {
+                "name": "F",
+                "given": false
+              }
+            ],
+            "slots": 8,
+            "labels": [
+              "000",
+              "001",
+              "010",
+              "011",
+              "100",
+              "101",
+              "110",
+              "111"
+            ]
+          },
+          "answer": {
+            "signals": [
+              {
+                "name": "x",
+                "wave": "00001111"
+              },
+              {
+                "name": "y",
+                "wave": "00110011"
+              },
+              {
+                "name": "z",
+                "wave": "01010101"
+              },
+              {
+                "name": "F",
+                "wave": "01000111"
+              }
+            ]
+          },
+          "check": {
+            "timing": {
+              "signals": {
+                "F": "01000111"
+              }
+            }
+          },
+          "rubric": "1 = every input drawn in ascending order (000 first) and each output wave correct in every slot; 0 = any wrong slot, inputs not ascending, or a value list instead of waveforms"
+        }
+      ],
+      "answer": "| x | y | z | F |\n|---|---|---|---|\n| 0 | 0 | 0 | 0 |\n| 0 | 0 | 1 | 1 |\n| 0 | 1 | 0 | 0 |\n| 0 | 1 | 1 | 0 |\n| 1 | 0 | 0 | 0 |\n| 1 | 0 | 1 | 1 |\n| 1 | 1 | 0 | 1 |\n| 1 | 1 | 1 | 1 |\n\nF = 1 on rows 001, 101, 110, 111, i.e. F = Σ(1,5,6,7). Diagram (AND/OR/NOT only): T1 = NOT(y); T2 = OR(x, T1); T3 = OR(y, z); F = AND(T2, T3). Timing: the output wave is the output column read top to bottom: 01000111.",
+      "rubric": [
+        "truth table: rows in ascending order 000 … 111 with 0/1 (the quiz gave 0 for a descending table)",
+        "diagram: only AND, OR, NOT; correct function",
+        "extra credit timing: waves match the table"
+      ]
+    },
+    {
+      "id": "boolean-016",
+      "type": "truthtable",
+      "points": 3,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "truth-table",
+        "logic-diagram",
+        "ascending-order",
+        "timing"
+      ],
+      "prompt": "Provide truth table and logic diagram for the following function: G(x, y, z) = x'z + yz'\n\nYour diagram should consist only of AND, OR, and NOT gates. Write all input combinations for your truth table in **ascending order**. Extra Credit: draw a timing diagram based on your truth table.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Truth table for G(x, y, z) = x'z + yz' (input combinations in ascending order, 0/1 not T/F).",
+          "points": 1,
+          "answer_kind": "truthtable",
+          "config": {
+            "inputs": [
+              "x",
+              "y",
+              "z"
+            ],
+            "outputs": [
+              "G"
+            ],
+            "editable_headers": false,
+            "dontcare": false
+          },
+          "answer": {
+            "inputs": [
+              "x",
+              "y",
+              "z"
+            ],
+            "outputs": [
+              "G"
+            ],
+            "rows": [
+              [
+                "0"
+              ],
+              [
+                "1"
+              ],
+              [
+                "1"
+              ],
+              [
+                "1"
+              ],
+              [
+                "0"
+              ],
+              [
+                "0"
+              ],
+              [
+                "1"
+              ],
+              [
+                "0"
+              ]
+            ]
+          },
+          "check": {
+            "rows": {
+              "G": [
+                0,
+                1,
+                1,
+                1,
+                0,
+                0,
+                1,
+                0
+              ]
+            }
+          },
+          "rubric": "1 = all rows correct and listed in ascending order (000 first); 0 = any wrong row or wrong order"
+        },
+        {
+          "id": "b",
+          "prompt": "Logic diagram using only AND, OR, and NOT gates.",
+          "points": 1,
+          "answer_kind": "circuit",
+          "config": {
+            "inputs": [
+              "x",
+              "y",
+              "z"
+            ],
+            "outputs": [
+              "G"
+            ],
+            "palette": [
+              "AND",
+              "OR",
+              "NOT"
+            ]
+          },
+          "answer": {
+            "kind": "circuit",
+            "components": [
+              {
+                "id": "x",
+                "type": "IN",
+                "name": "x"
+              },
+              {
+                "id": "y",
+                "type": "IN",
+                "name": "y"
+              },
+              {
+                "id": "z",
+                "type": "IN",
+                "name": "z"
+              },
+              {
+                "id": "g1",
+                "type": "NOT"
+              },
+              {
+                "id": "g2",
+                "type": "AND",
+                "n": 2
+              },
+              {
+                "id": "g3",
+                "type": "NOT"
+              },
+              {
+                "id": "g4",
+                "type": "AND",
+                "n": 2
+              },
+              {
+                "id": "g5",
+                "type": "OR",
+                "n": 2
+              },
+              {
+                "id": "outG",
+                "type": "OUT",
+                "name": "G"
+              }
+            ],
+            "wires": [
+              {
+                "from": "x.out",
+                "to": "g1.in"
+              },
+              {
+                "from": "g1.out",
+                "to": "g2.in0"
+              },
+              {
+                "from": "z.out",
+                "to": "g2.in1"
+              },
+              {
+                "from": "z.out",
+                "to": "g3.in"
+              },
+              {
+                "from": "y.out",
+                "to": "g4.in0"
+              },
+              {
+                "from": "g3.out",
+                "to": "g4.in1"
+              },
+              {
+                "from": "g2.out",
+                "to": "g5.in0"
+              },
+              {
+                "from": "g4.out",
+                "to": "g5.in1"
+              },
+              {
+                "from": "g5.out",
+                "to": "outG.in"
+              }
+            ]
+          },
+          "check": {
+            "circuit": {
+              "outputs": {
+                "G": "x'z + yz'"
+              },
+              "allowed": [
+                "AND",
+                "OR",
+                "NOT"
+              ]
+            }
+          },
+          "rubric": "1 = circuit computes the function with the allowed gates, every input wired; 0 = wrong function or forbidden gates"
+        },
+        {
+          "id": "c",
+          "prompt": "Extra credit: draw a timing diagram based on your truth table.",
+          "points": 1,
+          "answer_kind": "timing",
+          "config": {
+            "signals": [
+              {
+                "name": "x",
+                "wave": "00001111",
+                "given": true
+              },
+              {
+                "name": "y",
+                "wave": "00110011",
+                "given": true
+              },
+              {
+                "name": "z",
+                "wave": "01010101",
+                "given": true
+              },
+              {
+                "name": "G",
+                "given": false
+              }
+            ],
+            "slots": 8,
+            "labels": [
+              "000",
+              "001",
+              "010",
+              "011",
+              "100",
+              "101",
+              "110",
+              "111"
+            ]
+          },
+          "answer": {
+            "signals": [
+              {
+                "name": "x",
+                "wave": "00001111"
+              },
+              {
+                "name": "y",
+                "wave": "00110011"
+              },
+              {
+                "name": "z",
+                "wave": "01010101"
+              },
+              {
+                "name": "G",
+                "wave": "01110010"
+              }
+            ]
+          },
+          "check": {
+            "timing": {
+              "signals": {
+                "G": "01110010"
+              }
+            }
+          },
+          "rubric": "1 = every input drawn in ascending order (000 first) and each output wave correct in every slot; 0 = any wrong slot, inputs not ascending, or a value list instead of waveforms"
+        }
+      ],
+      "answer": "| x | y | z | G |\n|---|---|---|---|\n| 0 | 0 | 0 | 0 |\n| 0 | 0 | 1 | 1 |\n| 0 | 1 | 0 | 1 |\n| 0 | 1 | 1 | 1 |\n| 1 | 0 | 0 | 0 |\n| 1 | 0 | 1 | 0 |\n| 1 | 1 | 0 | 1 |\n| 1 | 1 | 1 | 0 |\n\nG = 1 on rows 001, 010, 011, 110, i.e. G = Σ(1,2,3,6). Diagram (AND/OR/NOT only): T1 = NOT(x); T2 = AND(T1, z); T3 = NOT(z); T4 = AND(y, T3); G = OR(T2, T4). Timing: the output wave is the output column read top to bottom: 01110010.",
+      "rubric": [
+        "truth table: rows in ascending order 000 … 111 with 0/1 (the quiz gave 0 for a descending table)",
+        "diagram: only AND, OR, NOT; correct function",
+        "extra credit timing: waves match the table"
+      ]
+    },
+    {
+      "id": "boolean-017",
+      "type": "truthtable",
+      "points": 3,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "truth-table",
+        "logic-diagram",
+        "ascending-order",
+        "timing"
+      ],
+      "prompt": "Provide truth table and logic diagram for the following function: H(a, b, c) = (a + b)'c\n\nYour diagram should consist only of AND, OR, and NOT gates. Write all input combinations for your truth table in **ascending order**. Extra Credit: draw a timing diagram based on your truth table.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Truth table for H(a, b, c) = (a + b)'c (input combinations in ascending order, 0/1 not T/F).",
+          "points": 1,
+          "answer_kind": "truthtable",
+          "config": {
+            "inputs": [
+              "a",
+              "b",
+              "c"
+            ],
+            "outputs": [
+              "H"
+            ],
+            "editable_headers": false,
+            "dontcare": false
+          },
+          "answer": {
+            "inputs": [
+              "a",
+              "b",
+              "c"
+            ],
+            "outputs": [
+              "H"
+            ],
+            "rows": [
+              [
+                "0"
+              ],
+              [
+                "1"
+              ],
+              [
+                "0"
+              ],
+              [
+                "0"
+              ],
+              [
+                "0"
+              ],
+              [
+                "0"
+              ],
+              [
+                "0"
+              ],
+              [
+                "0"
+              ]
+            ]
+          },
+          "check": {
+            "rows": {
+              "H": [
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          "rubric": "1 = all rows correct and listed in ascending order (000 first); 0 = any wrong row or wrong order"
+        },
+        {
+          "id": "b",
+          "prompt": "Logic diagram using only AND, OR, and NOT gates.",
+          "points": 1,
+          "answer_kind": "circuit",
+          "config": {
+            "inputs": [
+              "a",
+              "b",
+              "c"
+            ],
+            "outputs": [
+              "H"
+            ],
+            "palette": [
+              "AND",
+              "OR",
+              "NOT"
+            ]
+          },
+          "answer": {
+            "kind": "circuit",
+            "components": [
+              {
+                "id": "a",
+                "type": "IN",
+                "name": "a"
+              },
+              {
+                "id": "b",
+                "type": "IN",
+                "name": "b"
+              },
+              {
+                "id": "c",
+                "type": "IN",
+                "name": "c"
+              },
+              {
+                "id": "g1",
+                "type": "OR",
+                "n": 2
+              },
+              {
+                "id": "g2",
+                "type": "NOT"
+              },
+              {
+                "id": "g3",
+                "type": "AND",
+                "n": 2
+              },
+              {
+                "id": "outH",
+                "type": "OUT",
+                "name": "H"
+              }
+            ],
+            "wires": [
+              {
+                "from": "a.out",
+                "to": "g1.in0"
+              },
+              {
+                "from": "b.out",
+                "to": "g1.in1"
+              },
+              {
+                "from": "g1.out",
+                "to": "g2.in"
+              },
+              {
+                "from": "g2.out",
+                "to": "g3.in0"
+              },
+              {
+                "from": "c.out",
+                "to": "g3.in1"
+              },
+              {
+                "from": "g3.out",
+                "to": "outH.in"
+              }
+            ]
+          },
+          "check": {
+            "circuit": {
+              "outputs": {
+                "H": "(a + b)'c"
+              },
+              "allowed": [
+                "AND",
+                "OR",
+                "NOT"
+              ]
+            }
+          },
+          "rubric": "1 = circuit computes the function with the allowed gates, every input wired; 0 = wrong function or forbidden gates"
+        },
+        {
+          "id": "c",
+          "prompt": "Extra credit: draw a timing diagram based on your truth table.",
+          "points": 1,
+          "answer_kind": "timing",
+          "config": {
+            "signals": [
+              {
+                "name": "a",
+                "wave": "00001111",
+                "given": true
+              },
+              {
+                "name": "b",
+                "wave": "00110011",
+                "given": true
+              },
+              {
+                "name": "c",
+                "wave": "01010101",
+                "given": true
+              },
+              {
+                "name": "H",
+                "given": false
+              }
+            ],
+            "slots": 8,
+            "labels": [
+              "000",
+              "001",
+              "010",
+              "011",
+              "100",
+              "101",
+              "110",
+              "111"
+            ]
+          },
+          "answer": {
+            "signals": [
+              {
+                "name": "a",
+                "wave": "00001111"
+              },
+              {
+                "name": "b",
+                "wave": "00110011"
+              },
+              {
+                "name": "c",
+                "wave": "01010101"
+              },
+              {
+                "name": "H",
+                "wave": "01000000"
+              }
+            ]
+          },
+          "check": {
+            "timing": {
+              "signals": {
+                "H": "01000000"
+              }
+            }
+          },
+          "rubric": "1 = every input drawn in ascending order (000 first) and each output wave correct in every slot; 0 = any wrong slot, inputs not ascending, or a value list instead of waveforms"
+        }
+      ],
+      "answer": "| a | b | c | H |\n|---|---|---|---|\n| 0 | 0 | 0 | 0 |\n| 0 | 0 | 1 | 1 |\n| 0 | 1 | 0 | 0 |\n| 0 | 1 | 1 | 0 |\n| 1 | 0 | 0 | 0 |\n| 1 | 0 | 1 | 0 |\n| 1 | 1 | 0 | 0 |\n| 1 | 1 | 1 | 0 |\n\nH = 1 on rows 001, i.e. H = Σ(1). Diagram (AND/OR/NOT only): T1 = OR(a, b); T2 = NOT(T1); H = AND(T2, c). Timing: the output wave is the output column read top to bottom: 01000000.",
+      "rubric": [
+        "truth table: rows in ascending order 000 … 111 with 0/1 (the quiz gave 0 for a descending table)",
+        "diagram: only AND, OR, NOT; correct function",
+        "extra credit timing: waves match the table"
+      ]
+    },
+    {
+      "id": "boolean-018",
+      "type": "truthtable",
+      "points": 3,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "truth-table",
+        "logic-diagram",
+        "ascending-order",
+        "timing"
+      ],
+      "prompt": "Provide truth table and logic diagram for the following function: F(x, y, z) = xz + y'\n\nYour diagram should consist only of AND, OR, and NOT gates. Write all input combinations for your truth table in **ascending order**. Extra Credit: draw a timing diagram based on your truth table.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Truth table for F(x, y, z) = xz + y' (input combinations in ascending order, 0/1 not T/F).",
+          "points": 1,
+          "answer_kind": "truthtable",
+          "config": {
+            "inputs": [
+              "x",
+              "y",
+              "z"
+            ],
+            "outputs": [
+              "F"
+            ],
+            "editable_headers": false,
+            "dontcare": false
+          },
+          "answer": {
+            "inputs": [
+              "x",
+              "y",
+              "z"
+            ],
+            "outputs": [
+              "F"
+            ],
+            "rows": [
+              [
+                "1"
+              ],
+              [
+                "1"
+              ],
+              [
+                "0"
+              ],
+              [
+                "0"
+              ],
+              [
+                "1"
+              ],
+              [
+                "1"
+              ],
+              [
+                "0"
+              ],
+              [
+                "1"
+              ]
+            ]
+          },
+          "check": {
+            "rows": {
+              "F": [
+                1,
+                1,
+                0,
+                0,
+                1,
+                1,
+                0,
+                1
+              ]
+            }
+          },
+          "rubric": "1 = all rows correct and listed in ascending order (000 first); 0 = any wrong row or wrong order"
+        },
+        {
+          "id": "b",
+          "prompt": "Logic diagram using only AND, OR, and NOT gates.",
+          "points": 1,
+          "answer_kind": "circuit",
+          "config": {
+            "inputs": [
+              "x",
+              "y",
+              "z"
+            ],
+            "outputs": [
+              "F"
+            ],
+            "palette": [
+              "AND",
+              "OR",
+              "NOT"
+            ]
+          },
+          "answer": {
+            "kind": "circuit",
+            "components": [
+              {
+                "id": "x",
+                "type": "IN",
+                "name": "x"
+              },
+              {
+                "id": "y",
+                "type": "IN",
+                "name": "y"
+              },
+              {
+                "id": "z",
+                "type": "IN",
+                "name": "z"
+              },
+              {
+                "id": "g1",
+                "type": "AND",
+                "n": 2
+              },
+              {
+                "id": "g2",
+                "type": "NOT"
+              },
+              {
+                "id": "g3",
+                "type": "OR",
+                "n": 2
+              },
+              {
+                "id": "outF",
+                "type": "OUT",
+                "name": "F"
+              }
+            ],
+            "wires": [
+              {
+                "from": "x.out",
+                "to": "g1.in0"
+              },
+              {
+                "from": "z.out",
+                "to": "g1.in1"
+              },
+              {
+                "from": "y.out",
+                "to": "g2.in"
+              },
+              {
+                "from": "g1.out",
+                "to": "g3.in0"
+              },
+              {
+                "from": "g2.out",
+                "to": "g3.in1"
+              },
+              {
+                "from": "g3.out",
+                "to": "outF.in"
+              }
+            ]
+          },
+          "check": {
+            "circuit": {
+              "outputs": {
+                "F": "xz + y'"
+              },
+              "allowed": [
+                "AND",
+                "OR",
+                "NOT"
+              ]
+            }
+          },
+          "rubric": "1 = circuit computes the function with the allowed gates, every input wired; 0 = wrong function or forbidden gates"
+        },
+        {
+          "id": "c",
+          "prompt": "Extra credit: draw a timing diagram based on your truth table.",
+          "points": 1,
+          "answer_kind": "timing",
+          "config": {
+            "signals": [
+              {
+                "name": "x",
+                "wave": "00001111",
+                "given": true
+              },
+              {
+                "name": "y",
+                "wave": "00110011",
+                "given": true
+              },
+              {
+                "name": "z",
+                "wave": "01010101",
+                "given": true
+              },
+              {
+                "name": "F",
+                "given": false
+              }
+            ],
+            "slots": 8,
+            "labels": [
+              "000",
+              "001",
+              "010",
+              "011",
+              "100",
+              "101",
+              "110",
+              "111"
+            ]
+          },
+          "answer": {
+            "signals": [
+              {
+                "name": "x",
+                "wave": "00001111"
+              },
+              {
+                "name": "y",
+                "wave": "00110011"
+              },
+              {
+                "name": "z",
+                "wave": "01010101"
+              },
+              {
+                "name": "F",
+                "wave": "11001101"
+              }
+            ]
+          },
+          "check": {
+            "timing": {
+              "signals": {
+                "F": "11001101"
+              }
+            }
+          },
+          "rubric": "1 = every input drawn in ascending order (000 first) and each output wave correct in every slot; 0 = any wrong slot, inputs not ascending, or a value list instead of waveforms"
+        }
+      ],
+      "answer": "| x | y | z | F |\n|---|---|---|---|\n| 0 | 0 | 0 | 1 |\n| 0 | 0 | 1 | 1 |\n| 0 | 1 | 0 | 0 |\n| 0 | 1 | 1 | 0 |\n| 1 | 0 | 0 | 1 |\n| 1 | 0 | 1 | 1 |\n| 1 | 1 | 0 | 0 |\n| 1 | 1 | 1 | 1 |\n\nF = 1 on rows 000, 001, 100, 101, 111, i.e. F = Σ(0,1,4,5,7). Diagram (AND/OR/NOT only): T1 = AND(x, z); T2 = NOT(y); F = OR(T1, T2). Timing: the output wave is the output column read top to bottom: 11001101.",
+      "rubric": [
+        "truth table: rows in ascending order 000 … 111 with 0/1 (the quiz gave 0 for a descending table)",
+        "diagram: only AND, OR, NOT; correct function",
+        "extra credit timing: waves match the table"
+      ]
+    },
+    {
+      "id": "boolean-019",
+      "type": "truthtable",
+      "points": 3,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "truth-table",
+        "logic-diagram",
+        "ascending-order",
+        "timing"
+      ],
+      "prompt": "Provide truth table and logic diagram for the following function: F(w, x, y) = w'(x + y')\n\nYour diagram should consist only of AND, OR, and NOT gates. Write all input combinations for your truth table in **ascending order**. Extra Credit: draw a timing diagram based on your truth table.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Truth table for F(w, x, y) = w'(x + y') (input combinations in ascending order, 0/1 not T/F).",
+          "points": 1,
+          "answer_kind": "truthtable",
+          "config": {
+            "inputs": [
+              "w",
+              "x",
+              "y"
+            ],
+            "outputs": [
+              "F"
+            ],
+            "editable_headers": false,
+            "dontcare": false
+          },
+          "answer": {
+            "inputs": [
+              "w",
+              "x",
+              "y"
+            ],
+            "outputs": [
+              "F"
+            ],
+            "rows": [
+              [
+                "1"
+              ],
+              [
+                "0"
+              ],
+              [
+                "1"
+              ],
+              [
+                "1"
+              ],
+              [
+                "0"
+              ],
+              [
+                "0"
+              ],
+              [
+                "0"
+              ],
+              [
+                "0"
+              ]
+            ]
+          },
+          "check": {
+            "rows": {
+              "F": [
+                1,
+                0,
+                1,
+                1,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          "rubric": "1 = all rows correct and listed in ascending order (000 first); 0 = any wrong row or wrong order"
+        },
+        {
+          "id": "b",
+          "prompt": "Logic diagram using only AND, OR, and NOT gates.",
+          "points": 1,
+          "answer_kind": "circuit",
+          "config": {
+            "inputs": [
+              "w",
+              "x",
+              "y"
+            ],
+            "outputs": [
+              "F"
+            ],
+            "palette": [
+              "AND",
+              "OR",
+              "NOT"
+            ]
+          },
+          "answer": {
+            "kind": "circuit",
+            "components": [
+              {
+                "id": "w",
+                "type": "IN",
+                "name": "w"
+              },
+              {
+                "id": "x",
+                "type": "IN",
+                "name": "x"
+              },
+              {
+                "id": "y",
+                "type": "IN",
+                "name": "y"
+              },
+              {
+                "id": "g1",
+                "type": "NOT"
+              },
+              {
+                "id": "g2",
+                "type": "NOT"
+              },
+              {
+                "id": "g3",
+                "type": "OR",
+                "n": 2
+              },
+              {
+                "id": "g4",
+                "type": "AND",
+                "n": 2
+              },
+              {
+                "id": "outF",
+                "type": "OUT",
+                "name": "F"
+              }
+            ],
+            "wires": [
+              {
+                "from": "w.out",
+                "to": "g1.in"
+              },
+              {
+                "from": "y.out",
+                "to": "g2.in"
+              },
+              {
+                "from": "x.out",
+                "to": "g3.in0"
+              },
+              {
+                "from": "g2.out",
+                "to": "g3.in1"
+              },
+              {
+                "from": "g1.out",
+                "to": "g4.in0"
+              },
+              {
+                "from": "g3.out",
+                "to": "g4.in1"
+              },
+              {
+                "from": "g4.out",
+                "to": "outF.in"
+              }
+            ]
+          },
+          "check": {
+            "circuit": {
+              "outputs": {
+                "F": "w'(x + y')"
+              },
+              "allowed": [
+                "AND",
+                "OR",
+                "NOT"
+              ]
+            }
+          },
+          "rubric": "1 = circuit computes the function with the allowed gates, every input wired; 0 = wrong function or forbidden gates"
+        },
+        {
+          "id": "c",
+          "prompt": "Extra credit: draw a timing diagram based on your truth table.",
+          "points": 1,
+          "answer_kind": "timing",
+          "config": {
+            "signals": [
+              {
+                "name": "w",
+                "wave": "00001111",
+                "given": true
+              },
+              {
+                "name": "x",
+                "wave": "00110011",
+                "given": true
+              },
+              {
+                "name": "y",
+                "wave": "01010101",
+                "given": true
+              },
+              {
+                "name": "F",
+                "given": false
+              }
+            ],
+            "slots": 8,
+            "labels": [
+              "000",
+              "001",
+              "010",
+              "011",
+              "100",
+              "101",
+              "110",
+              "111"
+            ]
+          },
+          "answer": {
+            "signals": [
+              {
+                "name": "w",
+                "wave": "00001111"
+              },
+              {
+                "name": "x",
+                "wave": "00110011"
+              },
+              {
+                "name": "y",
+                "wave": "01010101"
+              },
+              {
+                "name": "F",
+                "wave": "10110000"
+              }
+            ]
+          },
+          "check": {
+            "timing": {
+              "signals": {
+                "F": "10110000"
+              }
+            }
+          },
+          "rubric": "1 = every input drawn in ascending order (000 first) and each output wave correct in every slot; 0 = any wrong slot, inputs not ascending, or a value list instead of waveforms"
+        }
+      ],
+      "answer": "| w | x | y | F |\n|---|---|---|---|\n| 0 | 0 | 0 | 1 |\n| 0 | 0 | 1 | 0 |\n| 0 | 1 | 0 | 1 |\n| 0 | 1 | 1 | 1 |\n| 1 | 0 | 0 | 0 |\n| 1 | 0 | 1 | 0 |\n| 1 | 1 | 0 | 0 |\n| 1 | 1 | 1 | 0 |\n\nF = 1 on rows 000, 010, 011, i.e. F = Σ(0,2,3). Diagram (AND/OR/NOT only): T1 = NOT(w); T2 = NOT(y); T3 = OR(x, T2); F = AND(T1, T3). Timing: the output wave is the output column read top to bottom: 10110000.",
+      "rubric": [
+        "truth table: rows in ascending order 000 … 111 with 0/1 (the quiz gave 0 for a descending table)",
+        "diagram: only AND, OR, NOT; correct function",
+        "extra credit timing: waves match the table"
+      ]
+    },
+    {
+      "id": "boolean-020",
+      "type": "circuit",
+      "points": 1,
+      "difficulty": 1,
+      "source": "quiz5",
+      "tags": [
+        "logic-diagram"
+      ],
+      "prompt": "Draw the digital logic circuit for this Boolean expression: (z(x + y)') ⊕ x",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Draw the digital logic circuit.",
+          "points": 1,
+          "answer_kind": "circuit",
+          "config": {
+            "inputs": [
+              "x",
+              "y",
+              "z"
+            ],
+            "outputs": [
+              "F"
+            ],
+            "palette": [
+              "AND",
+              "OR",
+              "NOT",
+              "NAND",
+              "NOR",
+              "XOR",
+              "XNOR"
+            ]
+          },
+          "answer": {
+            "kind": "circuit",
+            "components": [
+              {
+                "id": "x",
+                "type": "IN",
+                "name": "x"
+              },
+              {
+                "id": "y",
+                "type": "IN",
+                "name": "y"
+              },
+              {
+                "id": "z",
+                "type": "IN",
+                "name": "z"
+              },
+              {
+                "id": "g1",
+                "type": "OR",
+                "n": 2
+              },
+              {
+                "id": "g2",
+                "type": "NOT"
+              },
+              {
+                "id": "g3",
+                "type": "AND",
+                "n": 2
+              },
+              {
+                "id": "g4",
+                "type": "XOR",
+                "n": 2
+              },
+              {
+                "id": "outF",
+                "type": "OUT",
+                "name": "F"
+              }
+            ],
+            "wires": [
+              {
+                "from": "x.out",
+                "to": "g1.in0"
+              },
+              {
+                "from": "y.out",
+                "to": "g1.in1"
+              },
+              {
+                "from": "g1.out",
+                "to": "g2.in"
+              },
+              {
+                "from": "z.out",
+                "to": "g3.in0"
+              },
+              {
+                "from": "g2.out",
+                "to": "g3.in1"
+              },
+              {
+                "from": "g3.out",
+                "to": "g4.in0"
+              },
+              {
+                "from": "x.out",
+                "to": "g4.in1"
+              },
+              {
+                "from": "g4.out",
+                "to": "outF.in"
+              }
+            ]
+          },
+          "check": {
+            "circuit": {
+              "outputs": {
+                "F": "(z(x + y)') ⊕ x"
+              }
+            }
+          },
+          "rubric": "1 = circuit computes the function with the allowed gates, every input wired; 0 = wrong function or forbidden gates"
+        }
+      ],
+      "answer": "Work from the inside out: one gate per operator (OR for +, AND for a product, NOT for ′ — a NOR/NAND may replace an OR/AND followed by NOT, XOR for ⊕), then the outermost operator drives the output.\n\nModel circuit: T1 = OR(x, y); T2 = NOT(T1); T3 = AND(z, T2); F = XOR(T3, x).",
+      "rubric": [
+        "1 = every operator present with the right inputs, nothing extra wired wrong",
+        "0 = wrong grouping (e.g. complementing only one variable instead of the whole group)"
+      ]
+    },
+    {
+      "id": "boolean-021",
+      "type": "circuit",
+      "points": 1,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "logic-diagram"
+      ],
+      "prompt": "Draw the digital logic circuit for this Boolean expression: (x(y + z)') ⊕ y",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Draw the digital logic circuit.",
+          "points": 1,
+          "answer_kind": "circuit",
+          "config": {
+            "inputs": [
+              "x",
+              "y",
+              "z"
+            ],
+            "outputs": [
+              "F"
+            ],
+            "palette": [
+              "AND",
+              "OR",
+              "NOT",
+              "NAND",
+              "NOR",
+              "XOR",
+              "XNOR"
+            ]
+          },
+          "answer": {
+            "kind": "circuit",
+            "components": [
+              {
+                "id": "x",
+                "type": "IN",
+                "name": "x"
+              },
+              {
+                "id": "y",
+                "type": "IN",
+                "name": "y"
+              },
+              {
+                "id": "z",
+                "type": "IN",
+                "name": "z"
+              },
+              {
+                "id": "g1",
+                "type": "OR",
+                "n": 2
+              },
+              {
+                "id": "g2",
+                "type": "NOT"
+              },
+              {
+                "id": "g3",
+                "type": "AND",
+                "n": 2
+              },
+              {
+                "id": "g4",
+                "type": "XOR",
+                "n": 2
+              },
+              {
+                "id": "outF",
+                "type": "OUT",
+                "name": "F"
+              }
+            ],
+            "wires": [
+              {
+                "from": "y.out",
+                "to": "g1.in0"
+              },
+              {
+                "from": "z.out",
+                "to": "g1.in1"
+              },
+              {
+                "from": "g1.out",
+                "to": "g2.in"
+              },
+              {
+                "from": "x.out",
+                "to": "g3.in0"
+              },
+              {
+                "from": "g2.out",
+                "to": "g3.in1"
+              },
+              {
+                "from": "g3.out",
+                "to": "g4.in0"
+              },
+              {
+                "from": "y.out",
+                "to": "g4.in1"
+              },
+              {
+                "from": "g4.out",
+                "to": "outF.in"
+              }
+            ]
+          },
+          "check": {
+            "circuit": {
+              "outputs": {
+                "F": "(x(y + z)') ⊕ y"
+              }
+            }
+          },
+          "rubric": "1 = circuit computes the function with the allowed gates, every input wired; 0 = wrong function or forbidden gates"
+        }
+      ],
+      "answer": "Work from the inside out: one gate per operator (OR for +, AND for a product, NOT for ′ — a NOR/NAND may replace an OR/AND followed by NOT, XOR for ⊕), then the outermost operator drives the output.\n\nModel circuit: T1 = OR(y, z); T2 = NOT(T1); T3 = AND(x, T2); F = XOR(T3, y).",
+      "rubric": [
+        "1 = every operator present with the right inputs, nothing extra wired wrong",
+        "0 = wrong grouping (e.g. complementing only one variable instead of the whole group)"
+      ]
+    },
+    {
+      "id": "boolean-022",
+      "type": "circuit",
+      "points": 1,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "logic-diagram"
+      ],
+      "prompt": "Draw the digital logic circuit for this Boolean expression: ((x + y)z') ⊕ z",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Draw the digital logic circuit.",
+          "points": 1,
+          "answer_kind": "circuit",
+          "config": {
+            "inputs": [
+              "x",
+              "y",
+              "z"
+            ],
+            "outputs": [
+              "F"
+            ],
+            "palette": [
+              "AND",
+              "OR",
+              "NOT",
+              "NAND",
+              "NOR",
+              "XOR",
+              "XNOR"
+            ]
+          },
+          "answer": {
+            "kind": "circuit",
+            "components": [
+              {
+                "id": "x",
+                "type": "IN",
+                "name": "x"
+              },
+              {
+                "id": "y",
+                "type": "IN",
+                "name": "y"
+              },
+              {
+                "id": "z",
+                "type": "IN",
+                "name": "z"
+              },
+              {
+                "id": "g1",
+                "type": "OR",
+                "n": 2
+              },
+              {
+                "id": "g2",
+                "type": "NOT"
+              },
+              {
+                "id": "g3",
+                "type": "AND",
+                "n": 2
+              },
+              {
+                "id": "g4",
+                "type": "XOR",
+                "n": 2
+              },
+              {
+                "id": "outF",
+                "type": "OUT",
+                "name": "F"
+              }
+            ],
+            "wires": [
+              {
+                "from": "x.out",
+                "to": "g1.in0"
+              },
+              {
+                "from": "y.out",
+                "to": "g1.in1"
+              },
+              {
+                "from": "z.out",
+                "to": "g2.in"
+              },
+              {
+                "from": "g1.out",
+                "to": "g3.in0"
+              },
+              {
+                "from": "g2.out",
+                "to": "g3.in1"
+              },
+              {
+                "from": "g3.out",
+                "to": "g4.in0"
+              },
+              {
+                "from": "z.out",
+                "to": "g4.in1"
+              },
+              {
+                "from": "g4.out",
+                "to": "outF.in"
+              }
+            ]
+          },
+          "check": {
+            "circuit": {
+              "outputs": {
+                "F": "((x + y)z') ⊕ z"
+              }
+            }
+          },
+          "rubric": "1 = circuit computes the function with the allowed gates, every input wired; 0 = wrong function or forbidden gates"
+        }
+      ],
+      "answer": "Work from the inside out: one gate per operator (OR for +, AND for a product, NOT for ′ — a NOR/NAND may replace an OR/AND followed by NOT, XOR for ⊕), then the outermost operator drives the output.\n\nModel circuit: T1 = OR(x, y); T2 = NOT(z); T3 = AND(T1, T2); F = XOR(T3, z).",
+      "rubric": [
+        "1 = every operator present with the right inputs, nothing extra wired wrong",
+        "0 = wrong grouping (e.g. complementing only one variable instead of the whole group)"
+      ]
+    },
+    {
+      "id": "boolean-023",
+      "type": "circuit",
+      "points": 1,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "logic-diagram"
+      ],
+      "prompt": "Draw the digital logic circuit for this Boolean expression: (xy)' + (y ⊕ z)",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Draw the digital logic circuit.",
+          "points": 1,
+          "answer_kind": "circuit",
+          "config": {
+            "inputs": [
+              "x",
+              "y",
+              "z"
+            ],
+            "outputs": [
+              "F"
+            ],
+            "palette": [
+              "AND",
+              "OR",
+              "NOT",
+              "NAND",
+              "NOR",
+              "XOR",
+              "XNOR"
+            ]
+          },
+          "answer": {
+            "kind": "circuit",
+            "components": [
+              {
+                "id": "x",
+                "type": "IN",
+                "name": "x"
+              },
+              {
+                "id": "y",
+                "type": "IN",
+                "name": "y"
+              },
+              {
+                "id": "z",
+                "type": "IN",
+                "name": "z"
+              },
+              {
+                "id": "g1",
+                "type": "AND",
+                "n": 2
+              },
+              {
+                "id": "g2",
+                "type": "NOT"
+              },
+              {
+                "id": "g3",
+                "type": "XOR",
+                "n": 2
+              },
+              {
+                "id": "g4",
+                "type": "OR",
+                "n": 2
+              },
+              {
+                "id": "outF",
+                "type": "OUT",
+                "name": "F"
+              }
+            ],
+            "wires": [
+              {
+                "from": "x.out",
+                "to": "g1.in0"
+              },
+              {
+                "from": "y.out",
+                "to": "g1.in1"
+              },
+              {
+                "from": "g1.out",
+                "to": "g2.in"
+              },
+              {
+                "from": "y.out",
+                "to": "g3.in0"
+              },
+              {
+                "from": "z.out",
+                "to": "g3.in1"
+              },
+              {
+                "from": "g2.out",
+                "to": "g4.in0"
+              },
+              {
+                "from": "g3.out",
+                "to": "g4.in1"
+              },
+              {
+                "from": "g4.out",
+                "to": "outF.in"
+              }
+            ]
+          },
+          "check": {
+            "circuit": {
+              "outputs": {
+                "F": "(xy)' + (y ⊕ z)"
+              }
+            }
+          },
+          "rubric": "1 = circuit computes the function with the allowed gates, every input wired; 0 = wrong function or forbidden gates"
+        }
+      ],
+      "answer": "Work from the inside out: one gate per operator (OR for +, AND for a product, NOT for ′ — a NOR/NAND may replace an OR/AND followed by NOT, XOR for ⊕), then the outermost operator drives the output.\n\nModel circuit: T1 = AND(x, y); T2 = NOT(T1); T3 = XOR(y, z); F = OR(T2, T3).",
+      "rubric": [
+        "1 = every operator present with the right inputs, nothing extra wired wrong",
+        "0 = wrong grouping (e.g. complementing only one variable instead of the whole group)"
+      ]
+    },
+    {
+      "id": "boolean-024",
+      "type": "circuit",
+      "points": 1,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "logic-diagram"
+      ],
+      "prompt": "Draw the digital logic circuit for this Boolean expression: (x' + yz) ⊕ z",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Draw the digital logic circuit.",
+          "points": 1,
+          "answer_kind": "circuit",
+          "config": {
+            "inputs": [
+              "x",
+              "y",
+              "z"
+            ],
+            "outputs": [
+              "F"
+            ],
+            "palette": [
+              "AND",
+              "OR",
+              "NOT",
+              "NAND",
+              "NOR",
+              "XOR",
+              "XNOR"
+            ]
+          },
+          "answer": {
+            "kind": "circuit",
+            "components": [
+              {
+                "id": "x",
+                "type": "IN",
+                "name": "x"
+              },
+              {
+                "id": "y",
+                "type": "IN",
+                "name": "y"
+              },
+              {
+                "id": "z",
+                "type": "IN",
+                "name": "z"
+              },
+              {
+                "id": "g1",
+                "type": "NOT"
+              },
+              {
+                "id": "g2",
+                "type": "AND",
+                "n": 2
+              },
+              {
+                "id": "g3",
+                "type": "OR",
+                "n": 2
+              },
+              {
+                "id": "g4",
+                "type": "XOR",
+                "n": 2
+              },
+              {
+                "id": "outF",
+                "type": "OUT",
+                "name": "F"
+              }
+            ],
+            "wires": [
+              {
+                "from": "x.out",
+                "to": "g1.in"
+              },
+              {
+                "from": "y.out",
+                "to": "g2.in0"
+              },
+              {
+                "from": "z.out",
+                "to": "g2.in1"
+              },
+              {
+                "from": "g1.out",
+                "to": "g3.in0"
+              },
+              {
+                "from": "g2.out",
+                "to": "g3.in1"
+              },
+              {
+                "from": "g3.out",
+                "to": "g4.in0"
+              },
+              {
+                "from": "z.out",
+                "to": "g4.in1"
+              },
+              {
+                "from": "g4.out",
+                "to": "outF.in"
+              }
+            ]
+          },
+          "check": {
+            "circuit": {
+              "outputs": {
+                "F": "(x' + yz) ⊕ z"
+              }
+            }
+          },
+          "rubric": "1 = circuit computes the function with the allowed gates, every input wired; 0 = wrong function or forbidden gates"
+        }
+      ],
+      "answer": "Work from the inside out: one gate per operator (OR for +, AND for a product, NOT for ′ — a NOR/NAND may replace an OR/AND followed by NOT, XOR for ⊕), then the outermost operator drives the output.\n\nModel circuit: T1 = NOT(x); T2 = AND(y, z); T3 = OR(T1, T2); F = XOR(T3, z).",
+      "rubric": [
+        "1 = every operator present with the right inputs, nothing extra wired wrong",
+        "0 = wrong grouping (e.g. complementing only one variable instead of the whole group)"
+      ]
+    },
+    {
+      "id": "boolean-025",
+      "type": "circuit",
+      "points": 1,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "logic-diagram"
+      ],
+      "prompt": "Draw the digital logic circuit for this Boolean expression: ((x ⊕ y) + z)'",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Draw the digital logic circuit.",
+          "points": 1,
+          "answer_kind": "circuit",
+          "config": {
+            "inputs": [
+              "x",
+              "y",
+              "z"
+            ],
+            "outputs": [
+              "F"
+            ],
+            "palette": [
+              "AND",
+              "OR",
+              "NOT",
+              "NAND",
+              "NOR",
+              "XOR",
+              "XNOR"
+            ]
+          },
+          "answer": {
+            "kind": "circuit",
+            "components": [
+              {
+                "id": "x",
+                "type": "IN",
+                "name": "x"
+              },
+              {
+                "id": "y",
+                "type": "IN",
+                "name": "y"
+              },
+              {
+                "id": "z",
+                "type": "IN",
+                "name": "z"
+              },
+              {
+                "id": "g1",
+                "type": "XOR",
+                "n": 2
+              },
+              {
+                "id": "g2",
+                "type": "OR",
+                "n": 2
+              },
+              {
+                "id": "g3",
+                "type": "NOT"
+              },
+              {
+                "id": "outF",
+                "type": "OUT",
+                "name": "F"
+              }
+            ],
+            "wires": [
+              {
+                "from": "x.out",
+                "to": "g1.in0"
+              },
+              {
+                "from": "y.out",
+                "to": "g1.in1"
+              },
+              {
+                "from": "g1.out",
+                "to": "g2.in0"
+              },
+              {
+                "from": "z.out",
+                "to": "g2.in1"
+              },
+              {
+                "from": "g2.out",
+                "to": "g3.in"
+              },
+              {
+                "from": "g3.out",
+                "to": "outF.in"
+              }
+            ]
+          },
+          "check": {
+            "circuit": {
+              "outputs": {
+                "F": "((x ⊕ y) + z)'"
+              }
+            }
+          },
+          "rubric": "1 = circuit computes the function with the allowed gates, every input wired; 0 = wrong function or forbidden gates"
+        }
+      ],
+      "answer": "Work from the inside out: one gate per operator (OR for +, AND for a product, NOT for ′ — a NOR/NAND may replace an OR/AND followed by NOT, XOR for ⊕), then the outermost operator drives the output.\n\nModel circuit: T1 = XOR(x, y); T2 = OR(T1, z); F = NOT(T2).",
+      "rubric": [
+        "1 = every operator present with the right inputs, nothing extra wired wrong",
+        "0 = wrong grouping (e.g. complementing only one variable instead of the whole group)"
+      ]
+    },
+    {
+      "id": "boolean-026",
+      "type": "circuit",
+      "points": 1,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "logic-diagram"
+      ],
+      "prompt": "Draw the digital logic circuit for this Boolean expression: (x + y)(y ⊕ z)'",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Draw the digital logic circuit.",
+          "points": 1,
+          "answer_kind": "circuit",
+          "config": {
+            "inputs": [
+              "x",
+              "y",
+              "z"
+            ],
+            "outputs": [
+              "F"
+            ],
+            "palette": [
+              "AND",
+              "OR",
+              "NOT",
+              "NAND",
+              "NOR",
+              "XOR",
+              "XNOR"
+            ]
+          },
+          "answer": {
+            "kind": "circuit",
+            "components": [
+              {
+                "id": "x",
+                "type": "IN",
+                "name": "x"
+              },
+              {
+                "id": "y",
+                "type": "IN",
+                "name": "y"
+              },
+              {
+                "id": "z",
+                "type": "IN",
+                "name": "z"
+              },
+              {
+                "id": "g1",
+                "type": "OR",
+                "n": 2
+              },
+              {
+                "id": "g2",
+                "type": "XOR",
+                "n": 2
+              },
+              {
+                "id": "g3",
+                "type": "NOT"
+              },
+              {
+                "id": "g4",
+                "type": "AND",
+                "n": 2
+              },
+              {
+                "id": "outF",
+                "type": "OUT",
+                "name": "F"
+              }
+            ],
+            "wires": [
+              {
+                "from": "x.out",
+                "to": "g1.in0"
+              },
+              {
+                "from": "y.out",
+                "to": "g1.in1"
+              },
+              {
+                "from": "y.out",
+                "to": "g2.in0"
+              },
+              {
+                "from": "z.out",
+                "to": "g2.in1"
+              },
+              {
+                "from": "g2.out",
+                "to": "g3.in"
+              },
+              {
+                "from": "g1.out",
+                "to": "g4.in0"
+              },
+              {
+                "from": "g3.out",
+                "to": "g4.in1"
+              },
+              {
+                "from": "g4.out",
+                "to": "outF.in"
+              }
+            ]
+          },
+          "check": {
+            "circuit": {
+              "outputs": {
+                "F": "(x + y)(y ⊕ z)'"
+              }
+            }
+          },
+          "rubric": "1 = circuit computes the function with the allowed gates, every input wired; 0 = wrong function or forbidden gates"
+        }
+      ],
+      "answer": "Work from the inside out: one gate per operator (OR for +, AND for a product, NOT for ′ — a NOR/NAND may replace an OR/AND followed by NOT, XOR for ⊕), then the outermost operator drives the output.\n\nModel circuit: T1 = OR(x, y); T2 = XOR(y, z); T3 = NOT(T2); F = AND(T1, T3).",
+      "rubric": [
+        "1 = every operator present with the right inputs, nothing extra wired wrong",
+        "0 = wrong grouping (e.g. complementing only one variable instead of the whole group)"
+      ]
+    },
+    {
+      "id": "boolean-027",
+      "type": "expr",
+      "points": 4,
+      "difficulty": 1,
+      "source": "textbook-2.2",
+      "tags": [
+        "simplify",
+        "2.2"
+      ],
+      "prompt": "(Mano 2.2) Simplify the following Boolean expressions to a minimum number of literals.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Simplify xy + xy'",
+          "points": 1,
+          "answer_kind": "expr",
+          "config": {
+            "vars": [
+              "x",
+              "y"
+            ],
+            "label": "="
+          },
+          "answer": {
+            "text": "x"
+          },
+          "check": {
+            "equiv": "xy + xy'",
+            "vars": [
+              "x",
+              "y"
+            ],
+            "literals_max": 1
+          },
+          "rubric": "1 = equivalent and reduced to 1 literal; 0 = otherwise"
+        },
+        {
+          "id": "b",
+          "prompt": "Simplify (x + y)(x + y')",
+          "points": 1,
+          "answer_kind": "expr",
+          "config": {
+            "vars": [
+              "x",
+              "y"
+            ],
+            "label": "="
+          },
+          "answer": {
+            "text": "x"
+          },
+          "check": {
+            "equiv": "(x + y)(x + y')",
+            "vars": [
+              "x",
+              "y"
+            ],
+            "literals_max": 1
+          },
+          "rubric": "1 = equivalent and reduced to 1 literal; 0 = otherwise"
+        },
+        {
+          "id": "c",
+          "prompt": "Simplify xyz + x'y + xyz'",
+          "points": 1,
+          "answer_kind": "expr",
+          "config": {
+            "vars": [
+              "x",
+              "y",
+              "z"
+            ],
+            "label": "="
+          },
+          "answer": {
+            "text": "y"
+          },
+          "check": {
+            "equiv": "xyz + x'y + xyz'",
+            "vars": [
+              "x",
+              "y",
+              "z"
+            ],
+            "literals_max": 1
+          },
+          "rubric": "1 = equivalent and reduced to 1 literal; 0 = otherwise"
+        },
+        {
+          "id": "d",
+          "prompt": "Simplify (A + B)'(A' + B')'",
+          "points": 1,
+          "answer_kind": "expr",
+          "config": {
+            "vars": [
+              "A",
+              "B"
+            ],
+            "label": "="
+          },
+          "answer": {
+            "text": "0"
+          },
+          "check": {
+            "equiv": "(A + B)'(A' + B')'",
+            "vars": [
+              "A",
+              "B"
+            ]
+          },
+          "rubric": "1 = equivalent and reduced to 0 literals; 0 = otherwise"
+        }
+      ],
+      "answer": "(a) xy + xy′ = x(y + y′) = x. (b) (x + y)(x + y′) = x + yy′ = x. (c) xyz + xyz′ = xy; xy + x′y = y. (d) (A + B)′(A′ + B′)′ = A′B′ · AB = 0.",
+      "rubric": [
+        "1 point each, fully reduced"
+      ]
+    },
+    {
+      "id": "boolean-028",
+      "type": "expr",
+      "points": 5,
+      "difficulty": 2,
+      "source": "textbook-2.3",
+      "tags": [
+        "simplify",
+        "2.3"
+      ],
+      "prompt": "(Mano 2.3) Simplify the following Boolean expressions to a minimum number of literals.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Simplify ABC + A'B + ABC'",
+          "points": 1,
+          "answer_kind": "expr",
+          "config": {
+            "vars": [
+              "A",
+              "B",
+              "C"
+            ],
+            "label": "="
+          },
+          "answer": {
+            "text": "B"
+          },
+          "check": {
+            "equiv": "ABC + A'B + ABC'",
+            "vars": [
+              "A",
+              "B",
+              "C"
+            ],
+            "literals_max": 1
+          },
+          "rubric": "1 = equivalent and reduced to 1 literal; 0 = otherwise"
+        },
+        {
+          "id": "b",
+          "prompt": "Simplify x'yz + xz",
+          "points": 1,
+          "answer_kind": "expr",
+          "config": {
+            "vars": [
+              "x",
+              "y",
+              "z"
+            ],
+            "label": "="
+          },
+          "answer": {
+            "text": "(x + y)z"
+          },
+          "check": {
+            "equiv": "x'yz + xz",
+            "vars": [
+              "x",
+              "y",
+              "z"
+            ],
+            "literals_max": 3
+          },
+          "rubric": "1 = equivalent and reduced to 3 literals; 0 = otherwise"
+        },
+        {
+          "id": "c",
+          "prompt": "Simplify (x + y)'(x' + y')",
+          "points": 1,
+          "answer_kind": "expr",
+          "config": {
+            "vars": [
+              "x",
+              "y"
+            ],
+            "label": "="
+          },
+          "answer": {
+            "text": "x'y'"
+          },
+          "check": {
+            "equiv": "(x + y)'(x' + y')",
+            "vars": [
+              "x",
+              "y"
+            ],
+            "literals_max": 2
+          },
+          "rubric": "1 = equivalent and reduced to 2 literals; 0 = otherwise"
+        },
+        {
+          "id": "d",
+          "prompt": "Simplify xy + x(wz + wz')",
+          "points": 1,
+          "answer_kind": "expr",
+          "config": {
+            "vars": [
+              "w",
+              "x",
+              "y",
+              "z"
+            ],
+            "label": "="
+          },
+          "answer": {
+            "text": "x(w + y)"
+          },
+          "check": {
+            "equiv": "xy + x(wz + wz')",
+            "vars": [
+              "w",
+              "x",
+              "y",
+              "z"
+            ],
+            "literals_max": 3
+          },
+          "rubric": "1 = equivalent and reduced to 3 literals; 0 = otherwise"
+        },
+        {
+          "id": "e",
+          "prompt": "Simplify (BC' + A'D)(AB' + CD')",
+          "points": 1,
+          "answer_kind": "expr",
+          "config": {
+            "vars": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "label": "="
+          },
+          "answer": {
+            "text": "0"
+          },
+          "check": {
+            "equiv": "(BC' + A'D)(AB' + CD')",
+            "vars": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ]
+          },
+          "rubric": "1 = equivalent and reduced to 0 literals; 0 = otherwise"
+        }
+      ],
+      "answer": "(a) ABC + ABC′ = AB; AB + A′B = B. (b) x′yz + xz = z(x′y + x) = z(x + y). (c) (x + y)′(x′ + y′) = x′y′(x′ + y′) = x′y′. (d) x(wz + wz′) = xw, so xy + xw = x(y + w). (e) every product of a term from the first factor with a term from the second contains a variable and its complement, so the result is 0.",
+      "rubric": [
+        "1 point each, fully reduced"
+      ]
+    },
+    {
+      "id": "boolean-029",
+      "type": "expr",
+      "points": 1,
+      "difficulty": 1,
+      "source": "textbook-2.4",
+      "tags": [
+        "simplify",
+        "2.4"
+      ],
+      "prompt": "(Mano 2.4a) Reduce A′C′ + ABC + AC′ to three literals.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Reduced expression",
+          "points": 1,
+          "answer_kind": "expr",
+          "config": {
+            "vars": [
+              "A",
+              "B",
+              "C"
+            ],
+            "label": "="
+          },
+          "answer": {
+            "text": "C' + AB"
+          },
+          "check": {
+            "equiv": "A'C' + ABC + AC'",
+            "vars": [
+              "A",
+              "B",
+              "C"
+            ],
+            "literals_max": 3
+          },
+          "rubric": "1 = correct simplified expression; 0 = otherwise"
+        }
+      ],
+      "answer": "A′C′ + AC′ = C′. C′ + ABC = (C′ + C)(C′ + AB) = C′ + AB.",
+      "rubric": [
+        "1 = C′ + AB (3 literals)"
+      ]
+    },
+    {
+      "id": "boolean-030",
+      "type": "truthtable",
+      "points": 2,
+      "difficulty": 1,
+      "source": "textbook-2.11",
+      "tags": [
+        "truth-table",
+        "ascending-order",
+        "2.11"
+      ],
+      "prompt": "(Mano 2.11a) List the truth table of the function F = xy + xy′ + y′z. Then simplify F.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Truth table (ascending order)",
+          "points": 1,
+          "answer_kind": "truthtable",
+          "config": {
+            "inputs": [
+              "x",
+              "y",
+              "z"
+            ],
+            "outputs": [
+              "F"
+            ],
+            "editable_headers": false,
+            "dontcare": false
+          },
+          "answer": {
+            "inputs": [
+              "x",
+              "y",
+              "z"
+            ],
+            "outputs": [
+              "F"
+            ],
+            "rows": [
+              [
+                "0"
+              ],
+              [
+                "1"
+              ],
+              [
+                "0"
+              ],
+              [
+                "0"
+              ],
+              [
+                "1"
+              ],
+              [
+                "1"
+              ],
+              [
+                "1"
+              ],
+              [
+                "1"
+              ]
+            ]
+          },
+          "check": {
+            "rows": {
+              "F": [
+                0,
+                1,
+                0,
+                0,
+                1,
+                1,
+                1,
+                1
+              ]
+            }
+          },
+          "rubric": "1 = all rows correct and listed in ascending order (000 first); 0 = any wrong row or wrong order"
+        },
+        {
+          "id": "b",
+          "prompt": "Simplified F",
+          "points": 1,
+          "answer_kind": "expr",
+          "config": {
+            "vars": [
+              "x",
+              "y",
+              "z"
+            ],
+            "label": "F ="
+          },
+          "answer": {
+            "text": "x + y'z"
+          },
+          "check": {
+            "equiv": "xy + xy' + y'z",
+            "vars": [
+              "x",
+              "y",
+              "z"
+            ],
+            "form": "sop",
+            "literals_max": 3
+          },
+          "rubric": "1 = correct simplified expression; 0 = otherwise"
+        }
+      ],
+      "answer": "F = 1 on rows 001, 100, 101, 110, 111 (Σ(1,4,5,6,7)). xy + xy′ = x, so F = x + y′z.",
+      "rubric": [
+        "1 point each"
+      ]
+    },
+    {
+      "id": "boolean-031",
+      "type": "circuit",
+      "points": 3,
+      "difficulty": 1,
+      "source": "textbook-2.13",
+      "tags": [
+        "logic-diagram",
+        "2.13"
+      ],
+      "prompt": "(Mano 2.13) Draw logic diagrams to implement the following Boolean expressions (inputs u, x, y, z; output F).",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Draw F = (u + x')(y' + z)",
+          "points": 1,
+          "answer_kind": "circuit",
+          "config": {
+            "inputs": [
+              "u",
+              "x",
+              "y",
+              "z"
+            ],
+            "outputs": [
+              "F"
+            ],
+            "palette": [
+              "AND",
+              "OR",
+              "NOT",
+              "NAND",
+              "NOR",
+              "XOR",
+              "XNOR"
+            ]
+          },
+          "answer": {
+            "kind": "circuit",
+            "components": [
+              {
+                "id": "u",
+                "type": "IN",
+                "name": "u"
+              },
+              {
+                "id": "x",
+                "type": "IN",
+                "name": "x"
+              },
+              {
+                "id": "y",
+                "type": "IN",
+                "name": "y"
+              },
+              {
+                "id": "z",
+                "type": "IN",
+                "name": "z"
+              },
+              {
+                "id": "g1",
+                "type": "NOT"
+              },
+              {
+                "id": "g2",
+                "type": "OR",
+                "n": 2
+              },
+              {
+                "id": "g3",
+                "type": "NOT"
+              },
+              {
+                "id": "g4",
+                "type": "OR",
+                "n": 2
+              },
+              {
+                "id": "g5",
+                "type": "AND",
+                "n": 2
+              },
+              {
+                "id": "outF",
+                "type": "OUT",
+                "name": "F"
+              }
+            ],
+            "wires": [
+              {
+                "from": "x.out",
+                "to": "g1.in"
+              },
+              {
+                "from": "u.out",
+                "to": "g2.in0"
+              },
+              {
+                "from": "g1.out",
+                "to": "g2.in1"
+              },
+              {
+                "from": "y.out",
+                "to": "g3.in"
+              },
+              {
+                "from": "g3.out",
+                "to": "g4.in0"
+              },
+              {
+                "from": "z.out",
+                "to": "g4.in1"
+              },
+              {
+                "from": "g2.out",
+                "to": "g5.in0"
+              },
+              {
+                "from": "g4.out",
+                "to": "g5.in1"
+              },
+              {
+                "from": "g5.out",
+                "to": "outF.in"
+              }
+            ]
+          },
+          "check": {
+            "circuit": {
+              "outputs": {
+                "F": "(u + x')(y' + z)"
+              }
+            }
+          },
+          "rubric": "1 = circuit computes the function with the allowed gates, every input wired; 0 = wrong function or forbidden gates"
+        },
+        {
+          "id": "b",
+          "prompt": "Draw F = (u' + x')(y + z')",
+          "points": 1,
+          "answer_kind": "circuit",
+          "config": {
+            "inputs": [
+              "u",
+              "x",
+              "y",
+              "z"
+            ],
+            "outputs": [
+              "F"
+            ],
+            "palette": [
+              "AND",
+              "OR",
+              "NOT",
+              "NAND",
+              "NOR",
+              "XOR",
+              "XNOR"
+            ]
+          },
+          "answer": {
+            "kind": "circuit",
+            "components": [
+              {
+                "id": "u",
+                "type": "IN",
+                "name": "u"
+              },
+              {
+                "id": "x",
+                "type": "IN",
+                "name": "x"
+              },
+              {
+                "id": "y",
+                "type": "IN",
+                "name": "y"
+              },
+              {
+                "id": "z",
+                "type": "IN",
+                "name": "z"
+              },
+              {
+                "id": "g1",
+                "type": "NOT"
+              },
+              {
+                "id": "g2",
+                "type": "NOT"
+              },
+              {
+                "id": "g3",
+                "type": "OR",
+                "n": 2
+              },
+              {
+                "id": "g4",
+                "type": "NOT"
+              },
+              {
+                "id": "g5",
+                "type": "OR",
+                "n": 2
+              },
+              {
+                "id": "g6",
+                "type": "AND",
+                "n": 2
+              },
+              {
+                "id": "outF",
+                "type": "OUT",
+                "name": "F"
+              }
+            ],
+            "wires": [
+              {
+                "from": "u.out",
+                "to": "g1.in"
+              },
+              {
+                "from": "x.out",
+                "to": "g2.in"
+              },
+              {
+                "from": "g1.out",
+                "to": "g3.in0"
+              },
+              {
+                "from": "g2.out",
+                "to": "g3.in1"
+              },
+              {
+                "from": "z.out",
+                "to": "g4.in"
+              },
+              {
+                "from": "y.out",
+                "to": "g5.in0"
+              },
+              {
+                "from": "g4.out",
+                "to": "g5.in1"
+              },
+              {
+                "from": "g3.out",
+                "to": "g6.in0"
+              },
+              {
+                "from": "g5.out",
+                "to": "g6.in1"
+              },
+              {
+                "from": "g6.out",
+                "to": "outF.in"
+              }
+            ]
+          },
+          "check": {
+            "circuit": {
+              "outputs": {
+                "F": "(u' + x')(y + z')"
+              }
+            }
+          },
+          "rubric": "1 = circuit computes the function with the allowed gates, every input wired; 0 = wrong function or forbidden gates"
+        },
+        {
+          "id": "c",
+          "prompt": "Draw F = u(x ⊕ z) + y'",
+          "points": 1,
+          "answer_kind": "circuit",
+          "config": {
+            "inputs": [
+              "u",
+              "x",
+              "y",
+              "z"
+            ],
+            "outputs": [
+              "F"
+            ],
+            "palette": [
+              "AND",
+              "OR",
+              "NOT",
+              "NAND",
+              "NOR",
+              "XOR",
+              "XNOR"
+            ]
+          },
+          "answer": {
+            "kind": "circuit",
+            "components": [
+              {
+                "id": "u",
+                "type": "IN",
+                "name": "u"
+              },
+              {
+                "id": "x",
+                "type": "IN",
+                "name": "x"
+              },
+              {
+                "id": "y",
+                "type": "IN",
+                "name": "y"
+              },
+              {
+                "id": "z",
+                "type": "IN",
+                "name": "z"
+              },
+              {
+                "id": "g1",
+                "type": "XOR",
+                "n": 2
+              },
+              {
+                "id": "g2",
+                "type": "AND",
+                "n": 2
+              },
+              {
+                "id": "g3",
+                "type": "NOT"
+              },
+              {
+                "id": "g4",
+                "type": "OR",
+                "n": 2
+              },
+              {
+                "id": "outF",
+                "type": "OUT",
+                "name": "F"
+              }
+            ],
+            "wires": [
+              {
+                "from": "x.out",
+                "to": "g1.in0"
+              },
+              {
+                "from": "z.out",
+                "to": "g1.in1"
+              },
+              {
+                "from": "u.out",
+                "to": "g2.in0"
+              },
+              {
+                "from": "g1.out",
+                "to": "g2.in1"
+              },
+              {
+                "from": "y.out",
+                "to": "g3.in"
+              },
+              {
+                "from": "g2.out",
+                "to": "g4.in0"
+              },
+              {
+                "from": "g3.out",
+                "to": "g4.in1"
+              },
+              {
+                "from": "g4.out",
+                "to": "outF.in"
+              }
+            ]
+          },
+          "check": {
+            "circuit": {
+              "outputs": {
+                "F": "u(x ⊕ z) + y'"
+              }
+            }
+          },
+          "rubric": "1 = circuit computes the function with the allowed gates, every input wired; 0 = wrong function or forbidden gates"
+        }
+      ],
+      "answer": "(a) two ORs (u + x′, y′ + z) into an AND, with inverters on x and y. (c) OR(u′, x′) and OR(y, z′) into an AND. (d) XOR(x, z) ANDed with u, then ORed with y′.",
+      "rubric": [
+        "1 point per correct diagram"
+      ]
+    },
+    {
+      "id": "boolean-032",
+      "type": "numbers",
+      "points": 5,
+      "difficulty": 1,
+      "source": "textbook-2.12",
+      "tags": [
+        "bitwise",
+        "2.12"
+      ],
+      "prompt": "(Mano 2.12) Given two 8-bit strings A = 10110001 and B = 10101100, evaluate the 8-bit result of each bitwise operation.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "AND",
+          "points": 1,
+          "answer_kind": "bits",
+          "config": {
+            "registers": [
+              {
+                "label": "AND",
+                "width": 8
+              }
+            ],
+            "labels": true
+          },
+          "answer": {
+            "registers": [
+              "10100000"
+            ]
+          },
+          "check": {
+            "registers": [
+              "10100000"
+            ]
+          },
+          "rubric": "1 = every bit correct; 0 = any bit wrong"
+        },
+        {
+          "id": "b",
+          "prompt": "OR",
+          "points": 1,
+          "answer_kind": "bits",
+          "config": {
+            "registers": [
+              {
+                "label": "OR",
+                "width": 8
+              }
+            ],
+            "labels": true
+          },
+          "answer": {
+            "registers": [
+              "10111101"
+            ]
+          },
+          "check": {
+            "registers": [
+              "10111101"
+            ]
+          },
+          "rubric": "1 = every bit correct; 0 = any bit wrong"
+        },
+        {
+          "id": "c",
+          "prompt": "XOR",
+          "points": 1,
+          "answer_kind": "bits",
+          "config": {
+            "registers": [
+              {
+                "label": "XOR",
+                "width": 8
+              }
+            ],
+            "labels": true
+          },
+          "answer": {
+            "registers": [
+              "00011101"
+            ]
+          },
+          "check": {
+            "registers": [
+              "00011101"
+            ]
+          },
+          "rubric": "1 = every bit correct; 0 = any bit wrong"
+        },
+        {
+          "id": "d",
+          "prompt": "NOT A",
+          "points": 1,
+          "answer_kind": "bits",
+          "config": {
+            "registers": [
+              {
+                "label": "NOT A",
+                "width": 8
+              }
+            ],
+            "labels": true
+          },
+          "answer": {
+            "registers": [
+              "01001110"
+            ]
+          },
+          "check": {
+            "registers": [
+              "01001110"
+            ]
+          },
+          "rubric": "1 = every bit correct; 0 = any bit wrong"
+        },
+        {
+          "id": "e",
+          "prompt": "NOT B",
+          "points": 1,
+          "answer_kind": "bits",
+          "config": {
+            "registers": [
+              {
+                "label": "NOT B",
+                "width": 8
+              }
+            ],
+            "labels": true
+          },
+          "answer": {
+            "registers": [
+              "01010011"
+            ]
+          },
+          "check": {
+            "registers": [
+              "01010011"
+            ]
+          },
+          "rubric": "1 = every bit correct; 0 = any bit wrong"
+        }
+      ],
+      "answer": "Bit by bit: AND = 10100000, OR = 10111101, XOR = 00011101, NOT A = 01001110, NOT B = 01010011.",
+      "rubric": [
+        "1 point each"
+      ]
+    },
+    {
+      "id": "boolean-033",
+      "type": "expr",
+      "points": 1,
+      "difficulty": 1,
+      "source": "textbook-2.9",
+      "tags": [
+        "complement",
+        "demorgan",
+        "2.9"
+      ],
+      "prompt": "(Mano 2.9a) Find the complement of F = xy′ + x′y. Simplify to a sum of products.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "F′ =",
+          "points": 1,
+          "answer_kind": "expr",
+          "config": {
+            "vars": [
+              "x",
+              "y"
+            ],
+            "label": "F′ ="
+          },
+          "answer": {
+            "text": "xy + x'y'"
+          },
+          "check": {
+            "equiv": "(xy' + x'y)'",
+            "vars": [
+              "x",
+              "y"
+            ],
+            "form": "sop"
+          },
+          "rubric": "1 = correct simplified expression; 0 = otherwise"
+        }
+      ],
+      "answer": "DeMorgan: (xy′ + x′y)′ = (xy′)′(x′y)′ = (x′ + y)(x + y′) = x′y′ + xy (the XNOR).",
+      "rubric": [
+        "1 = xy + x′y′"
+      ]
+    },
+    {
+      "id": "boolean-034",
+      "type": "circuit",
+      "points": 3,
+      "difficulty": 3,
+      "source": "final-s25",
+      "tags": [
+        "stretch",
+        "analysis"
+      ],
+      "prompt": "(Spring 2025 final, Part I.1) Derive the Boolean expressions for F1 and F2 in terms of the inputs A, B, C.",
+      "figures": [
+        {
+          "kind": "circuit",
+          "caption": "Spring 2025 final, Part I (Mano Fig. 4.2)",
+          "components": [
+            {
+              "id": "a1",
+              "type": "IN",
+              "name": "A",
+              "x": 40,
+              "y": 40
+            },
+            {
+              "id": "b1",
+              "type": "IN",
+              "name": "B",
+              "x": 40,
+              "y": 60
+            },
+            {
+              "id": "c1",
+              "type": "IN",
+              "name": "C",
+              "x": 40,
+              "y": 80
+            },
+            {
+              "id": "a2",
+              "type": "IN",
+              "name": "A",
+              "x": 40,
+              "y": 120
+            },
+            {
+              "id": "b2",
+              "type": "IN",
+              "name": "B",
+              "x": 40,
+              "y": 140
+            },
+            {
+              "id": "c2",
+              "type": "IN",
+              "name": "C",
+              "x": 40,
+              "y": 160
+            },
+            {
+              "id": "a3",
+              "type": "IN",
+              "name": "A",
+              "x": 40,
+              "y": 240
+            },
+            {
+              "id": "b3",
+              "type": "IN",
+              "name": "B",
+              "x": 40,
+              "y": 280
+            },
+            {
+              "id": "a4",
+              "type": "IN",
+              "name": "A",
+              "x": 40,
+              "y": 320
+            },
+            {
+              "id": "c4",
+              "type": "IN",
+              "name": "C",
+              "x": 40,
+              "y": 360
+            },
+            {
+              "id": "b5",
+              "type": "IN",
+              "name": "B",
+              "x": 40,
+              "y": 400
+            },
+            {
+              "id": "c5",
+              "type": "IN",
+              "name": "C",
+              "x": 40,
+              "y": 440
+            },
+            {
+              "id": "gT2",
+              "type": "AND",
+              "n": 3,
+              "label": "T2",
+              "x": 140,
+              "y": 60
+            },
+            {
+              "id": "gT1",
+              "type": "OR",
+              "n": 3,
+              "label": "T1",
+              "x": 140,
+              "y": 140
+            },
+            {
+              "id": "gAB",
+              "type": "AND",
+              "n": 2,
+              "x": 140,
+              "y": 260
+            },
+            {
+              "id": "gAC",
+              "type": "AND",
+              "n": 2,
+              "x": 140,
+              "y": 340
+            },
+            {
+              "id": "gBC",
+              "type": "AND",
+              "n": 2,
+              "x": 140,
+              "y": 420
+            },
+            {
+              "id": "gF2",
+              "type": "OR",
+              "n": 3,
+              "x": 280,
+              "y": 340
+            },
+            {
+              "id": "nF2",
+              "type": "NOT",
+              "label": "F2'",
+              "x": 360,
+              "y": 220
+            },
+            {
+              "id": "gT3",
+              "type": "AND",
+              "n": 2,
+              "label": "T3",
+              "x": 480,
+              "y": 200
+            },
+            {
+              "id": "gF1",
+              "type": "OR",
+              "n": 2,
+              "x": 600,
+              "y": 80
+            },
+            {
+              "id": "F1",
+              "type": "OUT",
+              "name": "F1",
+              "x": 720,
+              "y": 80
+            },
+            {
+              "id": "F2",
+              "type": "OUT",
+              "name": "F2",
+              "x": 720,
+              "y": 340
+            }
+          ],
+          "wires": [
+            {
+              "from": "a1.out",
+              "to": "gT2.in0"
+            },
+            {
+              "from": "b1.out",
+              "to": "gT2.in1"
+            },
+            {
+              "from": "c1.out",
+              "to": "gT2.in2"
+            },
+            {
+              "from": "a2.out",
+              "to": "gT1.in0"
+            },
+            {
+              "from": "b2.out",
+              "to": "gT1.in1"
+            },
+            {
+              "from": "c2.out",
+              "to": "gT1.in2"
+            },
+            {
+              "from": "a3.out",
+              "to": "gAB.in0"
+            },
+            {
+              "from": "b3.out",
+              "to": "gAB.in1"
+            },
+            {
+              "from": "a4.out",
+              "to": "gAC.in0"
+            },
+            {
+              "from": "c4.out",
+              "to": "gAC.in1"
+            },
+            {
+              "from": "b5.out",
+              "to": "gBC.in0"
+            },
+            {
+              "from": "c5.out",
+              "to": "gBC.in1"
+            },
+            {
+              "from": "gAB.out",
+              "to": "gF2.in0"
+            },
+            {
+              "from": "gAC.out",
+              "to": "gF2.in1"
+            },
+            {
+              "from": "gBC.out",
+              "to": "gF2.in2"
+            },
+            {
+              "from": "gF2.out",
+              "to": "nF2.in"
+            },
+            {
+              "from": "nF2.out",
+              "to": "gT3.in0"
+            },
+            {
+              "from": "gT1.out",
+              "to": "gT3.in1"
+            },
+            {
+              "from": "gT3.out",
+              "to": "gF1.in0"
+            },
+            {
+              "from": "gT2.out",
+              "to": "gF1.in1"
+            },
+            {
+              "from": "gF1.out",
+              "to": "F1.in"
+            },
+            {
+              "from": "gF2.out",
+              "to": "F2.in"
+            }
+          ],
+          "notes": [
+            {
+              "text": "T2",
+              "x": 190,
+              "y": 50
+            },
+            {
+              "text": "T1",
+              "x": 190,
+              "y": 130
+            },
+            {
+              "text": "F'2",
+              "x": 380,
+              "y": 240
+            },
+            {
+              "text": "T3",
+              "x": 530,
+              "y": 220
+            }
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "F2 =",
+          "points": 1,
+          "answer_kind": "expr",
+          "config": {
+            "vars": [
+              "A",
+              "B",
+              "C"
+            ],
+            "label": "F2 ="
+          },
+          "answer": {
+            "text": "AB + AC + BC"
+          },
+          "check": {
+            "equiv": "AB + AC + BC",
+            "vars": [
+              "A",
+              "B",
+              "C"
+            ]
+          },
+          "rubric": "1 = AB + AC + BC (or equivalent)"
+        },
+        {
+          "id": "b",
+          "prompt": "F1 =",
+          "points": 2,
+          "answer_kind": "expr",
+          "config": {
+            "vars": [
+              "A",
+              "B",
+              "C"
+            ],
+            "label": "F1 ="
+          },
+          "answer": {
+            "text": "ABC + (A + B + C)(AB + AC + BC)'"
+          },
+          "check": {
+            "equiv": "A ⊕ B ⊕ C",
+            "vars": [
+              "A",
+              "B",
+              "C"
+            ]
+          },
+          "rubric": "2 = correct (any equivalent form, e.g. ABC + (A + B + C)F2′ or A ⊕ B ⊕ C); 1 = T-labels right but one error"
+        }
+      ],
+      "answer": "Label the gate outputs: T2 = ABC, T1 = A + B + C, F2 = AB + AC + BC, T3 = F2′T1, F1 = T2 + T3 = ABC + (A + B + C)(AB + AC + BC)′. Simplifying (Mano Example 4.1): F2′ = A′B′ + A′C′ + B′C′, T3 = AB′C′ + A′BC′ + A′B′C, so F1 = A ⊕ B ⊕ C — the circuit is a full adder (F1 = sum, F2 = carry).",
+      "rubric": [
+        "F2: 1 point",
+        "F1: 2 points; intermediate T1, T2, T3 labels earn partial credit"
+      ]
+    },
+    {
+      "id": "boolean-035",
+      "type": "knowledge",
+      "points": 2,
+      "difficulty": 3,
+      "source": "final-s25",
+      "tags": [
+        "stretch",
+        "truth-table"
+      ],
+      "prompt": "(Spring 2025 final, Part I.2) How many rows and columns are in the truth table for a combinational circuit with 7 inputs and 5 outputs?",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Rows",
+          "points": 1,
+          "answer_kind": "number",
+          "config": {
+            "label": "",
+            "unit": ""
+          },
+          "answer": {
+            "text": "128"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "128",
+              "2^7"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "b",
+          "prompt": "Columns",
+          "points": 1,
+          "answer_kind": "number",
+          "config": {
+            "label": "",
+            "unit": ""
+          },
+          "answer": {
+            "text": "12"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "12"
+            ],
+            "normalize": "spaces"
+          }
+        }
+      ],
+      "answer": "Rows = 2⁷ = 128 input combinations. Columns = 7 input columns + 5 output columns = 12 (Mano 4.3b).",
+      "rubric": [
+        "1 point each"
+      ]
+    }
+  ]
+}

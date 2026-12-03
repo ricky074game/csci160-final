@@ -1,0 +1,3760 @@
+{
+  "id": "mock-1",
+  "title": "Mock Final 1",
+  "minutes": 120,
+  "points": 100,
+  "instructions": "Closed book, no calculator. 120 minutes (Tue Dec 15 2026, 11:30 AM–1:30 PM slot); sized for about 100–110 minutes of work. About 85 points are quiz-style questions (Quizzes 1–7) and about 15 points are old-final material (adders, propagation delay); the questions marked extra credit (14 points) are the rest of the old-final material. Write binary answers with the full register width. Truth tables and timing diagrams in ascending input order (000 first), using 0/1. Signed numbers use signed-2’s-complement unless a question says otherwise. Show work for partial credit.",
+  "questions": [
+    {
+      "id": "mock1-q1",
+      "type": "numbers",
+      "points": 8,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "complements",
+        "powers-of-2",
+        "signed-decode"
+      ],
+      "prompt": "For each question below, write your answer in the box.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "What is the one’s complement of (01011010)₂?",
+          "points": 2,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "10100101"
+          },
+          "rubric": "1 = all 8 bits correct (every bit flipped); 0 = otherwise",
+          "check": {
+            "text_any": [
+              "10100101"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "b",
+          "prompt": "What is the two’s complement of (01011010)₂?",
+          "points": 2,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "10100110"
+          },
+          "rubric": "1 = all bits correct (1’s complement + 1, or copy up to the first 1 from the right then flip); 0 = otherwise",
+          "check": {
+            "text_any": [
+              "10100110"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "c",
+          "prompt": "What is 2^12?",
+          "points": 1,
+          "answer_kind": "number",
+          "config": {
+            "label": "",
+            "unit": ""
+          },
+          "answer": {
+            "text": "4096"
+          },
+          "rubric": "1 = exact value; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "4096"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "d",
+          "prompt": "Assume **1011** is a signed one’s complement binary number. How do we write it as a signed-magnitude decimal number?",
+          "points": 2,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "−4"
+          },
+          "rubric": "1 = correct sign and magnitude (negative: flip all bits to get the magnitude); 0 = otherwise",
+          "check": {
+            "text_any": [
+              "−4",
+              "−(4)"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "e",
+          "prompt": "Assume **1100** is a signed two’s complement binary number. How do we write it as a signed-magnitude decimal number?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "−4"
+          },
+          "rubric": "1 = correct sign and magnitude (negative: take the 2’s complement to get the magnitude); 0 = otherwise",
+          "check": {
+            "text_any": [
+              "−4",
+              "−(4)"
+            ],
+            "normalize": "spaces"
+          }
+        }
+      ],
+      "answer": "**a.** 10100101 (flip every bit).\n\n**b.** 10100110 (1’s complement 10100101, plus 1).\n\n**c.** 2^12 = 4096.\n\n**d.** 1011 starts with 1, so it is negative; flip every bit: 0100 = 4, so it is −4. Answer: −4\n\n**e.** 1100 starts with 1, so it is negative; its 2’s complement is 0100 = 4, so it is −4. Answer: −4",
+      "rubric": [
+        "8 points: a = 2, b = 2, c = 1, d = 2, e = 1",
+        "1 point per box (5 total), all or nothing per box",
+        "1’s complement: every bit flipped; 2’s complement: 1’s complement + 1",
+        "signed values: the sign must be shown (−); a magnitude without the sign earns 0"
+      ],
+      "topic": "numbers"
+    },
+    {
+      "id": "mock1-q2",
+      "type": "codes",
+      "points": 9,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "register",
+        "bcd",
+        "signed-decode",
+        "encode-negative"
+      ],
+      "prompt": "For each question below, write your answer in the box.\n\nThe state of an 8-bit register is **10010111**. What is its content if it represents…",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "1. Two decimal digits in BCD?",
+          "points": 2,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "97"
+          },
+          "rubric": "1 = correct digits (each 4-bit group is one digit)",
+          "check": {
+            "text_any": [
+              "97"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "b",
+          "prompt": "2. An unsigned binary number?",
+          "points": 2,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "151"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "151"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "c",
+          "prompt": "3. A signed-2’s-complement binary number?",
+          "points": 2,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "−105"
+          },
+          "rubric": "1 = correct value with sign",
+          "check": {
+            "text_any": [
+              "−105"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "d",
+          "prompt": "4. A signed-magnitude binary number?",
+          "points": 2,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "−23"
+          },
+          "rubric": "1 = correct value with sign",
+          "check": {
+            "text_any": [
+              "−23"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "e",
+          "prompt": "5. Suppose an 8-bit register is being used to represent a signed 2’s complement binary number. Fill in the register below such that the contents equal −(87)₁₀.",
+          "points": 1,
+          "answer_kind": "bits",
+          "config": {
+            "registers": [
+              {
+                "label": "−87",
+                "width": 8
+              }
+            ],
+            "labels": true
+          },
+          "answer": {
+            "registers": [
+              "10101001"
+            ]
+          },
+          "check": {
+            "registers": [
+              "10101001"
+            ]
+          },
+          "rubric": "1 = all 8 bits correct; 0 = otherwise"
+        }
+      ],
+      "answer": "1. BCD: 1001 | 0111 → 97.\n\n2. Unsigned: 151.\n\n3. 2’s complement: MSB 1 → negative; 2’s complement of 10010111 is 01101001 = 105 → **−105**.\n\n4. Signed-magnitude: sign bit 1, magnitude 0010111 = 23 → **−23**.\n\n5. −87: +87 = 01010111 (pad to 8 bits first) → flip 10101000 → +1 → **10101001**.",
+      "rubric": [
+        "9 points: a = 2, b = 2, c = 2, d = 2, e = 1",
+        "1 point per box (5 total)",
+        "signed answers need the sign",
+        "register: all 8 bits, 2’s complement (not signed-magnitude)"
+      ],
+      "topic": "codes"
+    },
+    {
+      "id": "mock1-q3",
+      "type": "codes",
+      "points": 6,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "ascii",
+        "parity",
+        "register"
+      ],
+      "prompt": "Suppose we want to use four 8-bit registers to store the string: **LOAD**\n\nWrite the string using an 8-bit ASCII code with the MSB as the parity bit.\n\n**L=76; O=79; A=65; D=68;**",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "1. Using even parity:",
+          "points": 3,
+          "answer_kind": "bits",
+          "config": {
+            "registers": [
+              {
+                "label": "L",
+                "width": 8
+              },
+              {
+                "label": "O",
+                "width": 8
+              },
+              {
+                "label": "A",
+                "width": 8
+              },
+              {
+                "label": "D",
+                "width": 8
+              }
+            ],
+            "labels": true
+          },
+          "answer": {
+            "registers": [
+              "11001100",
+              "11001111",
+              "01000001",
+              "01000100"
+            ]
+          },
+          "check": {
+            "registers": [
+              "11001100",
+              "11001111",
+              "01000001",
+              "01000100"
+            ]
+          },
+          "rubric": "1 = all four registers correct (7-bit code + correct parity bit in the MSB); 0 = otherwise"
+        },
+        {
+          "id": "b",
+          "prompt": "2. Using odd parity:",
+          "points": 3,
+          "answer_kind": "bits",
+          "config": {
+            "registers": [
+              {
+                "label": "L",
+                "width": 8
+              },
+              {
+                "label": "O",
+                "width": 8
+              },
+              {
+                "label": "A",
+                "width": 8
+              },
+              {
+                "label": "D",
+                "width": 8
+              }
+            ],
+            "labels": true
+          },
+          "answer": {
+            "registers": [
+              "01001100",
+              "01001111",
+              "11000001",
+              "11000100"
+            ]
+          },
+          "check": {
+            "registers": [
+              "01001100",
+              "01001111",
+              "11000001",
+              "11000100"
+            ]
+          },
+          "rubric": "1 = all four registers correct; 0 = otherwise"
+        }
+      ],
+      "answer": "Convert each decimal code to 7 bits, count the 1s, and put the parity bit in front (even parity: make the total number of 1s even; odd: make it odd).\n\n- L = 76 = 1001100 has 3 ones → even parity bit 1 → **11001100**; odd parity bit 0 → **01001100**\n- O = 79 = 1001111 has 5 ones → even parity bit 1 → **11001111**; odd parity bit 0 → **01001111**\n- A = 65 = 1000001 has 2 ones → even parity bit 0 → **01000001**; odd parity bit 1 → **11000001**\n- D = 68 = 1000100 has 2 ones → even parity bit 0 → **01000100**; odd parity bit 1 → **11000100**",
+      "rubric": [
+        "6 points: a = 3, b = 3",
+        "1 point per row of four registers",
+        "parity bit goes in the MSB (leftmost); the other 7 bits are the ASCII code"
+      ],
+      "topic": "codes"
+    },
+    {
+      "id": "mock1-q4",
+      "type": "numbers",
+      "points": 12,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "2s-complement",
+        "addition",
+        "overflow"
+      ],
+      "prompt": "For all problems, assume you can only use **4-bit registers**. Given values are in base 10. Write your answers as binary numbers. For signed numbers, use signed-2’s-complement representation.\n\nValues written with a sign, like (+7) or (−2), are signed; values written without a sign, like 10, are unsigned.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "1. (+6) + (−7) = (write the 4-bit result)",
+          "points": 2,
+          "answer_kind": "number",
+          "config": {
+            "label": "(+6) + (−7) =",
+            "unit": ""
+          },
+          "answer": {
+            "text": "1111"
+          },
+          "rubric": "1 = all 4 bits correct (carry out of the MSB discarded); 0 = otherwise",
+          "check": {
+            "text_any": [
+              "1111"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "b",
+          "prompt": "1. Overflow? Yes/No",
+          "points": 1,
+          "answer_kind": "choice",
+          "config": {
+            "options": [
+              "Yes",
+              "No"
+            ],
+            "label": "Overflow?"
+          },
+          "answer": {
+            "choice": "No"
+          },
+          "check": {
+            "choice": "No"
+          },
+          "rubric": "1 = correct; 0 = otherwise"
+        },
+        {
+          "id": "c",
+          "prompt": "2. (−3) + (−6) = (write the 4-bit result)",
+          "points": 2,
+          "answer_kind": "number",
+          "config": {
+            "label": "(−3) + (−6) =",
+            "unit": ""
+          },
+          "answer": {
+            "text": "0111"
+          },
+          "rubric": "1 = all 4 bits correct (carry out of the MSB discarded); 0 = otherwise",
+          "check": {
+            "text_any": [
+              "0111"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "d",
+          "prompt": "2. Overflow? Yes/No",
+          "points": 1,
+          "answer_kind": "choice",
+          "config": {
+            "options": [
+              "Yes",
+              "No"
+            ],
+            "label": "Overflow?"
+          },
+          "answer": {
+            "choice": "Yes"
+          },
+          "check": {
+            "choice": "Yes"
+          },
+          "rubric": "1 = correct; 0 = otherwise"
+        },
+        {
+          "id": "e",
+          "prompt": "3. 9 + 9 = (write the 4-bit result)",
+          "points": 2,
+          "answer_kind": "number",
+          "config": {
+            "label": "9 + 9 =",
+            "unit": ""
+          },
+          "answer": {
+            "text": "0010"
+          },
+          "rubric": "1 = all 4 bits correct (carry out of the MSB discarded); 0 = otherwise",
+          "check": {
+            "text_any": [
+              "0010"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "f",
+          "prompt": "3. Overflow? Yes/No",
+          "points": 1,
+          "answer_kind": "choice",
+          "config": {
+            "options": [
+              "Yes",
+              "No"
+            ],
+            "label": "Overflow?"
+          },
+          "answer": {
+            "choice": "Yes"
+          },
+          "check": {
+            "choice": "Yes"
+          },
+          "rubric": "1 = correct; 0 = otherwise"
+        },
+        {
+          "id": "g",
+          "prompt": "4. 4 + 3 = (write the 4-bit result)",
+          "points": 2,
+          "answer_kind": "number",
+          "config": {
+            "label": "4 + 3 =",
+            "unit": ""
+          },
+          "answer": {
+            "text": "0111"
+          },
+          "rubric": "1 = all 4 bits correct (carry out of the MSB discarded); 0 = otherwise",
+          "check": {
+            "text_any": [
+              "0111"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "h",
+          "prompt": "4. Overflow? Yes/No",
+          "points": 1,
+          "answer_kind": "choice",
+          "config": {
+            "options": [
+              "Yes",
+              "No"
+            ],
+            "label": "Overflow?"
+          },
+          "answer": {
+            "choice": "No"
+          },
+          "check": {
+            "choice": "No"
+          },
+          "rubric": "1 = correct; 0 = otherwise"
+        }
+      ],
+      "answer": "**1.** (+6) = 0110; (−7): +7 = 0111 → flip = 1000 → +1 = 1001.\n0110 + 1001 = 1111 → result **1111**; signed: (+6) + (−7) = (−1) is inside the 4-bit range −8…+7 → **overflow: No**.\n\n**2.** (−3): +3 = 0011 → flip = 1100 → +1 = 1101; (−6): +6 = 0110 → flip = 1001 → +1 = 1010.\n1101 + 1010 = 10111 (discard the carry) → result **0111**; signed: (−3) + (−6) = (−9) is outside the 4-bit range −8…+7 (two operands with the same sign gave a result with the opposite sign) → **overflow: Yes**.\n\n**3.** 9 = 1001; 9 = 1001.\n1001 + 1001 = 10010 (discard the carry) → result **0010**; unsigned: 9 + 9 = 18 > 15, the carry out of the MSB is 1 → **overflow: Yes**.\n\n**4.** 4 = 0100; 3 = 0011.\n0100 + 0011 = 0111 → result **0111**; unsigned: 4 + 3 = 7 ≤ 15, no carry out → **overflow: No**.",
+      "rubric": [
+        "12 points: a = 2, b = 1, c = 2, d = 1, e = 2, f = 1, g = 2, h = 1",
+        "1 point per box: the 4-bit result, then Overflow Yes/No",
+        "negative operands must be encoded in 2’s complement (flip + 1), not signed-magnitude (−5 is 1011, not 1101)",
+        "signed overflow: the true sum is outside −2ⁿ⁻¹…2ⁿ⁻¹−1 (same-sign operands, opposite-sign result); unsigned overflow: carry out of the MSB"
+      ],
+      "topic": "signed"
+    },
+    {
+      "id": "mock1-q5",
+      "type": "numbers",
+      "points": 6,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "range",
+        "min-bits"
+      ],
+      "prompt": "Registers and codes.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "What range of **unsigned** values can be represented using a 16-bit register?",
+          "points": 2,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "0 to 2^16 − 1"
+          },
+          "rubric": "1 = 0 to 2^16 − 1 (= 65535); 0 = wrong upper bound (2^16 is not representable)",
+          "check": {
+            "text_any": [
+              "0 to 2^16 − 1",
+              "0, 2^16 − 1",
+              "0 … 2^16 − 1",
+              "0 ... 2^16 − 1",
+              "0 - 2^16 − 1",
+              "[0, 2^16 − 1]",
+              "0 to 2¹⁶ − 1",
+              "0, 2¹⁶ − 1",
+              "0 … 2¹⁶ − 1",
+              "0 ... 2¹⁶ − 1",
+              "0 - 2¹⁶ − 1",
+              "[0, 2¹⁶ − 1]",
+              "0 to 65535",
+              "0, 65535",
+              "0 … 65535",
+              "0 ... 65535",
+              "0 - 65535",
+              "[0, 65535]"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "b",
+          "prompt": "What range of **signed** values can be represented using a 16-bit register?",
+          "points": 2,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "−2^15 to 2^15 − 1"
+          },
+          "rubric": "1 = −2^15 to 2^15 − 1 (Mano’s signed-2’s-complement range, -32768 to 32767). The lecturer also accepted ±(2^15 − 1) (the signed-magnitude / 1’s-complement range), so give 1 for that too but point out that the 2’s-complement range has one extra negative value, −2^15. 0 = anything else.",
+          "check": {
+            "text_any": [
+              "−2^15 to 2^15 − 1",
+              "−2^15, 2^15 − 1",
+              "−2^15 … 2^15 − 1",
+              "−2^15 ... 2^15 − 1",
+              "−2^15 - 2^15 − 1",
+              "[−2^15, 2^15 − 1]",
+              "−2^15 to 2¹⁵ − 1",
+              "−2^15, 2¹⁵ − 1",
+              "−2^15 … 2¹⁵ − 1",
+              "−2^15 ... 2¹⁵ − 1",
+              "−2^15 - 2¹⁵ − 1",
+              "[−2^15, 2¹⁵ − 1]",
+              "−2^15 to +2^15-1",
+              "−2^15, +2^15-1",
+              "−2^15 … +2^15-1",
+              "−2^15 ... +2^15-1",
+              "−2^15 - +2^15-1",
+              "[−2^15, +2^15-1]",
+              "−2^15 to +2¹⁵-1",
+              "−2^15, +2¹⁵-1",
+              "−2^15 … +2¹⁵-1",
+              "−2^15 ... +2¹⁵-1",
+              "−2^15 - +2¹⁵-1",
+              "[−2^15, +2¹⁵-1]",
+              "−2^15 to +(2^15-1)",
+              "−2^15, +(2^15-1)",
+              "−2^15 … +(2^15-1)",
+              "−2^15 ... +(2^15-1)",
+              "−2^15 - +(2^15-1)",
+              "[−2^15, +(2^15-1)]",
+              "−2^15 to +(2¹⁵-1)",
+              "−2^15, +(2¹⁵-1)",
+              "−2^15 … +(2¹⁵-1)",
+              "−2^15 ... +(2¹⁵-1)",
+              "−2^15 - +(2¹⁵-1)",
+              "[−2^15, +(2¹⁵-1)]",
+              "−2^15 to 32767",
+              "−2^15, 32767",
+              "−2^15 … 32767",
+              "−2^15 ... 32767",
+              "−2^15 - 32767",
+              "[−2^15, 32767]",
+              "−2^15 to +32767",
+              "−2^15, +32767",
+              "−2^15 … +32767",
+              "−2^15 ... +32767",
+              "−2^15 - +32767",
+              "[−2^15, +32767]",
+              "−2¹⁵ to 2^15 − 1",
+              "−2¹⁵, 2^15 − 1",
+              "−2¹⁵ … 2^15 − 1",
+              "−2¹⁵ ... 2^15 − 1",
+              "−2¹⁵ - 2^15 − 1",
+              "[−2¹⁵, 2^15 − 1]",
+              "−2¹⁵ to 2¹⁵ − 1",
+              "−2¹⁵, 2¹⁵ − 1",
+              "−2¹⁵ … 2¹⁵ − 1",
+              "−2¹⁵ ... 2¹⁵ − 1",
+              "−2¹⁵ - 2¹⁵ − 1",
+              "[−2¹⁵, 2¹⁵ − 1]",
+              "−2¹⁵ to +2^15-1",
+              "−2¹⁵, +2^15-1",
+              "−2¹⁵ … +2^15-1",
+              "−2¹⁵ ... +2^15-1",
+              "−2¹⁵ - +2^15-1",
+              "[−2¹⁵, +2^15-1]",
+              "−2¹⁵ to +2¹⁵-1",
+              "−2¹⁵, +2¹⁵-1",
+              "−2¹⁵ … +2¹⁵-1",
+              "−2¹⁵ ... +2¹⁵-1",
+              "−2¹⁵ - +2¹⁵-1",
+              "[−2¹⁵, +2¹⁵-1]",
+              "−2¹⁵ to +(2^15-1)",
+              "−2¹⁵, +(2^15-1)",
+              "−2¹⁵ … +(2^15-1)",
+              "−2¹⁵ ... +(2^15-1)",
+              "−2¹⁵ - +(2^15-1)",
+              "[−2¹⁵, +(2^15-1)]",
+              "−2¹⁵ to +(2¹⁵-1)",
+              "−2¹⁵, +(2¹⁵-1)",
+              "−2¹⁵ … +(2¹⁵-1)",
+              "−2¹⁵ ... +(2¹⁵-1)",
+              "−2¹⁵ - +(2¹⁵-1)",
+              "[−2¹⁵, +(2¹⁵-1)]",
+              "−2¹⁵ to 32767",
+              "−2¹⁵, 32767",
+              "−2¹⁵ … 32767",
+              "−2¹⁵ ... 32767",
+              "−2¹⁵ - 32767",
+              "[−2¹⁵, 32767]",
+              "−2¹⁵ to +32767",
+              "−2¹⁵, +32767",
+              "−2¹⁵ … +32767",
+              "−2¹⁵ ... +32767",
+              "−2¹⁵ - +32767",
+              "[−2¹⁵, +32767]",
+              "−(2^15) to 2^15 − 1",
+              "−(2^15), 2^15 − 1",
+              "−(2^15) … 2^15 − 1",
+              "−(2^15) ... 2^15 − 1",
+              "−(2^15) - 2^15 − 1",
+              "[−(2^15), 2^15 − 1]",
+              "−(2^15) to 2¹⁵ − 1",
+              "−(2^15), 2¹⁵ − 1",
+              "−(2^15) … 2¹⁵ − 1",
+              "−(2^15) ... 2¹⁵ − 1",
+              "−(2^15) - 2¹⁵ − 1",
+              "[−(2^15), 2¹⁵ − 1]",
+              "−(2^15) to +2^15-1",
+              "−(2^15), +2^15-1",
+              "−(2^15) … +2^15-1",
+              "−(2^15) ... +2^15-1",
+              "−(2^15) - +2^15-1",
+              "[−(2^15), +2^15-1]",
+              "−(2^15) to +2¹⁵-1",
+              "−(2^15), +2¹⁵-1",
+              "−(2^15) … +2¹⁵-1",
+              "−(2^15) ... +2¹⁵-1",
+              "−(2^15) - +2¹⁵-1",
+              "[−(2^15), +2¹⁵-1]",
+              "−(2^15) to +(2^15-1)",
+              "−(2^15), +(2^15-1)",
+              "−(2^15) … +(2^15-1)",
+              "−(2^15) ... +(2^15-1)",
+              "−(2^15) - +(2^15-1)",
+              "[−(2^15), +(2^15-1)]",
+              "−(2^15) to +(2¹⁵-1)",
+              "−(2^15), +(2¹⁵-1)",
+              "−(2^15) … +(2¹⁵-1)",
+              "−(2^15) ... +(2¹⁵-1)",
+              "−(2^15) - +(2¹⁵-1)",
+              "[−(2^15), +(2¹⁵-1)]",
+              "−(2^15) to 32767",
+              "−(2^15), 32767",
+              "−(2^15) … 32767",
+              "−(2^15) ... 32767",
+              "−(2^15) - 32767",
+              "[−(2^15), 32767]",
+              "−(2^15) to +32767",
+              "−(2^15), +32767",
+              "−(2^15) … +32767",
+              "−(2^15) ... +32767",
+              "−(2^15) - +32767",
+              "[−(2^15), +32767]",
+              "−(2¹⁵) to 2^15 − 1",
+              "−(2¹⁵), 2^15 − 1",
+              "−(2¹⁵) … 2^15 − 1",
+              "−(2¹⁵) ... 2^15 − 1",
+              "−(2¹⁵) - 2^15 − 1",
+              "[−(2¹⁵), 2^15 − 1]",
+              "−(2¹⁵) to 2¹⁵ − 1",
+              "−(2¹⁵), 2¹⁵ − 1",
+              "−(2¹⁵) … 2¹⁵ − 1",
+              "−(2¹⁵) ... 2¹⁵ − 1",
+              "−(2¹⁵) - 2¹⁵ − 1",
+              "[−(2¹⁵), 2¹⁵ − 1]",
+              "−(2¹⁵) to +2^15-1",
+              "−(2¹⁵), +2^15-1",
+              "−(2¹⁵) … +2^15-1",
+              "−(2¹⁵) ... +2^15-1",
+              "−(2¹⁵) - +2^15-1",
+              "[−(2¹⁵), +2^15-1]",
+              "−(2¹⁵) to +2¹⁵-1",
+              "−(2¹⁵), +2¹⁵-1",
+              "−(2¹⁵) … +2¹⁵-1",
+              "−(2¹⁵) ... +2¹⁵-1",
+              "−(2¹⁵) - +2¹⁵-1",
+              "[−(2¹⁵), +2¹⁵-1]",
+              "−(2¹⁵) to +(2^15-1)",
+              "−(2¹⁵), +(2^15-1)",
+              "−(2¹⁵) … +(2^15-1)",
+              "−(2¹⁵) ... +(2^15-1)",
+              "−(2¹⁵) - +(2^15-1)",
+              "[−(2¹⁵), +(2^15-1)]",
+              "−(2¹⁵) to +(2¹⁵-1)",
+              "−(2¹⁵), +(2¹⁵-1)",
+              "−(2¹⁵) … +(2¹⁵-1)",
+              "−(2¹⁵) ... +(2¹⁵-1)",
+              "−(2¹⁵) - +(2¹⁵-1)",
+              "[−(2¹⁵), +(2¹⁵-1)]",
+              "−(2¹⁵) to 32767",
+              "−(2¹⁵), 32767",
+              "−(2¹⁵) … 32767",
+              "−(2¹⁵) ... 32767",
+              "−(2¹⁵) - 32767",
+              "[−(2¹⁵), 32767]",
+              "−(2¹⁵) to +32767",
+              "−(2¹⁵), +32767",
+              "−(2¹⁵) … +32767",
+              "−(2¹⁵) ... +32767",
+              "−(2¹⁵) - +32767",
+              "[−(2¹⁵), +32767]",
+              "-32768 to 2^15 − 1",
+              "-32768, 2^15 − 1",
+              "-32768 … 2^15 − 1",
+              "-32768 ... 2^15 − 1",
+              "-32768 - 2^15 − 1",
+              "[-32768, 2^15 − 1]",
+              "-32768 to 2¹⁵ − 1",
+              "-32768, 2¹⁵ − 1",
+              "-32768 … 2¹⁵ − 1",
+              "-32768 ... 2¹⁵ − 1",
+              "-32768 - 2¹⁵ − 1",
+              "[-32768, 2¹⁵ − 1]",
+              "-32768 to +2^15-1",
+              "-32768, +2^15-1",
+              "-32768 … +2^15-1",
+              "-32768 ... +2^15-1",
+              "-32768 - +2^15-1",
+              "[-32768, +2^15-1]",
+              "-32768 to +2¹⁵-1",
+              "-32768, +2¹⁵-1",
+              "-32768 … +2¹⁵-1",
+              "-32768 ... +2¹⁵-1",
+              "-32768 - +2¹⁵-1",
+              "[-32768, +2¹⁵-1]",
+              "-32768 to +(2^15-1)",
+              "-32768, +(2^15-1)",
+              "-32768 … +(2^15-1)",
+              "-32768 ... +(2^15-1)",
+              "-32768 - +(2^15-1)",
+              "[-32768, +(2^15-1)]",
+              "-32768 to +(2¹⁵-1)",
+              "-32768, +(2¹⁵-1)",
+              "-32768 … +(2¹⁵-1)",
+              "-32768 ... +(2¹⁵-1)",
+              "-32768 - +(2¹⁵-1)",
+              "[-32768, +(2¹⁵-1)]",
+              "-32768 to 32767",
+              "-32768, 32767",
+              "-32768 … 32767",
+              "-32768 ... 32767",
+              "-32768 - 32767",
+              "[-32768, 32767]",
+              "-32768 to +32767",
+              "-32768, +32767",
+              "-32768 … +32767",
+              "-32768 ... +32767",
+              "-32768 - +32767",
+              "[-32768, +32767]",
+              "−(2^15 − 1) to 2^15 − 1",
+              "−(2^15 − 1), 2^15 − 1",
+              "−(2^15 − 1) … 2^15 − 1",
+              "−(2^15 − 1) ... 2^15 − 1",
+              "−(2^15 − 1) - 2^15 − 1",
+              "[−(2^15 − 1), 2^15 − 1]",
+              "−(2^15 − 1) to 2¹⁵ − 1",
+              "−(2^15 − 1), 2¹⁵ − 1",
+              "−(2^15 − 1) … 2¹⁵ − 1",
+              "−(2^15 − 1) ... 2¹⁵ − 1",
+              "−(2^15 − 1) - 2¹⁵ − 1",
+              "[−(2^15 − 1), 2¹⁵ − 1]",
+              "−(2^15 − 1) to +2^15-1",
+              "−(2^15 − 1), +2^15-1",
+              "−(2^15 − 1) … +2^15-1",
+              "−(2^15 − 1) ... +2^15-1",
+              "−(2^15 − 1) - +2^15-1",
+              "[−(2^15 − 1), +2^15-1]",
+              "−(2^15 − 1) to +2¹⁵-1",
+              "−(2^15 − 1), +2¹⁵-1",
+              "−(2^15 − 1) … +2¹⁵-1",
+              "−(2^15 − 1) ... +2¹⁵-1",
+              "−(2^15 − 1) - +2¹⁵-1",
+              "[−(2^15 − 1), +2¹⁵-1]",
+              "−(2^15 − 1) to +(2^15-1)",
+              "−(2^15 − 1), +(2^15-1)",
+              "−(2^15 − 1) … +(2^15-1)",
+              "−(2^15 − 1) ... +(2^15-1)",
+              "−(2^15 − 1) - +(2^15-1)",
+              "[−(2^15 − 1), +(2^15-1)]",
+              "−(2^15 − 1) to +(2¹⁵-1)",
+              "−(2^15 − 1), +(2¹⁵-1)",
+              "−(2^15 − 1) … +(2¹⁵-1)",
+              "−(2^15 − 1) ... +(2¹⁵-1)",
+              "−(2^15 − 1) - +(2¹⁵-1)",
+              "[−(2^15 − 1), +(2¹⁵-1)]",
+              "−(2^15 − 1) to 32767",
+              "−(2^15 − 1), 32767",
+              "−(2^15 − 1) … 32767",
+              "−(2^15 − 1) ... 32767",
+              "−(2^15 − 1) - 32767",
+              "[−(2^15 − 1), 32767]",
+              "−(2^15 − 1) to +32767",
+              "−(2^15 − 1), +32767",
+              "−(2^15 − 1) … +32767",
+              "−(2^15 − 1) ... +32767",
+              "−(2^15 − 1) - +32767",
+              "[−(2^15 − 1), +32767]",
+              "−(2¹⁵ − 1) to 2^15 − 1",
+              "−(2¹⁵ − 1), 2^15 − 1",
+              "−(2¹⁵ − 1) … 2^15 − 1",
+              "−(2¹⁵ − 1) ... 2^15 − 1",
+              "−(2¹⁵ − 1) - 2^15 − 1",
+              "[−(2¹⁵ − 1), 2^15 − 1]",
+              "−(2¹⁵ − 1) to 2¹⁵ − 1",
+              "−(2¹⁵ − 1), 2¹⁵ − 1",
+              "−(2¹⁵ − 1) … 2¹⁵ − 1",
+              "−(2¹⁵ − 1) ... 2¹⁵ − 1",
+              "−(2¹⁵ − 1) - 2¹⁵ − 1",
+              "[−(2¹⁵ − 1), 2¹⁵ − 1]",
+              "−(2¹⁵ − 1) to +2^15-1",
+              "−(2¹⁵ − 1), +2^15-1",
+              "−(2¹⁵ − 1) … +2^15-1",
+              "−(2¹⁵ − 1) ... +2^15-1",
+              "−(2¹⁵ − 1) - +2^15-1",
+              "[−(2¹⁵ − 1), +2^15-1]",
+              "−(2¹⁵ − 1) to +2¹⁵-1",
+              "−(2¹⁵ − 1), +2¹⁵-1",
+              "−(2¹⁵ − 1) … +2¹⁵-1",
+              "−(2¹⁵ − 1) ... +2¹⁵-1",
+              "−(2¹⁵ − 1) - +2¹⁵-1",
+              "[−(2¹⁵ − 1), +2¹⁵-1]",
+              "−(2¹⁵ − 1) to +(2^15-1)",
+              "−(2¹⁵ − 1), +(2^15-1)",
+              "−(2¹⁵ − 1) … +(2^15-1)",
+              "−(2¹⁵ − 1) ... +(2^15-1)",
+              "−(2¹⁵ − 1) - +(2^15-1)",
+              "[−(2¹⁵ − 1), +(2^15-1)]",
+              "−(2¹⁵ − 1) to +(2¹⁵-1)",
+              "−(2¹⁵ − 1), +(2¹⁵-1)",
+              "−(2¹⁵ − 1) … +(2¹⁵-1)",
+              "−(2¹⁵ − 1) ... +(2¹⁵-1)",
+              "−(2¹⁵ − 1) - +(2¹⁵-1)",
+              "[−(2¹⁵ − 1), +(2¹⁵-1)]",
+              "−(2¹⁵ − 1) to 32767",
+              "−(2¹⁵ − 1), 32767",
+              "−(2¹⁵ − 1) … 32767",
+              "−(2¹⁵ − 1) ... 32767",
+              "−(2¹⁵ − 1) - 32767",
+              "[−(2¹⁵ − 1), 32767]",
+              "−(2¹⁵ − 1) to +32767",
+              "−(2¹⁵ − 1), +32767",
+              "−(2¹⁵ − 1) … +32767",
+              "−(2¹⁵ − 1) ... +32767",
+              "−(2¹⁵ − 1) - +32767",
+              "[−(2¹⁵ − 1), +32767]",
+              "-32767 to 2^15 − 1",
+              "-32767, 2^15 − 1",
+              "-32767 … 2^15 − 1",
+              "-32767 ... 2^15 − 1",
+              "-32767 - 2^15 − 1",
+              "[-32767, 2^15 − 1]",
+              "-32767 to 2¹⁵ − 1",
+              "-32767, 2¹⁵ − 1",
+              "-32767 … 2¹⁵ − 1",
+              "-32767 ... 2¹⁵ − 1",
+              "-32767 - 2¹⁵ − 1",
+              "[-32767, 2¹⁵ − 1]",
+              "-32767 to +2^15-1",
+              "-32767, +2^15-1",
+              "-32767 … +2^15-1",
+              "-32767 ... +2^15-1",
+              "-32767 - +2^15-1",
+              "[-32767, +2^15-1]",
+              "-32767 to +2¹⁵-1",
+              "-32767, +2¹⁵-1",
+              "-32767 … +2¹⁵-1",
+              "-32767 ... +2¹⁵-1",
+              "-32767 - +2¹⁵-1",
+              "[-32767, +2¹⁵-1]",
+              "-32767 to +(2^15-1)",
+              "-32767, +(2^15-1)",
+              "-32767 … +(2^15-1)",
+              "-32767 ... +(2^15-1)",
+              "-32767 - +(2^15-1)",
+              "[-32767, +(2^15-1)]",
+              "-32767 to +(2¹⁵-1)",
+              "-32767, +(2¹⁵-1)",
+              "-32767 … +(2¹⁵-1)",
+              "-32767 ... +(2¹⁵-1)",
+              "-32767 - +(2¹⁵-1)",
+              "[-32767, +(2¹⁵-1)]",
+              "-32767 to 32767",
+              "-32767, 32767",
+              "-32767 … 32767",
+              "-32767 ... 32767",
+              "-32767 - 32767",
+              "[-32767, 32767]",
+              "-32767 to +32767",
+              "-32767, +32767",
+              "-32767 … +32767",
+              "-32767 ... +32767",
+              "-32767 - +32767",
+              "[-32767, +32767]"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "c",
+          "prompt": "What is the minimum number of bits for a binary code representing the 50 U.S. states?",
+          "points": 2,
+          "answer_kind": "number",
+          "config": {
+            "label": "",
+            "unit": ""
+          },
+          "answer": {
+            "text": "6"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "6"
+            ],
+            "normalize": "spaces"
+          }
+        }
+      ],
+      "answer": "Unsigned 16 bits: 0 to 2^16 − 1. Signed-2’s-complement 16 bits: −2^15 to 2^15 − 1 (the lecturer also accepts ±(2^15 − 1)). 50 items need 6 bits (2^6 = 64 ≥ 50).",
+      "rubric": [
+        "6 points: a = 2, b = 2, c = 2",
+        "ranges: Mano’s 2’s-complement range is the model answer",
+        "min bits = smallest n with 2ⁿ ≥ k"
+      ],
+      "topic": "signed"
+    },
+    {
+      "id": "mock1-q6",
+      "type": "truthtable",
+      "points": 11,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "truth-table",
+        "logic-diagram",
+        "ascending-order",
+        "timing"
+      ],
+      "prompt": "Provide truth table and logic diagram for the following function: F(x, y, z) = x'(y + z')\n\nYour diagram should consist only of AND, OR, and NOT gates. Write all input combinations for your truth table in **ascending order**. Extra Credit: draw a timing diagram based on your truth table.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Truth table for F(x, y, z) = x'(y + z') (input combinations in ascending order, 0/1 not T/F).",
+          "points": 4,
+          "answer_kind": "truthtable",
+          "config": {
+            "inputs": [
+              "x",
+              "y",
+              "z"
+            ],
+            "outputs": [
+              "F"
+            ],
+            "editable_headers": false,
+            "dontcare": false
+          },
+          "answer": {
+            "inputs": [
+              "x",
+              "y",
+              "z"
+            ],
+            "outputs": [
+              "F"
+            ],
+            "rows": [
+              [
+                "1"
+              ],
+              [
+                "0"
+              ],
+              [
+                "1"
+              ],
+              [
+                "1"
+              ],
+              [
+                "0"
+              ],
+              [
+                "0"
+              ],
+              [
+                "0"
+              ],
+              [
+                "0"
+              ]
+            ]
+          },
+          "check": {
+            "rows": {
+              "F": [
+                1,
+                0,
+                1,
+                1,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          "rubric": "1 = all rows correct and listed in ascending order (000 first); 0 = any wrong row or wrong order"
+        },
+        {
+          "id": "b",
+          "prompt": "Logic diagram using only AND, OR, and NOT gates.",
+          "points": 4,
+          "answer_kind": "circuit",
+          "config": {
+            "inputs": [
+              "x",
+              "y",
+              "z"
+            ],
+            "outputs": [
+              "F"
+            ],
+            "palette": [
+              "AND",
+              "OR",
+              "NOT"
+            ]
+          },
+          "answer": {
+            "kind": "circuit",
+            "components": [
+              {
+                "id": "x",
+                "type": "IN",
+                "name": "x"
+              },
+              {
+                "id": "y",
+                "type": "IN",
+                "name": "y"
+              },
+              {
+                "id": "z",
+                "type": "IN",
+                "name": "z"
+              },
+              {
+                "id": "g1",
+                "type": "NOT"
+              },
+              {
+                "id": "g2",
+                "type": "NOT"
+              },
+              {
+                "id": "g3",
+                "type": "OR",
+                "n": 2
+              },
+              {
+                "id": "g4",
+                "type": "AND",
+                "n": 2
+              },
+              {
+                "id": "outF",
+                "type": "OUT",
+                "name": "F"
+              }
+            ],
+            "wires": [
+              {
+                "from": "x.out",
+                "to": "g1.in"
+              },
+              {
+                "from": "z.out",
+                "to": "g2.in"
+              },
+              {
+                "from": "y.out",
+                "to": "g3.in0"
+              },
+              {
+                "from": "g2.out",
+                "to": "g3.in1"
+              },
+              {
+                "from": "g1.out",
+                "to": "g4.in0"
+              },
+              {
+                "from": "g3.out",
+                "to": "g4.in1"
+              },
+              {
+                "from": "g4.out",
+                "to": "outF.in"
+              }
+            ]
+          },
+          "check": {
+            "circuit": {
+              "outputs": {
+                "F": "x'(y + z')"
+              },
+              "allowed": [
+                "AND",
+                "OR",
+                "NOT"
+              ]
+            }
+          },
+          "rubric": "1 = circuit computes the function with the allowed gates, every input wired; 0 = wrong function or forbidden gates"
+        },
+        {
+          "id": "c",
+          "prompt": "Extra credit: draw a timing diagram based on your truth table.",
+          "points": 3,
+          "answer_kind": "timing",
+          "config": {
+            "signals": [
+              {
+                "name": "x",
+                "wave": "00001111",
+                "given": true
+              },
+              {
+                "name": "y",
+                "wave": "00110011",
+                "given": true
+              },
+              {
+                "name": "z",
+                "wave": "01010101",
+                "given": true
+              },
+              {
+                "name": "F",
+                "given": false
+              }
+            ],
+            "slots": 8,
+            "labels": [
+              "000",
+              "001",
+              "010",
+              "011",
+              "100",
+              "101",
+              "110",
+              "111"
+            ]
+          },
+          "answer": {
+            "signals": [
+              {
+                "name": "x",
+                "wave": "00001111"
+              },
+              {
+                "name": "y",
+                "wave": "00110011"
+              },
+              {
+                "name": "z",
+                "wave": "01010101"
+              },
+              {
+                "name": "F",
+                "wave": "10110000"
+              }
+            ]
+          },
+          "check": {
+            "timing": {
+              "signals": {
+                "F": "10110000"
+              }
+            }
+          },
+          "rubric": "1 = every input drawn in ascending order (000 first) and each output wave correct in every slot; 0 = any wrong slot, inputs not ascending, or a value list instead of waveforms"
+        }
+      ],
+      "answer": "| x | y | z | F |\n|---|---|---|---|\n| 0 | 0 | 0 | 1 |\n| 0 | 0 | 1 | 0 |\n| 0 | 1 | 0 | 1 |\n| 0 | 1 | 1 | 1 |\n| 1 | 0 | 0 | 0 |\n| 1 | 0 | 1 | 0 |\n| 1 | 1 | 0 | 0 |\n| 1 | 1 | 1 | 0 |\n\nF = 1 on rows 000, 010, 011, i.e. F = Σ(0,2,3). Diagram (AND/OR/NOT only): T1 = NOT(x); T2 = NOT(z); T3 = OR(y, T2); F = AND(T1, T3). Timing: the output wave is the output column read top to bottom: 10110000.",
+      "rubric": [
+        "11 points: a = 4, b = 4, c = 3",
+        "truth table: rows in ascending order 000 … 111 with 0/1 (the quiz gave 0 for a descending table)",
+        "diagram: only AND, OR, NOT; correct function",
+        "extra credit timing: waves match the table"
+      ],
+      "topic": "boolean"
+    },
+    {
+      "id": "mock1-q7",
+      "type": "circuit",
+      "points": 5,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "logic-diagram"
+      ],
+      "prompt": "Draw the digital logic circuit for this Boolean expression: (y(x + z)') ⊕ z",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Draw the digital logic circuit.",
+          "points": 5,
+          "answer_kind": "circuit",
+          "config": {
+            "inputs": [
+              "x",
+              "y",
+              "z"
+            ],
+            "outputs": [
+              "F"
+            ],
+            "palette": [
+              "AND",
+              "OR",
+              "NOT",
+              "NAND",
+              "NOR",
+              "XOR",
+              "XNOR"
+            ]
+          },
+          "answer": {
+            "kind": "circuit",
+            "components": [
+              {
+                "id": "x",
+                "type": "IN",
+                "name": "x"
+              },
+              {
+                "id": "y",
+                "type": "IN",
+                "name": "y"
+              },
+              {
+                "id": "z",
+                "type": "IN",
+                "name": "z"
+              },
+              {
+                "id": "g1",
+                "type": "OR",
+                "n": 2
+              },
+              {
+                "id": "g2",
+                "type": "NOT"
+              },
+              {
+                "id": "g3",
+                "type": "AND",
+                "n": 2
+              },
+              {
+                "id": "g4",
+                "type": "XOR",
+                "n": 2
+              },
+              {
+                "id": "outF",
+                "type": "OUT",
+                "name": "F"
+              }
+            ],
+            "wires": [
+              {
+                "from": "x.out",
+                "to": "g1.in0"
+              },
+              {
+                "from": "z.out",
+                "to": "g1.in1"
+              },
+              {
+                "from": "g1.out",
+                "to": "g2.in"
+              },
+              {
+                "from": "y.out",
+                "to": "g3.in0"
+              },
+              {
+                "from": "g2.out",
+                "to": "g3.in1"
+              },
+              {
+                "from": "g3.out",
+                "to": "g4.in0"
+              },
+              {
+                "from": "z.out",
+                "to": "g4.in1"
+              },
+              {
+                "from": "g4.out",
+                "to": "outF.in"
+              }
+            ]
+          },
+          "check": {
+            "circuit": {
+              "outputs": {
+                "F": "(y(x + z)') ⊕ z"
+              }
+            }
+          },
+          "rubric": "1 = circuit computes the function with the allowed gates, every input wired; 0 = wrong function or forbidden gates"
+        }
+      ],
+      "answer": "Work from the inside out: one gate per operator (OR for +, AND for a product, NOT for ′ — a NOR/NAND may replace an OR/AND followed by NOT, XOR for ⊕), then the outermost operator drives the output.\n\nModel circuit: T1 = OR(x, z); T2 = NOT(T1); T3 = AND(y, T2); F = XOR(T3, z).",
+      "rubric": [
+        "5 points: a = 5",
+        "1 = every operator present with the right inputs, nothing extra wired wrong",
+        "0 = wrong grouping (e.g. complementing only one variable instead of the whole group)"
+      ],
+      "topic": "boolean"
+    },
+    {
+      "id": "mock1-q8",
+      "type": "expr",
+      "points": 8,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "canonical",
+        "weak-spot"
+      ],
+      "prompt": "Use the truth table to answer each question.",
+      "figures": [
+        {
+          "kind": "truthtable",
+          "inputs": [
+            "x",
+            "y",
+            "z"
+          ],
+          "outputs": [
+            "F",
+            "G"
+          ],
+          "rows": [
+            [
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "1"
+            ],
+            [
+              "1",
+              "0"
+            ],
+            [
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ],
+            [
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "1"
+            ]
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "1. Express the function F as a product of maxterms.",
+          "points": 2,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "F = Π(1,4,5,7)"
+          },
+          "rubric": "1 = Π of exactly the rows where F = 0; 0 = Σ and Π swapped (Π lists the rows where the output is 1, or Σ lists the 0 rows) — the exact mistake from Quiz 5",
+          "check": {
+            "text_any": [
+              "F = Π(1,4,5,7)",
+              "Π(1,4,5,7)",
+              "ΠM(1,4,5,7)",
+              "prod(1,4,5,7)",
+              "∏(1,4,5,7)",
+              "M(1,4,5,7)",
+              "F=ΠM(1,4,5,7)",
+              "F=prod(1,4,5,7)",
+              "F=∏(1,4,5,7)",
+              "F=M(1,4,5,7)",
+              "F(x,y,z)=Π(1,4,5,7)",
+              "F(x,y,z)=ΠM(1,4,5,7)",
+              "F(x,y,z)=prod(1,4,5,7)",
+              "F(x,y,z)=∏(1,4,5,7)",
+              "F(x,y,z)=M(1,4,5,7)",
+              "(x + y + z')(x' + y + z)(x' + y + z')(x' + y' + z')"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "b",
+          "prompt": "2. Express the function F as a sum of minterms.",
+          "points": 2,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "F = Σ(0,2,3,6)"
+          },
+          "rubric": "1 = Σ of exactly the rows where F = 1; 0 = Σ and Π swapped (Π lists the rows where the output is 1, or Σ lists the 0 rows) — the exact mistake from Quiz 5",
+          "check": {
+            "text_any": [
+              "F = Σ(0,2,3,6)",
+              "Σ(0,2,3,6)",
+              "Σm(0,2,3,6)",
+              "sum(0,2,3,6)",
+              "m(0,2,3,6)",
+              "F=Σm(0,2,3,6)",
+              "F=sum(0,2,3,6)",
+              "F=m(0,2,3,6)",
+              "F(x,y,z)=Σ(0,2,3,6)",
+              "F(x,y,z)=Σm(0,2,3,6)",
+              "F(x,y,z)=sum(0,2,3,6)",
+              "F(x,y,z)=m(0,2,3,6)",
+              "x'y'z' + x'yz' + x'yz + xyz'"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "c",
+          "prompt": "3. Express the function G as a product of maxterms.",
+          "points": 2,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "G = Π(0,2,3,6)"
+          },
+          "rubric": "1 = Π of exactly the rows where G = 0; 0 = Σ and Π swapped (Π lists the rows where the output is 1, or Σ lists the 0 rows) — the exact mistake from Quiz 5",
+          "check": {
+            "text_any": [
+              "G = Π(0,2,3,6)",
+              "Π(0,2,3,6)",
+              "ΠM(0,2,3,6)",
+              "prod(0,2,3,6)",
+              "∏(0,2,3,6)",
+              "M(0,2,3,6)",
+              "G=ΠM(0,2,3,6)",
+              "G=prod(0,2,3,6)",
+              "G=∏(0,2,3,6)",
+              "G=M(0,2,3,6)",
+              "G(x,y,z)=Π(0,2,3,6)",
+              "G(x,y,z)=ΠM(0,2,3,6)",
+              "G(x,y,z)=prod(0,2,3,6)",
+              "G(x,y,z)=∏(0,2,3,6)",
+              "G(x,y,z)=M(0,2,3,6)",
+              "(x + y + z)(x + y' + z)(x + y' + z')(x' + y' + z)"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "d",
+          "prompt": "4. Express the function G as a sum of minterms.",
+          "points": 2,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "G = Σ(1,4,5,7)"
+          },
+          "rubric": "1 = Σ of exactly the rows where G = 1; 0 = Σ and Π swapped (Π lists the rows where the output is 1, or Σ lists the 0 rows) — the exact mistake from Quiz 5",
+          "check": {
+            "text_any": [
+              "G = Σ(1,4,5,7)",
+              "Σ(1,4,5,7)",
+              "Σm(1,4,5,7)",
+              "sum(1,4,5,7)",
+              "m(1,4,5,7)",
+              "G=Σm(1,4,5,7)",
+              "G=sum(1,4,5,7)",
+              "G=m(1,4,5,7)",
+              "G(x,y,z)=Σ(1,4,5,7)",
+              "G(x,y,z)=Σm(1,4,5,7)",
+              "G(x,y,z)=sum(1,4,5,7)",
+              "G(x,y,z)=m(1,4,5,7)",
+              "x'y'z + xy'z' + xy'z + xyz"
+            ],
+            "normalize": "spaces"
+          }
+        }
+      ],
+      "answer": "Rule: **Σ (sum of minterms) lists the rows where the output is 1**; each minterm primes the variables that are 0 in that row (row 3 = 011 → x'yz). **Π (product of maxterms) lists the rows where the output is 0**; each maxterm is an OR that primes the variables that are 1 (row 4 = 100 → (x' + y + z)). The two lists together contain every row exactly once.\n\nF = 1 on rows 0, 2, 3, 6 → **F = Σ(0,2,3,6)** = x'y'z' + x'yz' + x'yz + xyz'.\n\nF = 0 on rows 1, 4, 5, 7 → **F = Π(1,4,5,7)** = (x + y + z')(x' + y + z)(x' + y + z')(x' + y' + z').\n\nG = 1 on rows 1, 4, 5, 7 → **G = Σ(1,4,5,7)** = x'y'z + xy'z' + xy'z + xyz.\n\nG = 0 on rows 0, 2, 3, 6 → **G = Π(0,2,3,6)** = (x + y + z)(x + y' + z)(x + y' + z')(x' + y' + z).",
+      "rubric": [
+        "8 points: a = 2, b = 2, c = 2, d = 2",
+        "1 point per box",
+        "Σ = rows with output 1; Π = rows with output 0 (swapping them earns 0)",
+        "either index notation or the written-out terms; written-out maxterms must be OR sums"
+      ],
+      "topic": "canonical"
+    },
+    {
+      "id": "mock1-q9",
+      "type": "kmap",
+      "points": 5,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "kmap-read",
+        "4var",
+        "dontcare",
+        "weak-spot"
+      ],
+      "prompt": "Given the following K-map, write the correct simplified expression based on the groups.",
+      "figures": [
+        {
+          "kind": "kmap",
+          "vars": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "cells": {
+            "0": "1",
+            "1": "1",
+            "2": "0",
+            "3": "X",
+            "4": "0",
+            "5": "1",
+            "6": "0",
+            "7": "1",
+            "8": "1",
+            "9": "1",
+            "10": "0",
+            "11": "0",
+            "12": "0",
+            "13": "1",
+            "14": "0",
+            "15": "X"
+          },
+          "groups": [
+            [
+              0,
+              1,
+              8,
+              9
+            ],
+            [
+              5,
+              7,
+              13,
+              15
+            ]
+          ],
+          "show_minterm_numbers": true,
+          "show_cell_terms": false,
+          "caption": "Map 1"
+        }
+      ],
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Map 1: the simplified expression from the groups shown.",
+          "points": 5,
+          "answer_kind": "expr",
+          "config": {
+            "vars": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "label": "F ="
+          },
+          "answer": {
+            "text": "B'C' + BD"
+          },
+          "check": {
+            "function": {
+              "vars": [
+                "A",
+                "B",
+                "C",
+                "D"
+              ],
+              "minterms": [
+                0,
+                1,
+                5,
+                7,
+                8,
+                9,
+                13
+              ],
+              "dontcare": [
+                3,
+                15
+              ]
+            },
+            "form": "sop"
+          },
+          "rubric": "1 = one product term per drawn group (only the variables constant over the group), ORed; the X cells are don’t-cares; 0 = otherwise"
+        }
+      ],
+      "answer": "For each group, keep only the variables whose value is the same in every cell of the group (rows AB, columns CD in Gray order 00 01 11 10; the outer edges wrap around).\n\nMap 1: {0,1,8,9} → B'C'; {5,7,13,15} → BD → **F = B'C' + BD**",
+      "rubric": [
+        "5 points: a = 5",
+        "1 point per map",
+        "each group gives exactly one product term; a group of 2ᵏ cells drops k variables",
+        "X = don’t care: only used to make groups bigger"
+      ],
+      "topic": "kmaps"
+    },
+    {
+      "id": "mock1-q10",
+      "type": "kmap",
+      "points": 8,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "kmap",
+        "3var"
+      ],
+      "prompt": "Use 3-variable K-maps to reduce the following functions.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Reduce F(x, y, z) = Σ(0, 1, 3, 7) with a 3-variable K-map.",
+          "points": 4,
+          "answer_kind": "kmap",
+          "config": {
+            "vars": [
+              "x",
+              "y",
+              "z"
+            ],
+            "fill": "student",
+            "expr": true
+          },
+          "answer": {
+            "vars": [
+              "x",
+              "y",
+              "z"
+            ],
+            "cells": {
+              "0": "1",
+              "1": "1",
+              "2": "0",
+              "3": "1",
+              "4": "0",
+              "5": "0",
+              "6": "0",
+              "7": "1"
+            },
+            "groups": [
+              [
+                0,
+                1
+              ],
+              [
+                3,
+                7
+              ]
+            ],
+            "expr": "x'y' + yz"
+          },
+          "check": {
+            "kmap": {
+              "minterms": [
+                0,
+                1,
+                3,
+                7
+              ],
+              "dontcare": [],
+              "minimal": true
+            },
+            "function": {
+              "vars": [
+                "x",
+                "y",
+                "z"
+              ],
+              "minterms": [
+                0,
+                1,
+                3,
+                7
+              ],
+              "dontcare": []
+            },
+            "form": "sop"
+          },
+          "rubric": "2 = map filled correctly, every group a valid prime rectangle, minimal number of groups, and the matching minimal SOP; 1 = correct function but not minimal or one bad group; 0 = wrong function"
+        },
+        {
+          "id": "b",
+          "prompt": "Reduce G(x, y, z) = Σ(2, 4, 5, 6) with a 3-variable K-map.",
+          "points": 4,
+          "answer_kind": "kmap",
+          "config": {
+            "vars": [
+              "x",
+              "y",
+              "z"
+            ],
+            "fill": "student",
+            "expr": true
+          },
+          "answer": {
+            "vars": [
+              "x",
+              "y",
+              "z"
+            ],
+            "cells": {
+              "0": "0",
+              "1": "0",
+              "2": "1",
+              "3": "0",
+              "4": "1",
+              "5": "1",
+              "6": "1",
+              "7": "0"
+            },
+            "groups": [
+              [
+                2,
+                6
+              ],
+              [
+                4,
+                5
+              ]
+            ],
+            "expr": "yz' + xy'"
+          },
+          "check": {
+            "kmap": {
+              "minterms": [
+                2,
+                4,
+                5,
+                6
+              ],
+              "dontcare": [],
+              "minimal": true
+            },
+            "function": {
+              "vars": [
+                "x",
+                "y",
+                "z"
+              ],
+              "minterms": [
+                2,
+                4,
+                5,
+                6
+              ],
+              "dontcare": []
+            },
+            "form": "sop"
+          },
+          "rubric": "2 = map filled correctly, every group a valid prime rectangle, minimal number of groups, and the matching minimal SOP; 1 = correct function but not minimal or one bad group; 0 = wrong function"
+        }
+      ],
+      "answer": "Plot a 1 in each listed cell (X for don’t-cares), make the largest possible rectangles of 1, 2, 4, 8 cells (wrapping around the edges), use as few as possible, and write one product term per group.\n\n**F(x, y, z) = Σ(0, 1, 3, 7)**: groups {0,1}, {3,7} → **F = x'y' + yz**\n\n**G(x, y, z) = Σ(2, 4, 5, 6)**: groups {2,6}, {4,5} → **G = yz' + xy'**",
+      "rubric": [
+        "8 points: a = 4, b = 4",
+        "2 points per function: map + groups (1) and minimal SOP (1)",
+        "a correct but non-minimal expression earns 1 of 2"
+      ],
+      "topic": "kmaps"
+    },
+    {
+      "id": "mock1-q11",
+      "type": "design",
+      "points": 7,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "half-adder",
+        "full-adder"
+      ],
+      "prompt": "Give the truth table and the circuit diagram of a half adder, then of a full adder (inputs x, y, z; outputs C, S).",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Half adder truth table",
+          "points": 2,
+          "answer_kind": "truthtable",
+          "config": {
+            "inputs": [
+              "x",
+              "y"
+            ],
+            "outputs": [
+              "C",
+              "S"
+            ],
+            "editable_headers": false,
+            "dontcare": false
+          },
+          "answer": {
+            "inputs": [
+              "x",
+              "y"
+            ],
+            "outputs": [
+              "C",
+              "S"
+            ],
+            "rows": [
+              [
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "1"
+              ],
+              [
+                "1",
+                "0"
+              ]
+            ]
+          },
+          "check": {
+            "rows": {
+              "C": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "S": [
+                0,
+                1,
+                1,
+                0
+              ]
+            }
+          },
+          "rubric": "1 = all rows correct and listed in ascending order (000 first); 0 = any wrong row or wrong order"
+        },
+        {
+          "id": "b",
+          "prompt": "Half adder circuit",
+          "points": 1,
+          "answer_kind": "circuit",
+          "config": {
+            "inputs": [
+              "x",
+              "y"
+            ],
+            "outputs": [
+              "S",
+              "C"
+            ],
+            "palette": [
+              "AND",
+              "OR",
+              "NOT",
+              "NAND",
+              "NOR",
+              "XOR",
+              "XNOR"
+            ]
+          },
+          "answer": {
+            "kind": "circuit",
+            "components": [
+              {
+                "id": "x",
+                "type": "IN",
+                "name": "x"
+              },
+              {
+                "id": "y",
+                "type": "IN",
+                "name": "y"
+              },
+              {
+                "id": "g1",
+                "type": "XOR",
+                "n": 2
+              },
+              {
+                "id": "outS",
+                "type": "OUT",
+                "name": "S"
+              },
+              {
+                "id": "g2",
+                "type": "AND",
+                "n": 2
+              },
+              {
+                "id": "outC",
+                "type": "OUT",
+                "name": "C"
+              }
+            ],
+            "wires": [
+              {
+                "from": "x.out",
+                "to": "g1.in0"
+              },
+              {
+                "from": "y.out",
+                "to": "g1.in1"
+              },
+              {
+                "from": "g1.out",
+                "to": "outS.in"
+              },
+              {
+                "from": "x.out",
+                "to": "g2.in0"
+              },
+              {
+                "from": "y.out",
+                "to": "g2.in1"
+              },
+              {
+                "from": "g2.out",
+                "to": "outC.in"
+              }
+            ]
+          },
+          "check": {
+            "circuit": {
+              "outputs": {
+                "S": "(x ⊕ y)",
+                "C": "xy"
+              }
+            }
+          },
+          "rubric": "1 = circuit computes the function with the allowed gates, every input wired; 0 = wrong function or forbidden gates"
+        },
+        {
+          "id": "c",
+          "prompt": "Full adder truth table",
+          "points": 2,
+          "answer_kind": "truthtable",
+          "config": {
+            "inputs": [
+              "x",
+              "y",
+              "z"
+            ],
+            "outputs": [
+              "C",
+              "S"
+            ],
+            "editable_headers": false,
+            "dontcare": false
+          },
+          "answer": {
+            "inputs": [
+              "x",
+              "y",
+              "z"
+            ],
+            "outputs": [
+              "C",
+              "S"
+            ],
+            "rows": [
+              [
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "1"
+              ],
+              [
+                "1",
+                "0"
+              ],
+              [
+                "0",
+                "1"
+              ],
+              [
+                "1",
+                "0"
+              ],
+              [
+                "1",
+                "0"
+              ],
+              [
+                "1",
+                "1"
+              ]
+            ]
+          },
+          "check": {
+            "rows": {
+              "C": [
+                0,
+                0,
+                0,
+                1,
+                0,
+                1,
+                1,
+                1
+              ],
+              "S": [
+                0,
+                1,
+                1,
+                0,
+                1,
+                0,
+                0,
+                1
+              ]
+            }
+          },
+          "rubric": "1 = all rows correct and listed in ascending order (000 first); 0 = any wrong row or wrong order"
+        },
+        {
+          "id": "d",
+          "prompt": "Full adder circuit",
+          "points": 2,
+          "answer_kind": "circuit",
+          "config": {
+            "inputs": [
+              "x",
+              "y",
+              "z"
+            ],
+            "outputs": [
+              "C",
+              "S"
+            ],
+            "palette": [
+              "AND",
+              "OR",
+              "NOT",
+              "NAND",
+              "NOR",
+              "XOR",
+              "XNOR"
+            ]
+          },
+          "answer": {
+            "kind": "circuit",
+            "components": [
+              {
+                "id": "x",
+                "type": "IN",
+                "name": "x"
+              },
+              {
+                "id": "y",
+                "type": "IN",
+                "name": "y"
+              },
+              {
+                "id": "z",
+                "type": "IN",
+                "name": "z"
+              },
+              {
+                "id": "g1",
+                "type": "XOR",
+                "n": 2
+              },
+              {
+                "id": "g2",
+                "type": "XOR",
+                "n": 2
+              },
+              {
+                "id": "g3",
+                "type": "AND",
+                "n": 2
+              },
+              {
+                "id": "g4",
+                "type": "AND",
+                "n": 2
+              },
+              {
+                "id": "g5",
+                "type": "OR",
+                "n": 2
+              },
+              {
+                "id": "outS",
+                "type": "OUT",
+                "name": "S"
+              },
+              {
+                "id": "outC",
+                "type": "OUT",
+                "name": "C"
+              }
+            ],
+            "wires": [
+              {
+                "from": "x.out",
+                "to": "g1.in0"
+              },
+              {
+                "from": "y.out",
+                "to": "g1.in1"
+              },
+              {
+                "from": "g1.out",
+                "to": "g2.in0"
+              },
+              {
+                "from": "z.out",
+                "to": "g2.in1"
+              },
+              {
+                "from": "x.out",
+                "to": "g3.in0"
+              },
+              {
+                "from": "y.out",
+                "to": "g3.in1"
+              },
+              {
+                "from": "g1.out",
+                "to": "g4.in0"
+              },
+              {
+                "from": "z.out",
+                "to": "g4.in1"
+              },
+              {
+                "from": "g3.out",
+                "to": "g5.in0"
+              },
+              {
+                "from": "g4.out",
+                "to": "g5.in1"
+              },
+              {
+                "from": "g2.out",
+                "to": "outS.in"
+              },
+              {
+                "from": "g5.out",
+                "to": "outC.in"
+              }
+            ]
+          },
+          "check": {
+            "circuit": {
+              "outputs": {
+                "C": "xy + xz + yz",
+                "S": "(x ⊕ y ⊕ z)"
+              }
+            }
+          },
+          "rubric": "1 = circuit computes the function with the allowed gates, every input wired; 0 = wrong function or forbidden gates"
+        }
+      ],
+      "answer": "Half adder: S = x ⊕ y, C = xy. Full adder: S = x ⊕ y ⊕ z, C = xy + xz + yz = xy + (x ⊕ y)z (two half adders + OR, Mano Fig. 4.8).",
+      "rubric": [
+        "7 points: a = 2, b = 1, c = 2, d = 2",
+        "tables in ascending order",
+        "any correct circuit"
+      ],
+      "topic": "adders"
+    },
+    {
+      "id": "mock1-q12",
+      "type": "trace",
+      "points": 6,
+      "difficulty": 3,
+      "source": "generated",
+      "tags": [
+        "stretch",
+        "adder-subtractor",
+        "overflow",
+        "4.13"
+      ],
+      "prompt": "The adder–subtractor circuit of Fig. 4.13 has the following values for mode input M and data inputs A and B. In each case, determine the values of the four SUM outputs, the carry C, and overflow V.",
+      "figures": [
+        {
+          "kind": "circuit",
+          "caption": "Mano Fig. 4.13: four-bit adder-subtractor (with overflow detection)",
+          "components": [
+            {
+              "id": "B3",
+              "type": "IN",
+              "name": "B3",
+              "orient": "down",
+              "x": 140,
+              "y": 40
+            },
+            {
+              "id": "A3",
+              "type": "IN",
+              "name": "A3",
+              "orient": "down",
+              "x": 280,
+              "y": 40
+            },
+            {
+              "id": "B2",
+              "type": "IN",
+              "name": "B2",
+              "orient": "down",
+              "x": 340,
+              "y": 40
+            },
+            {
+              "id": "A2",
+              "type": "IN",
+              "name": "A2",
+              "orient": "down",
+              "x": 480,
+              "y": 40
+            },
+            {
+              "id": "B1",
+              "type": "IN",
+              "name": "B1",
+              "orient": "down",
+              "x": 540,
+              "y": 40
+            },
+            {
+              "id": "A1",
+              "type": "IN",
+              "name": "A1",
+              "orient": "down",
+              "x": 680,
+              "y": 40
+            },
+            {
+              "id": "B0",
+              "type": "IN",
+              "name": "B0",
+              "orient": "down",
+              "x": 740,
+              "y": 40
+            },
+            {
+              "id": "A0",
+              "type": "IN",
+              "name": "A0",
+              "orient": "down",
+              "x": 880,
+              "y": 40
+            },
+            {
+              "id": "M",
+              "type": "IN",
+              "name": "M",
+              "orient": "down",
+              "x": 960,
+              "y": 40
+            },
+            {
+              "id": "x0",
+              "type": "XOR",
+              "n": 2,
+              "x": 770,
+              "y": 180
+            },
+            {
+              "id": "fa0",
+              "type": "FA",
+              "orient": "down",
+              "x": 840,
+              "y": 300
+            },
+            {
+              "id": "o_S0",
+              "type": "OUT",
+              "name": "S0",
+              "orient": "down",
+              "x": 870,
+              "y": 420
+            },
+            {
+              "id": "x1",
+              "type": "XOR",
+              "n": 2,
+              "x": 570,
+              "y": 180
+            },
+            {
+              "id": "fa1",
+              "type": "FA",
+              "orient": "down",
+              "x": 640,
+              "y": 300
+            },
+            {
+              "id": "o_S1",
+              "type": "OUT",
+              "name": "S1",
+              "orient": "down",
+              "x": 670,
+              "y": 420
+            },
+            {
+              "id": "x2",
+              "type": "XOR",
+              "n": 2,
+              "x": 370,
+              "y": 180
+            },
+            {
+              "id": "fa2",
+              "type": "FA",
+              "orient": "down",
+              "x": 440,
+              "y": 300
+            },
+            {
+              "id": "o_S2",
+              "type": "OUT",
+              "name": "S2",
+              "orient": "down",
+              "x": 470,
+              "y": 420
+            },
+            {
+              "id": "x3",
+              "type": "XOR",
+              "n": 2,
+              "x": 170,
+              "y": 180
+            },
+            {
+              "id": "fa3",
+              "type": "FA",
+              "orient": "down",
+              "x": 240,
+              "y": 300
+            },
+            {
+              "id": "o_S3",
+              "type": "OUT",
+              "name": "S3",
+              "orient": "down",
+              "x": 270,
+              "y": 420
+            },
+            {
+              "id": "o_C",
+              "type": "OUT",
+              "name": "C",
+              "orient": "down",
+              "x": 90,
+              "y": 420
+            },
+            {
+              "id": "xv",
+              "type": "XOR",
+              "n": 2,
+              "x": 140,
+              "y": 500
+            },
+            {
+              "id": "o_V",
+              "type": "OUT",
+              "name": "V",
+              "x": 240,
+              "y": 510
+            }
+          ],
+          "wires": [
+            {
+              "from": "M.out",
+              "to": "x0.in0",
+              "points": [
+                [
+                  970,
+                  140
+                ],
+                [
+                  760,
+                  140
+                ],
+                [
+                  760,
+                  190
+                ]
+              ]
+            },
+            {
+              "from": "B0.out",
+              "to": "x0.in1",
+              "points": [
+                [
+                  750,
+                  210
+                ]
+              ]
+            },
+            {
+              "from": "x0.out",
+              "to": "fa0.b",
+              "points": [
+                [
+                  870,
+                  200
+                ]
+              ]
+            },
+            {
+              "from": "A0.out",
+              "to": "fa0.a",
+              "points": [
+                [
+                  890,
+                  200
+                ]
+              ]
+            },
+            {
+              "from": "fa0.s",
+              "to": "o_S0.in",
+              "points": [
+                [
+                  880,
+                  400
+                ]
+              ]
+            },
+            {
+              "from": "M.out",
+              "to": "fa0.cin",
+              "points": [
+                [
+                  970,
+                  340
+                ]
+              ]
+            },
+            {
+              "from": "M.out",
+              "to": "x1.in0",
+              "points": [
+                [
+                  970,
+                  140
+                ],
+                [
+                  560,
+                  140
+                ],
+                [
+                  560,
+                  190
+                ]
+              ]
+            },
+            {
+              "from": "B1.out",
+              "to": "x1.in1",
+              "points": [
+                [
+                  550,
+                  210
+                ]
+              ]
+            },
+            {
+              "from": "x1.out",
+              "to": "fa1.b",
+              "points": [
+                [
+                  670,
+                  200
+                ]
+              ]
+            },
+            {
+              "from": "A1.out",
+              "to": "fa1.a",
+              "points": [
+                [
+                  690,
+                  200
+                ]
+              ]
+            },
+            {
+              "from": "fa1.s",
+              "to": "o_S1.in",
+              "points": [
+                [
+                  680,
+                  400
+                ]
+              ]
+            },
+            {
+              "from": "fa0.cout",
+              "to": "fa1.cin",
+              "points": [
+                [
+                  740,
+                  340
+                ]
+              ]
+            },
+            {
+              "from": "M.out",
+              "to": "x2.in0",
+              "points": [
+                [
+                  970,
+                  140
+                ],
+                [
+                  360,
+                  140
+                ],
+                [
+                  360,
+                  190
+                ]
+              ]
+            },
+            {
+              "from": "B2.out",
+              "to": "x2.in1",
+              "points": [
+                [
+                  350,
+                  210
+                ]
+              ]
+            },
+            {
+              "from": "x2.out",
+              "to": "fa2.b",
+              "points": [
+                [
+                  470,
+                  200
+                ]
+              ]
+            },
+            {
+              "from": "A2.out",
+              "to": "fa2.a",
+              "points": [
+                [
+                  490,
+                  200
+                ]
+              ]
+            },
+            {
+              "from": "fa2.s",
+              "to": "o_S2.in",
+              "points": [
+                [
+                  480,
+                  400
+                ]
+              ]
+            },
+            {
+              "from": "fa1.cout",
+              "to": "fa2.cin",
+              "points": [
+                [
+                  540,
+                  340
+                ]
+              ]
+            },
+            {
+              "from": "M.out",
+              "to": "x3.in0",
+              "points": [
+                [
+                  970,
+                  140
+                ],
+                [
+                  160,
+                  140
+                ],
+                [
+                  160,
+                  190
+                ]
+              ]
+            },
+            {
+              "from": "B3.out",
+              "to": "x3.in1",
+              "points": [
+                [
+                  150,
+                  210
+                ]
+              ]
+            },
+            {
+              "from": "x3.out",
+              "to": "fa3.b",
+              "points": [
+                [
+                  270,
+                  200
+                ]
+              ]
+            },
+            {
+              "from": "A3.out",
+              "to": "fa3.a",
+              "points": [
+                [
+                  290,
+                  200
+                ]
+              ]
+            },
+            {
+              "from": "fa3.s",
+              "to": "o_S3.in",
+              "points": [
+                [
+                  280,
+                  400
+                ]
+              ]
+            },
+            {
+              "from": "fa2.cout",
+              "to": "fa3.cin",
+              "points": [
+                [
+                  340,
+                  340
+                ]
+              ]
+            },
+            {
+              "from": "fa3.cout",
+              "to": "o_C.in",
+              "points": [
+                [
+                  100,
+                  340
+                ]
+              ]
+            },
+            {
+              "from": "fa2.cout",
+              "to": "xv.in0",
+              "points": [
+                [
+                  380,
+                  340
+                ],
+                [
+                  380,
+                  480
+                ],
+                [
+                  130,
+                  480
+                ],
+                [
+                  130,
+                  510
+                ]
+              ]
+            },
+            {
+              "from": "fa3.cout",
+              "to": "xv.in1",
+              "points": [
+                [
+                  120,
+                  340
+                ],
+                [
+                  120,
+                  530
+                ]
+              ]
+            },
+            {
+              "from": "xv.out",
+              "to": "o_V.in",
+              "points": [
+                [
+                  230,
+                  520
+                ]
+              ]
+            }
+          ],
+          "notes": [
+            {
+              "text": "C0",
+              "x": 930,
+              "y": 332
+            },
+            {
+              "text": "C1",
+              "x": 732,
+              "y": 332
+            },
+            {
+              "text": "C2",
+              "x": 532,
+              "y": 332
+            },
+            {
+              "text": "C3",
+              "x": 352,
+              "y": 332
+            },
+            {
+              "text": "C4",
+              "x": 180,
+              "y": 332
+            }
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "M = 0, A = 0101, B = 0110: the four sum outputs S3S2S1S0",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "1011"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "1011"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "b",
+          "prompt": "M = 0, A = 0101, B = 0110: the carry C",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "0"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "0"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "c",
+          "prompt": "M = 0, A = 0101, B = 0110: the overflow V",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "1"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "1"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "d",
+          "prompt": "M = 1, A = 0010, B = 0111: the four sum outputs S3S2S1S0",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "1011"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "1011"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "e",
+          "prompt": "M = 1, A = 0010, B = 0111: the carry C",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "0"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "0"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "f",
+          "prompt": "M = 1, A = 0010, B = 0111: the overflow V",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "0"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "0"
+            ],
+            "normalize": "spaces"
+          }
+        }
+      ],
+      "answer": "M = 0 adds (B passes through the XORs, C0 = 0); M = 1 subtracts (B is complemented by the XORs and C0 = 1, so the circuit computes A + B′ + 1 = A − B). V = C3 ⊕ C4.\n\n**a.** M = 0, A = 0101, B = 0110: B ⊕ M = 0110, C0 = 0. 0101 + 0110 + 0 = 01011 → S = **1011**, C = C4 = **0**, C3 = 1, V = C3 ⊕ C4 = **1**. (Signed: 5 + 6 = 11 → out of range −8…7, overflow.)\n\n**d.** M = 1, A = 0010, B = 0111: B ⊕ M = 1000, C0 = 1. 0010 + 1000 + 1 = 01011 → S = **1011**, C = C4 = **0**, C3 = 0, V = C3 ⊕ C4 = **0**. (Signed: 2 − 7 = -5.)",
+      "rubric": [
+        "6 points: a = 1, b = 1, c = 1, d = 1, e = 1, f = 1",
+        "1 point per box (S, C, V for each case)",
+        "C is the carry out C4 (for subtraction C = 1 means no borrow)",
+        "V = C3 ⊕ C4"
+      ],
+      "topic": "adders"
+    },
+    {
+      "id": "mock1-q13",
+      "type": "circuit",
+      "points": 4,
+      "difficulty": 3,
+      "source": "generated",
+      "tags": [
+        "stretch",
+        "delay"
+      ],
+      "prompt": "What is the total propagation time of the circuit below? Assume NOT gates have a delay of 5 ns, XOR gates have a delay of 20 ns, AND gates have a delay of 10 ns, OR gates have a delay of 10 ns.",
+      "figures": [
+        {
+          "kind": "circuit",
+          "components": [
+            {
+              "id": "x",
+              "type": "IN",
+              "name": "x"
+            },
+            {
+              "id": "y",
+              "type": "IN",
+              "name": "y"
+            },
+            {
+              "id": "z",
+              "type": "IN",
+              "name": "z"
+            },
+            {
+              "id": "g1",
+              "type": "OR",
+              "n": 2,
+              "delay": 10
+            },
+            {
+              "id": "g2",
+              "type": "NOT",
+              "delay": 5
+            },
+            {
+              "id": "g3",
+              "type": "AND",
+              "n": 2,
+              "delay": 10
+            },
+            {
+              "id": "g4",
+              "type": "XOR",
+              "n": 2,
+              "delay": 20
+            },
+            {
+              "id": "g5",
+              "type": "OR",
+              "n": 2,
+              "delay": 10
+            },
+            {
+              "id": "outF",
+              "type": "OUT",
+              "name": "F"
+            }
+          ],
+          "wires": [
+            {
+              "from": "x.out",
+              "to": "g1.in0"
+            },
+            {
+              "from": "y.out",
+              "to": "g1.in1"
+            },
+            {
+              "from": "g1.out",
+              "to": "g2.in"
+            },
+            {
+              "from": "g2.out",
+              "to": "g3.in0"
+            },
+            {
+              "from": "z.out",
+              "to": "g3.in1"
+            },
+            {
+              "from": "x.out",
+              "to": "g4.in0"
+            },
+            {
+              "from": "z.out",
+              "to": "g4.in1"
+            },
+            {
+              "from": "g3.out",
+              "to": "g5.in0"
+            },
+            {
+              "from": "g4.out",
+              "to": "g5.in1"
+            },
+            {
+              "from": "g5.out",
+              "to": "outF.in"
+            }
+          ],
+          "caption": "Gate delays: NOT 5 ns, XOR 20 ns, AND 10 ns, OR 10 ns"
+        }
+      ],
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Total propagation time (ns)",
+          "points": 4,
+          "answer_kind": "number",
+          "config": {
+            "label": "",
+            "unit": ""
+          },
+          "answer": {
+            "text": "35"
+          },
+          "rubric": "full = the longest input-to-output path; 0 = sum of all gates",
+          "check": {
+            "text_any": [
+              "35",
+              "35 ns"
+            ],
+            "normalize": "spaces"
+          }
+        }
+      ],
+      "answer": "The propagation time is the delay of the slowest (longest) path from any input to the output. Add the gate delays along each path and take the maximum: 35 ns.",
+      "rubric": [
+        "4 points: a = 4",
+        "longest path, not the sum of every gate"
+      ],
+      "topic": "msi"
+    },
+    {
+      "id": "mock1-q14",
+      "type": "design",
+      "points": 5,
+      "difficulty": 3,
+      "source": "generated",
+      "tags": [
+        "stretch",
+        "incrementer",
+        "half-adder"
+      ],
+      "prompt": "Using 3 half adders only, design a circuit that increments (adds one to) a 3-bit binary number A2A1A0. Then give its output for one input value.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Circuit",
+          "points": 3,
+          "answer_kind": "circuit",
+          "config": {
+            "inputs": [
+              "A2",
+              "A1",
+              "A0"
+            ],
+            "outputs": [
+              "S0",
+              "S1",
+              "S2",
+              "C"
+            ],
+            "palette": [
+              "HA",
+              "CONST"
+            ]
+          },
+          "answer": {
+            "kind": "circuit",
+            "components": [
+              {
+                "id": "A2",
+                "type": "IN",
+                "name": "A2"
+              },
+              {
+                "id": "A1",
+                "type": "IN",
+                "name": "A1"
+              },
+              {
+                "id": "A0",
+                "type": "IN",
+                "name": "A0"
+              },
+              {
+                "id": "one",
+                "type": "CONST",
+                "value": 1
+              },
+              {
+                "id": "h0",
+                "type": "HA"
+              },
+              {
+                "id": "h1",
+                "type": "HA"
+              },
+              {
+                "id": "h2",
+                "type": "HA"
+              },
+              {
+                "id": "outS2",
+                "type": "OUT",
+                "name": "S2"
+              },
+              {
+                "id": "outS1",
+                "type": "OUT",
+                "name": "S1"
+              },
+              {
+                "id": "outS0",
+                "type": "OUT",
+                "name": "S0"
+              },
+              {
+                "id": "outC",
+                "type": "OUT",
+                "name": "C"
+              }
+            ],
+            "wires": [
+              {
+                "from": "A0.out",
+                "to": "h0.a"
+              },
+              {
+                "from": "one.out",
+                "to": "h0.b"
+              },
+              {
+                "from": "A1.out",
+                "to": "h1.a"
+              },
+              {
+                "from": "h0.c",
+                "to": "h1.b"
+              },
+              {
+                "from": "A2.out",
+                "to": "h2.a"
+              },
+              {
+                "from": "h1.c",
+                "to": "h2.b"
+              },
+              {
+                "from": "h2.s",
+                "to": "outS2.in"
+              },
+              {
+                "from": "h1.s",
+                "to": "outS1.in"
+              },
+              {
+                "from": "h0.s",
+                "to": "outS0.in"
+              },
+              {
+                "from": "h2.c",
+                "to": "outC.in"
+              }
+            ]
+          },
+          "check": {
+            "circuit": {
+              "outputs": {
+                "S0": "A0'",
+                "S1": "(A1 ⊕ (A0))",
+                "S2": "(A2 ⊕ (A0A1))",
+                "C": "A0A1A2"
+              },
+              "allowed": [
+                "HA",
+                "CONST"
+              ],
+              "require": {
+                "HA": 3
+              }
+            }
+          },
+          "rubric": "1 = circuit computes the function with the allowed gates, every input wired; 0 = wrong function or forbidden gates"
+        },
+        {
+          "id": "b",
+          "prompt": "What does your circuit output for A = 101?",
+          "points": 2,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "110"
+          },
+          "rubric": "full = the 3-bit result",
+          "check": {
+            "text_any": [
+              "110"
+            ],
+            "normalize": "spaces"
+          }
+        }
+      ],
+      "answer": "Method: HA0 adds A0 + 1 (constant 1), each half adder’s carry feeds the next half adder’s second input, and the last carry is C. For A = 101 the output is 110.",
+      "rubric": [
+        "5 points: a = 3, b = 2",
+        "circuit + value"
+      ],
+      "topic": "adders"
+    },
+    {
+      "id": "mock1-q15",
+      "type": "design",
+      "points": 6,
+      "difficulty": 3,
+      "source": "generated",
+      "tags": [
+        "stretch",
+        "mux",
+        "4.11"
+      ],
+      "prompt": "**Extra credit.** Implement F(A, B, C) = Σ(0, 3, 5, 6) with a 4 x 1 multiplexer (A, B on the selects).",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "List what each data input I0…I3 is connected to (0, 1, C or C′, or a function of C).",
+          "points": 3,
+          "answer_kind": "text",
+          "config": {
+            "lines": 4
+          },
+          "answer": {
+            "text": "I0 = C', I1 = C, I2 = C, I3 = C'"
+          },
+          "rubric": "1 point per data input; selects must be A, B (S1 = A is the MSB)"
+        },
+        {
+          "id": "b",
+          "prompt": "Draw the implementation.",
+          "points": 3,
+          "answer_kind": "circuit",
+          "config": {
+            "inputs": [
+              "A",
+              "B",
+              "C"
+            ],
+            "outputs": [
+              "F"
+            ],
+            "palette": [
+              "MUX",
+              "NOT",
+              "CONST"
+            ]
+          },
+          "answer": {
+            "kind": "circuit",
+            "components": [
+              {
+                "id": "A",
+                "type": "IN",
+                "name": "A"
+              },
+              {
+                "id": "B",
+                "type": "IN",
+                "name": "B"
+              },
+              {
+                "id": "C",
+                "type": "IN",
+                "name": "C"
+              },
+              {
+                "id": "mux",
+                "type": "MUX",
+                "size": 4
+              },
+              {
+                "id": "g1",
+                "type": "NOT"
+              },
+              {
+                "id": "outF",
+                "type": "OUT",
+                "name": "F"
+              }
+            ],
+            "wires": [
+              {
+                "from": "A.out",
+                "to": "mux.s1"
+              },
+              {
+                "from": "B.out",
+                "to": "mux.s0"
+              },
+              {
+                "from": "C.out",
+                "to": "g1.in"
+              },
+              {
+                "from": "g1.out",
+                "to": "mux.i0"
+              },
+              {
+                "from": "C.out",
+                "to": "mux.i1"
+              },
+              {
+                "from": "C.out",
+                "to": "mux.i2"
+              },
+              {
+                "from": "g1.out",
+                "to": "mux.i3"
+              },
+              {
+                "from": "mux.y",
+                "to": "outF.in"
+              }
+            ]
+          },
+          "check": {
+            "circuit": {
+              "outputs": {
+                "F": "A'B'C' + A'BC + AB'C + ABC'"
+              },
+              "allowed": [
+                "MUX",
+                "NOT",
+                "CONST"
+              ],
+              "require": {
+                "MUX": 1
+              }
+            }
+          },
+          "rubric": "2 = one 4x1 MUX, selects A/B, data inputs as listed, output F correct for every input; 1 = one data input wrong; 0 = otherwise"
+        }
+      ],
+      "answer": "Mano 4.11 method: the first 2 variables (A, B) drive the select lines (A → S1, the MSB select); for each select value the C minterms left over decide the data input.\n\n- A B = 00 → I0: minterms m0, m1; F has 0 → **I0 = C'**\n- A B = 01 → I1: minterms m2, m3; F has 3 → **I1 = C**\n- A B = 10 → I2: minterms m4, m5; F has 5 → **I2 = C**\n- A B = 11 → I3: minterms m6, m7; F has 6 → **I3 = C'**\n\nI0 = C', I1 = C, I2 = C, I3 = C'. (As a check, the function simplifies to F = A'B'C' + A'BC + AB'C + ABC'.)",
+      "rubric": [
+        "6 points: a = 3, b = 3",
+        "a: data-input list (2)",
+        "b: drawing (2)",
+        "selects in the right order (MSB variable on S1)"
+      ],
+      "topic": "msi",
+      "extra_credit": true
+    },
+    {
+      "id": "mock1-q16",
+      "type": "design",
+      "points": 4,
+      "difficulty": 3,
+      "source": "generated",
+      "tags": [
+        "stretch",
+        "decoder"
+      ],
+      "prompt": "**Extra credit.** Using a 3-to-8 decoder (x = MSB) and external OR gates, implement S = (x ⊕ y ⊕ z), C = xy + xz + yz. (These are the full-adder outputs — Mano Fig. 4.21.)",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Each function as a sum of minterms",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "S = Σ(1,2,4,7); C = Σ(3,5,6,7)"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "S = Σ(1,2,4,7); C = Σ(3,5,6,7)"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "b",
+          "prompt": "Decoder + OR gates",
+          "points": 3,
+          "answer_kind": "circuit",
+          "config": {
+            "inputs": [
+              "x",
+              "y",
+              "z"
+            ],
+            "outputs": [
+              "S",
+              "C"
+            ],
+            "palette": [
+              "DEC",
+              "OR"
+            ]
+          },
+          "answer": {
+            "kind": "circuit",
+            "components": [
+              {
+                "id": "x",
+                "type": "IN",
+                "name": "x"
+              },
+              {
+                "id": "y",
+                "type": "IN",
+                "name": "y"
+              },
+              {
+                "id": "z",
+                "type": "IN",
+                "name": "z"
+              },
+              {
+                "id": "dec",
+                "type": "DEC",
+                "n": 3,
+                "enable": "none"
+              },
+              {
+                "id": "g1",
+                "type": "OR",
+                "n": 4
+              },
+              {
+                "id": "outS",
+                "type": "OUT",
+                "name": "S"
+              },
+              {
+                "id": "g2",
+                "type": "OR",
+                "n": 4
+              },
+              {
+                "id": "outC",
+                "type": "OUT",
+                "name": "C"
+              }
+            ],
+            "wires": [
+              {
+                "from": "z.out",
+                "to": "dec.a0"
+              },
+              {
+                "from": "y.out",
+                "to": "dec.a1"
+              },
+              {
+                "from": "x.out",
+                "to": "dec.a2"
+              },
+              {
+                "from": "dec.d1",
+                "to": "g1.in0"
+              },
+              {
+                "from": "dec.d2",
+                "to": "g1.in1"
+              },
+              {
+                "from": "dec.d4",
+                "to": "g1.in2"
+              },
+              {
+                "from": "dec.d7",
+                "to": "g1.in3"
+              },
+              {
+                "from": "g1.out",
+                "to": "outS.in"
+              },
+              {
+                "from": "dec.d3",
+                "to": "g2.in0"
+              },
+              {
+                "from": "dec.d5",
+                "to": "g2.in1"
+              },
+              {
+                "from": "dec.d6",
+                "to": "g2.in2"
+              },
+              {
+                "from": "dec.d7",
+                "to": "g2.in3"
+              },
+              {
+                "from": "g2.out",
+                "to": "outC.in"
+              }
+            ]
+          },
+          "check": {
+            "circuit": {
+              "outputs": {
+                "S": "(x ⊕ y ⊕ z)",
+                "C": "xy + xz + yz"
+              },
+              "allowed": [
+                "DEC",
+                "OR"
+              ],
+              "require": {
+                "DEC": 1
+              }
+            }
+          },
+          "rubric": "1 = circuit computes the function with the allowed gates, every input wired; 0 = wrong function or forbidden gates"
+        }
+      ],
+      "answer": "Expand each function to minterms (S = Σ(1,2,4,7); C = Σ(3,5,6,7)); the decoder output Dk is minterm k, so OR the listed outputs for each function.",
+      "rubric": [
+        "4 points: a = 1, b = 3",
+        "minterms, then one OR per function"
+      ],
+      "topic": "msi",
+      "extra_credit": true
+    },
+    {
+      "id": "mock1-q17",
+      "type": "sequential",
+      "points": 4,
+      "difficulty": 3,
+      "source": "generated",
+      "tags": [
+        "stretch",
+        "state-diagram"
+      ],
+      "prompt": "**Extra credit.** For the state diagram below (labels input/output), determine the state sequence and the output sequence for the input 0110101101, starting in state 00.",
+      "figures": [
+        {
+          "kind": "statediagram",
+          "states": [
+            {
+              "id": "00"
+            },
+            {
+              "id": "01"
+            },
+            {
+              "id": "10"
+            },
+            {
+              "id": "11"
+            }
+          ],
+          "transitions": [
+            {
+              "from": "00",
+              "to": "00",
+              "label": "0/0"
+            },
+            {
+              "from": "00",
+              "to": "01",
+              "label": "1/0"
+            },
+            {
+              "from": "01",
+              "to": "10",
+              "label": "0/0"
+            },
+            {
+              "from": "01",
+              "to": "01",
+              "label": "1/0"
+            },
+            {
+              "from": "10",
+              "to": "00",
+              "label": "0/0"
+            },
+            {
+              "from": "10",
+              "to": "11",
+              "label": "1/1"
+            },
+            {
+              "from": "11",
+              "to": "10",
+              "label": "0/0"
+            },
+            {
+              "from": "11",
+              "to": "01",
+              "label": "1/0"
+            }
+          ],
+          "initial": "00"
+        }
+      ],
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "State sequence (the initial state followed by the state after each input bit)",
+          "points": 2,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "00 00 01 01 10 11 10 11 01 10 11"
+          },
+          "rubric": "2 = every transition right; 1 = one slip that propagates",
+          "check": {
+            "text_any": [
+              "00 00 01 01 10 11 10 11 01 10 11",
+              "00,00,01,01,10,11,10,11,01,10,11",
+              "00→00→01→01→10→11→10→11→01→10→11"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "b",
+          "prompt": "Output sequence (one output bit per input bit)",
+          "points": 2,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "0000101001"
+          },
+          "rubric": "2 = all outputs right",
+          "check": {
+            "text_any": [
+              "0000101001",
+              "0,0,0,0,1,0,1,0,0,1"
+            ],
+            "normalize": "spaces"
+          }
+        }
+      ],
+      "answer": "Follow the arrow labelled input/output from the current state for each input bit:\n\n| step | state | input | next state | output |\n|---|---|---|---|---|\n| 1 | 00 | 0 | 00 | 0 |\n| 2 | 00 | 1 | 01 | 0 |\n| 3 | 01 | 1 | 01 | 0 |\n| 4 | 01 | 0 | 10 | 0 |\n| 5 | 10 | 1 | 11 | 1 |\n| 6 | 11 | 0 | 10 | 0 |\n| 7 | 10 | 1 | 11 | 1 |\n| 8 | 11 | 1 | 01 | 0 |\n| 9 | 01 | 0 | 10 | 0 |\n| 10 | 10 | 1 | 11 | 1 |\n\nStates: 00 00 01 01 10 11 10 11 01 10 11\n\nOutputs: 0000101001",
+      "rubric": [
+        "4 points: a = 2, b = 2",
+        "2 points states, 2 points outputs",
+        "a label x/y means input x, output y on that transition"
+      ],
+      "topic": "sequential",
+      "extra_credit": true
+    }
+  ]
+}

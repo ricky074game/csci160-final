@@ -1,0 +1,5285 @@
+{
+  "topic": "msi",
+  "title": "Stretch: decoders, encoders, MUX implementation, three-state, delay, code converters (Mano 4.6–4.11)",
+  "questions": [
+    {
+      "id": "msi-001",
+      "type": "circuit",
+      "points": 2,
+      "difficulty": 3,
+      "source": "final-s25",
+      "tags": [
+        "stretch",
+        "delay"
+      ],
+      "prompt": "(Spring 2025 final, Part III.1) Assume that an exclusive-OR gate has a propagation delay of 20 ns, inverters have a propagation delay of 5 ns, and all other gates have a propagation delay of 10 ns. What is the total propagation time (in nanoseconds) for Figure P4.16?",
+      "figures": [
+        {
+          "kind": "circuit",
+          "caption": "Fig. P4.16 (first stage of the 74283 adder). The bubble on the lower AND’s input is part of that AND gate (no separate delay).",
+          "components": [
+            {
+              "id": "B0",
+              "type": "IN",
+              "name": "B0",
+              "x": 20,
+              "y": 190
+            },
+            {
+              "id": "A0",
+              "type": "IN",
+              "name": "A0",
+              "x": 20,
+              "y": 280
+            },
+            {
+              "id": "C0",
+              "type": "IN",
+              "name": "C0",
+              "x": 20,
+              "y": 370
+            },
+            {
+              "id": "g1",
+              "type": "NAND",
+              "n": 2,
+              "x": 160,
+              "y": 190,
+              "delay": 10
+            },
+            {
+              "id": "g2",
+              "type": "NOR",
+              "n": 2,
+              "x": 160,
+              "y": 260,
+              "delay": 10
+            },
+            {
+              "id": "n1",
+              "type": "NOT",
+              "x": 160,
+              "y": 370,
+              "delay": 5
+            },
+            {
+              "id": "g3",
+              "type": "AND",
+              "n": 2,
+              "x": 350,
+              "y": 120,
+              "delay": 10
+            },
+            {
+              "id": "g4",
+              "type": "AND",
+              "n": 2,
+              "invert": [
+                1
+              ],
+              "x": 350,
+              "y": 200,
+              "delay": 10
+            },
+            {
+              "id": "n2",
+              "type": "NOT",
+              "x": 350,
+              "y": 370,
+              "delay": 5
+            },
+            {
+              "id": "g5",
+              "type": "NOR",
+              "n": 2,
+              "x": 490,
+              "y": 30,
+              "delay": 10
+            },
+            {
+              "id": "g6",
+              "type": "XOR",
+              "n": 2,
+              "x": 490,
+              "y": 210,
+              "delay": 20
+            },
+            {
+              "id": "C1",
+              "type": "OUT",
+              "name": "C1",
+              "x": 600,
+              "y": 40
+            },
+            {
+              "id": "S0",
+              "type": "OUT",
+              "name": "S0",
+              "x": 600,
+              "y": 220
+            }
+          ],
+          "wires": [
+            {
+              "from": "B0.out",
+              "to": "g1.in0",
+              "points": [
+                [
+                  110,
+                  200
+                ]
+              ]
+            },
+            {
+              "from": "A0.out",
+              "to": "g1.in1",
+              "points": [
+                [
+                  120,
+                  290
+                ],
+                [
+                  120,
+                  220
+                ]
+              ]
+            },
+            {
+              "from": "B0.out",
+              "to": "g2.in0",
+              "points": [
+                [
+                  100,
+                  200
+                ],
+                [
+                  100,
+                  270
+                ]
+              ]
+            },
+            {
+              "from": "A0.out",
+              "to": "g2.in1",
+              "points": [
+                [
+                  110,
+                  290
+                ]
+              ]
+            },
+            {
+              "from": "C0.out",
+              "to": "n1.in",
+              "points": [
+                [
+                  110,
+                  380
+                ]
+              ]
+            },
+            {
+              "from": "g1.out",
+              "to": "g3.in0",
+              "points": [
+                [
+                  270,
+                  210
+                ],
+                [
+                  270,
+                  130
+                ]
+              ]
+            },
+            {
+              "from": "n1.out",
+              "to": "g3.in1",
+              "points": [
+                [
+                  300,
+                  380
+                ],
+                [
+                  300,
+                  150
+                ]
+              ]
+            },
+            {
+              "from": "g1.out",
+              "to": "g4.in0",
+              "points": [
+                [
+                  290,
+                  210
+                ]
+              ]
+            },
+            {
+              "from": "g2.out",
+              "to": "g4.in1",
+              "points": [
+                [
+                  250,
+                  280
+                ],
+                [
+                  250,
+                  230
+                ]
+              ]
+            },
+            {
+              "from": "n1.out",
+              "to": "n2.in",
+              "points": [
+                [
+                  280,
+                  380
+                ]
+              ]
+            },
+            {
+              "from": "g2.out",
+              "to": "g5.in0",
+              "points": [
+                [
+                  250,
+                  280
+                ],
+                [
+                  250,
+                  40
+                ]
+              ]
+            },
+            {
+              "from": "g3.out",
+              "to": "g5.in1",
+              "points": [
+                [
+                  450,
+                  140
+                ],
+                [
+                  450,
+                  60
+                ]
+              ]
+            },
+            {
+              "from": "g4.out",
+              "to": "g6.in0",
+              "points": [
+                [
+                  450,
+                  220
+                ]
+              ]
+            },
+            {
+              "from": "n2.out",
+              "to": "g6.in1",
+              "points": [
+                [
+                  460,
+                  380
+                ],
+                [
+                  460,
+                  240
+                ]
+              ]
+            },
+            {
+              "from": "g5.out",
+              "to": "C1.in",
+              "points": [
+                [
+                  580,
+                  50
+                ]
+              ]
+            },
+            {
+              "from": "g6.out",
+              "to": "S0.in",
+              "points": [
+                [
+                  580,
+                  230
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Total propagation time (ns)",
+          "points": 2,
+          "answer_kind": "number",
+          "config": {
+            "label": "",
+            "unit": ""
+          },
+          "answer": {
+            "text": "40"
+          },
+          "rubric": "2 = 40 ns with the critical path named; 1 = right method, one gate wrong; 0 = adds every gate",
+          "check": {
+            "text_any": [
+              "40",
+              "40ns"
+            ],
+            "normalize": "spaces"
+          }
+        }
+      ],
+      "answer": "Find the longest input-to-output path (count the gates on it, not all gates):\n- A0/B0 → NAND (10) → AND (10) → XOR (20) = **40 ns** (also A0/B0 → NOR (10) → bubble-AND (10) → XOR (20) = 40)\n- C0 → NOT (5) → NOT (5) → XOR (20) = 30 ns\n- A0/B0 → NAND (10) → AND (10) → NOR (10) = 30 ns (to C1)\n- C0 → NOT (5) → AND (10) → NOR (10) = 25 ns\n\nTotal propagation time = 40 ns (S0 is the slowest output). (If the input bubble were counted as a separate 5 ns inverter, the NOR path would be 45 ns.)",
+      "rubric": [
+        "2 = 40 ns via the critical path",
+        "the delay of a circuit is its LONGEST path, not the sum of all gates"
+      ]
+    },
+    {
+      "id": "msi-002",
+      "type": "circuit",
+      "points": 2,
+      "difficulty": 3,
+      "source": "final-s26",
+      "tags": [
+        "stretch",
+        "delay"
+      ],
+      "prompt": "(Spring 2026 final, Q1) What is the total propagation time for the given circuit? Assume ALL gates have a 5 ns delay.",
+      "figures": [
+        {
+          "kind": "circuit",
+          "caption": "Spring 2026 final Q1 (= Fig. P4.16). The bubble on the lower AND’s input is part of that AND gate (no separate delay).",
+          "components": [
+            {
+              "id": "B0",
+              "type": "IN",
+              "name": "B0",
+              "x": 20,
+              "y": 190
+            },
+            {
+              "id": "A0",
+              "type": "IN",
+              "name": "A0",
+              "x": 20,
+              "y": 280
+            },
+            {
+              "id": "C0",
+              "type": "IN",
+              "name": "C0",
+              "x": 20,
+              "y": 370
+            },
+            {
+              "id": "g1",
+              "type": "NAND",
+              "n": 2,
+              "x": 160,
+              "y": 190,
+              "delay": 5
+            },
+            {
+              "id": "g2",
+              "type": "NOR",
+              "n": 2,
+              "x": 160,
+              "y": 260,
+              "delay": 5
+            },
+            {
+              "id": "n1",
+              "type": "NOT",
+              "x": 160,
+              "y": 370,
+              "delay": 5
+            },
+            {
+              "id": "g3",
+              "type": "AND",
+              "n": 2,
+              "x": 350,
+              "y": 120,
+              "delay": 5
+            },
+            {
+              "id": "g4",
+              "type": "AND",
+              "n": 2,
+              "invert": [
+                1
+              ],
+              "x": 350,
+              "y": 200,
+              "delay": 5
+            },
+            {
+              "id": "n2",
+              "type": "NOT",
+              "x": 350,
+              "y": 370,
+              "delay": 5
+            },
+            {
+              "id": "g5",
+              "type": "NOR",
+              "n": 2,
+              "x": 490,
+              "y": 30,
+              "delay": 5
+            },
+            {
+              "id": "g6",
+              "type": "XOR",
+              "n": 2,
+              "x": 490,
+              "y": 210,
+              "delay": 5
+            },
+            {
+              "id": "C1",
+              "type": "OUT",
+              "name": "C1",
+              "x": 600,
+              "y": 40
+            },
+            {
+              "id": "S0",
+              "type": "OUT",
+              "name": "S0",
+              "x": 600,
+              "y": 220
+            }
+          ],
+          "wires": [
+            {
+              "from": "B0.out",
+              "to": "g1.in0",
+              "points": [
+                [
+                  110,
+                  200
+                ]
+              ]
+            },
+            {
+              "from": "A0.out",
+              "to": "g1.in1",
+              "points": [
+                [
+                  120,
+                  290
+                ],
+                [
+                  120,
+                  220
+                ]
+              ]
+            },
+            {
+              "from": "B0.out",
+              "to": "g2.in0",
+              "points": [
+                [
+                  100,
+                  200
+                ],
+                [
+                  100,
+                  270
+                ]
+              ]
+            },
+            {
+              "from": "A0.out",
+              "to": "g2.in1",
+              "points": [
+                [
+                  110,
+                  290
+                ]
+              ]
+            },
+            {
+              "from": "C0.out",
+              "to": "n1.in",
+              "points": [
+                [
+                  110,
+                  380
+                ]
+              ]
+            },
+            {
+              "from": "g1.out",
+              "to": "g3.in0",
+              "points": [
+                [
+                  270,
+                  210
+                ],
+                [
+                  270,
+                  130
+                ]
+              ]
+            },
+            {
+              "from": "n1.out",
+              "to": "g3.in1",
+              "points": [
+                [
+                  300,
+                  380
+                ],
+                [
+                  300,
+                  150
+                ]
+              ]
+            },
+            {
+              "from": "g1.out",
+              "to": "g4.in0",
+              "points": [
+                [
+                  290,
+                  210
+                ]
+              ]
+            },
+            {
+              "from": "g2.out",
+              "to": "g4.in1",
+              "points": [
+                [
+                  250,
+                  280
+                ],
+                [
+                  250,
+                  230
+                ]
+              ]
+            },
+            {
+              "from": "n1.out",
+              "to": "n2.in",
+              "points": [
+                [
+                  280,
+                  380
+                ]
+              ]
+            },
+            {
+              "from": "g2.out",
+              "to": "g5.in0",
+              "points": [
+                [
+                  250,
+                  280
+                ],
+                [
+                  250,
+                  40
+                ]
+              ]
+            },
+            {
+              "from": "g3.out",
+              "to": "g5.in1",
+              "points": [
+                [
+                  450,
+                  140
+                ],
+                [
+                  450,
+                  60
+                ]
+              ]
+            },
+            {
+              "from": "g4.out",
+              "to": "g6.in0",
+              "points": [
+                [
+                  450,
+                  220
+                ]
+              ]
+            },
+            {
+              "from": "n2.out",
+              "to": "g6.in1",
+              "points": [
+                [
+                  460,
+                  380
+                ],
+                [
+                  460,
+                  240
+                ]
+              ]
+            },
+            {
+              "from": "g5.out",
+              "to": "C1.in",
+              "points": [
+                [
+                  580,
+                  50
+                ]
+              ]
+            },
+            {
+              "from": "g6.out",
+              "to": "S0.in",
+              "points": [
+                [
+                  580,
+                  230
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Total propagation time (ns)",
+          "points": 2,
+          "answer_kind": "number",
+          "config": {
+            "label": "",
+            "unit": ""
+          },
+          "answer": {
+            "text": "15"
+          },
+          "rubric": "2 = 15 ns (three gate levels on the longest path); 0 = sum of all gates",
+          "check": {
+            "text_any": [
+              "15",
+              "15ns"
+            ],
+            "normalize": "spaces"
+          }
+        }
+      ],
+      "answer": "Every path from an input to an output passes through at most 3 gates: A0/B0 → NAND/NOR → AND → XOR (or NOR), and C0 → NOT → NOT → XOR. 3 × 5 ns = **15 ns**.",
+      "rubric": [
+        "2 = 15 ns"
+      ]
+    },
+    {
+      "id": "msi-003",
+      "type": "design",
+      "points": 5,
+      "difficulty": 3,
+      "source": "final-s25",
+      "tags": [
+        "stretch",
+        "priority-encoder",
+        "4.29"
+      ],
+      "prompt": "(Spring 2025 final, Part III.2; Mano 4.29) Design a four-input priority encoder with inputs as in Table 4.8, but with input D0 having the highest priority and input D3 the lowest priority. Provide the truth table and K-maps for the encoder; from the K-maps, derive the minimized sum-of-products expressions for the output variables x, y, V.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Truth table (inputs D0 D1 D2 D3, D0 as the leftmost bit; X for don’t-care outputs)",
+          "points": 2,
+          "answer_kind": "truthtable",
+          "config": {
+            "inputs": [
+              "D0",
+              "D1",
+              "D2",
+              "D3"
+            ],
+            "outputs": [
+              "x",
+              "y",
+              "V"
+            ],
+            "editable_headers": false,
+            "dontcare": true
+          },
+          "answer": {
+            "inputs": [
+              "D0",
+              "D1",
+              "D2",
+              "D3"
+            ],
+            "outputs": [
+              "x",
+              "y",
+              "V"
+            ],
+            "rows": [
+              [
+                "X",
+                "X",
+                "0"
+              ],
+              [
+                "1",
+                "1",
+                "1"
+              ],
+              [
+                "1",
+                "0",
+                "1"
+              ],
+              [
+                "1",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "1",
+                "1"
+              ],
+              [
+                "0",
+                "1",
+                "1"
+              ],
+              [
+                "0",
+                "1",
+                "1"
+              ],
+              [
+                "0",
+                "1",
+                "1"
+              ],
+              [
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "0",
+                "1"
+              ]
+            ]
+          },
+          "check": {
+            "rows": {
+              "x": [
+                "X",
+                1,
+                1,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "y": [
+                "X",
+                1,
+                0,
+                0,
+                1,
+                1,
+                1,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "V": [
+                0,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ]
+            }
+          },
+          "rubric": "2 = all 16 rows right (0000 → x, y = X, V = 0); 1 = priority reversed in one place"
+        },
+        {
+          "id": "b",
+          "prompt": "x =",
+          "points": 1,
+          "answer_kind": "expr",
+          "config": {
+            "vars": [
+              "D0",
+              "D1",
+              "D2",
+              "D3"
+            ],
+            "label": "x ="
+          },
+          "answer": {
+            "text": "D0'D1'"
+          },
+          "check": {
+            "function": {
+              "vars": [
+                "D0",
+                "D1",
+                "D2",
+                "D3"
+              ],
+              "minterms": [
+                1,
+                2,
+                3
+              ],
+              "dontcare": [
+                0
+              ]
+            },
+            "form": "sop"
+          },
+          "rubric": "1 = correct simplified expression; 0 = otherwise"
+        },
+        {
+          "id": "c",
+          "prompt": "y =",
+          "points": 1,
+          "answer_kind": "expr",
+          "config": {
+            "vars": [
+              "D0",
+              "D1",
+              "D2",
+              "D3"
+            ],
+            "label": "y ="
+          },
+          "answer": {
+            "text": "D0'D2' + D0'D1"
+          },
+          "check": {
+            "function": {
+              "vars": [
+                "D0",
+                "D1",
+                "D2",
+                "D3"
+              ],
+              "minterms": [
+                1,
+                4,
+                5,
+                6,
+                7
+              ],
+              "dontcare": [
+                0
+              ]
+            },
+            "form": "sop"
+          },
+          "rubric": "1 = correct simplified expression; 0 = otherwise"
+        },
+        {
+          "id": "d",
+          "prompt": "V =",
+          "points": 1,
+          "answer_kind": "expr",
+          "config": {
+            "vars": [
+              "D0",
+              "D1",
+              "D2",
+              "D3"
+            ],
+            "label": "V ="
+          },
+          "answer": {
+            "text": "D0 + D1 + D2 + D3"
+          },
+          "check": {
+            "equiv": "D0 + D1 + D2 + D3",
+            "vars": [
+              "D0",
+              "D1",
+              "D2",
+              "D3"
+            ],
+            "form": "sop"
+          },
+          "rubric": "1 = correct simplified expression; 0 = otherwise"
+        }
+      ],
+      "answer": "Priority D0 > D1 > D2 > D3: if D0 = 1 the code is xy = 00 regardless of the others; else if D1 = 1 → 01; else if D2 = 1 → 10; else if D3 = 1 → 11; if no input is 1, V = 0 and x, y are don’t-cares.\n\nx = 1 only when the winner is D2 or D3, i.e. D0 = D1 = 0 (the 0000 row is a don’t-care): **x = D0'D1'**. y = 1 when the winner is D1 (D0′D1) or D3 (D0′D1′D2′D3); with the don’t-care, **y = D0'D2' + D0'D1**. **V = D0 + D1 + D2 + D3**.",
+      "rubric": [
+        "truth table 2, each expression 1",
+        "using the 0000 don’t-care to simplify is expected"
+      ]
+    },
+    {
+      "id": "msi-004",
+      "type": "design",
+      "points": 4,
+      "difficulty": 3,
+      "source": "final-f25",
+      "tags": [
+        "stretch",
+        "mux",
+        "4.11"
+      ],
+      "prompt": "(Fall 2025 final, Part IV.1) Implement the following Boolean function with a 4 x 1 MUX: F(A, B, C) = Σ(1, 3, 4)",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "List what each data input I0…I3 is connected to (0, 1, C or C′, or a function of C).",
+          "points": 2,
+          "answer_kind": "text",
+          "config": {
+            "lines": 4
+          },
+          "answer": {
+            "text": "I0 = C, I1 = C, I2 = C', I3 = 0"
+          },
+          "rubric": "1 point per data input; selects must be A, B (S1 = A is the MSB)"
+        },
+        {
+          "id": "b",
+          "prompt": "Draw the implementation.",
+          "points": 2,
+          "answer_kind": "circuit",
+          "config": {
+            "inputs": [
+              "A",
+              "B",
+              "C"
+            ],
+            "outputs": [
+              "F"
+            ],
+            "palette": [
+              "MUX",
+              "NOT",
+              "CONST"
+            ]
+          },
+          "answer": {
+            "kind": "circuit",
+            "components": [
+              {
+                "id": "A",
+                "type": "IN",
+                "name": "A"
+              },
+              {
+                "id": "B",
+                "type": "IN",
+                "name": "B"
+              },
+              {
+                "id": "C",
+                "type": "IN",
+                "name": "C"
+              },
+              {
+                "id": "mux",
+                "type": "MUX",
+                "size": 4
+              },
+              {
+                "id": "g1",
+                "type": "NOT"
+              },
+              {
+                "id": "const0",
+                "type": "CONST",
+                "value": 0
+              },
+              {
+                "id": "outF",
+                "type": "OUT",
+                "name": "F"
+              }
+            ],
+            "wires": [
+              {
+                "from": "A.out",
+                "to": "mux.s1"
+              },
+              {
+                "from": "B.out",
+                "to": "mux.s0"
+              },
+              {
+                "from": "C.out",
+                "to": "mux.i0"
+              },
+              {
+                "from": "C.out",
+                "to": "mux.i1"
+              },
+              {
+                "from": "C.out",
+                "to": "g1.in"
+              },
+              {
+                "from": "g1.out",
+                "to": "mux.i2"
+              },
+              {
+                "from": "const0.out",
+                "to": "mux.i3"
+              },
+              {
+                "from": "mux.y",
+                "to": "outF.in"
+              }
+            ]
+          },
+          "check": {
+            "circuit": {
+              "outputs": {
+                "F": "A'C + AB'C'"
+              },
+              "allowed": [
+                "MUX",
+                "NOT",
+                "CONST"
+              ],
+              "require": {
+                "MUX": 1
+              }
+            }
+          },
+          "rubric": "2 = one 4x1 MUX, selects A/B, data inputs as listed, output F correct for every input; 1 = one data input wrong; 0 = otherwise"
+        }
+      ],
+      "answer": "Mano 4.11 method: the first 2 variables (A, B) drive the select lines (A → S1, the MSB select); for each select value the C minterms left over decide the data input.\n\n- A B = 00 → I0: minterms m0, m1; F has 1 → **I0 = C**\n- A B = 01 → I1: minterms m2, m3; F has 3 → **I1 = C**\n- A B = 10 → I2: minterms m4, m5; F has 4 → **I2 = C'**\n- A B = 11 → I3: minterms m6, m7; F has — → **I3 = 0**\n\nI0 = C, I1 = C, I2 = C', I3 = 0. (As a check, the function simplifies to F = A'C + AB'C'.)",
+      "rubric": [
+        "a: data-input list (2)",
+        "b: drawing (2)",
+        "selects in the right order (MSB variable on S1)"
+      ]
+    },
+    {
+      "id": "msi-005",
+      "type": "design",
+      "points": 4,
+      "difficulty": 3,
+      "source": "final-f25",
+      "tags": [
+        "stretch",
+        "mux",
+        "4.11"
+      ],
+      "prompt": "(Fall 2025 final, Part IV.2) Implement the following Boolean function with an 8 x 1 multiplexer: F(A, B, C, D) = Σ(1, 3, 4, 12, 13, 14, 15)",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "List what each data input I0…I7 is connected to (0, 1, D or D′, or a function of D).",
+          "points": 2,
+          "answer_kind": "text",
+          "config": {
+            "lines": 4
+          },
+          "answer": {
+            "text": "I0 = D, I1 = D, I2 = D', I3 = 0, I4 = 0, I5 = 0, I6 = 1, I7 = 1"
+          },
+          "rubric": "1 point per data input; selects must be A, B, C (S2 = A is the MSB)"
+        },
+        {
+          "id": "b",
+          "prompt": "Draw the implementation.",
+          "points": 2,
+          "answer_kind": "circuit",
+          "config": {
+            "inputs": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "outputs": [
+              "F"
+            ],
+            "palette": [
+              "MUX",
+              "NOT",
+              "CONST"
+            ]
+          },
+          "answer": {
+            "kind": "circuit",
+            "components": [
+              {
+                "id": "A",
+                "type": "IN",
+                "name": "A"
+              },
+              {
+                "id": "B",
+                "type": "IN",
+                "name": "B"
+              },
+              {
+                "id": "C",
+                "type": "IN",
+                "name": "C"
+              },
+              {
+                "id": "D",
+                "type": "IN",
+                "name": "D"
+              },
+              {
+                "id": "mux",
+                "type": "MUX",
+                "size": 8
+              },
+              {
+                "id": "g1",
+                "type": "NOT"
+              },
+              {
+                "id": "const0",
+                "type": "CONST",
+                "value": 0
+              },
+              {
+                "id": "const1",
+                "type": "CONST",
+                "value": 1
+              },
+              {
+                "id": "outF",
+                "type": "OUT",
+                "name": "F"
+              }
+            ],
+            "wires": [
+              {
+                "from": "A.out",
+                "to": "mux.s2"
+              },
+              {
+                "from": "B.out",
+                "to": "mux.s1"
+              },
+              {
+                "from": "C.out",
+                "to": "mux.s0"
+              },
+              {
+                "from": "D.out",
+                "to": "mux.i0"
+              },
+              {
+                "from": "D.out",
+                "to": "mux.i1"
+              },
+              {
+                "from": "D.out",
+                "to": "g1.in"
+              },
+              {
+                "from": "g1.out",
+                "to": "mux.i2"
+              },
+              {
+                "from": "const0.out",
+                "to": "mux.i3"
+              },
+              {
+                "from": "const0.out",
+                "to": "mux.i4"
+              },
+              {
+                "from": "const0.out",
+                "to": "mux.i5"
+              },
+              {
+                "from": "const1.out",
+                "to": "mux.i6"
+              },
+              {
+                "from": "const1.out",
+                "to": "mux.i7"
+              },
+              {
+                "from": "mux.y",
+                "to": "outF.in"
+              }
+            ]
+          },
+          "check": {
+            "circuit": {
+              "outputs": {
+                "F": "AB + A'B'D + BC'D'"
+              },
+              "allowed": [
+                "MUX",
+                "NOT",
+                "CONST"
+              ],
+              "require": {
+                "MUX": 1
+              }
+            }
+          },
+          "rubric": "2 = one 8x1 MUX, selects A/B/C, data inputs as listed, output F correct for every input; 1 = one data input wrong; 0 = otherwise"
+        }
+      ],
+      "answer": "Mano 4.11 method: the first 3 variables (A, B, C) drive the select lines (A → S2, the MSB select); for each select value the D minterms left over decide the data input.\n\n- A B C = 000 → I0: minterms m0, m1; F has 1 → **I0 = D**\n- A B C = 001 → I1: minterms m2, m3; F has 3 → **I1 = D**\n- A B C = 010 → I2: minterms m4, m5; F has 4 → **I2 = D'**\n- A B C = 011 → I3: minterms m6, m7; F has — → **I3 = 0**\n- A B C = 100 → I4: minterms m8, m9; F has — → **I4 = 0**\n- A B C = 101 → I5: minterms m10, m11; F has — → **I5 = 0**\n- A B C = 110 → I6: minterms m12, m13; F has 12, 13 → **I6 = 1**\n- A B C = 111 → I7: minterms m14, m15; F has 14, 15 → **I7 = 1**\n\nI0 = D, I1 = D, I2 = D', I3 = 0, I4 = 0, I5 = 0, I6 = 1, I7 = 1. (As a check, the function simplifies to F = AB + A'B'D + BC'D'.)",
+      "rubric": [
+        "a: data-input list (2)",
+        "b: drawing (2)",
+        "selects in the right order (MSB variable on S2)"
+      ]
+    },
+    {
+      "id": "msi-006",
+      "type": "design",
+      "points": 4,
+      "difficulty": 3,
+      "source": "final-s25",
+      "tags": [
+        "stretch",
+        "mux",
+        "4.11"
+      ],
+      "prompt": "(Spring 2025 final, Extra Credit 1; Mano Fig. 4.28) Implement the following Boolean function with an 8 x 1 multiplexer: F(A, B, C, D) = Σ(1, 3, 4, 11, 12, 13, 14, 15)",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "List what each data input I0…I7 is connected to (0, 1, D or D′, or a function of D).",
+          "points": 2,
+          "answer_kind": "text",
+          "config": {
+            "lines": 4
+          },
+          "answer": {
+            "text": "I0 = D, I1 = D, I2 = D', I3 = 0, I4 = 0, I5 = D, I6 = 1, I7 = 1"
+          },
+          "rubric": "1 point per data input; selects must be A, B, C (S2 = A is the MSB)"
+        },
+        {
+          "id": "b",
+          "prompt": "Draw the implementation.",
+          "points": 2,
+          "answer_kind": "circuit",
+          "config": {
+            "inputs": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "outputs": [
+              "F"
+            ],
+            "palette": [
+              "MUX",
+              "NOT",
+              "CONST"
+            ]
+          },
+          "answer": {
+            "kind": "circuit",
+            "components": [
+              {
+                "id": "A",
+                "type": "IN",
+                "name": "A"
+              },
+              {
+                "id": "B",
+                "type": "IN",
+                "name": "B"
+              },
+              {
+                "id": "C",
+                "type": "IN",
+                "name": "C"
+              },
+              {
+                "id": "D",
+                "type": "IN",
+                "name": "D"
+              },
+              {
+                "id": "mux",
+                "type": "MUX",
+                "size": 8
+              },
+              {
+                "id": "g1",
+                "type": "NOT"
+              },
+              {
+                "id": "const0",
+                "type": "CONST",
+                "value": 0
+              },
+              {
+                "id": "const1",
+                "type": "CONST",
+                "value": 1
+              },
+              {
+                "id": "outF",
+                "type": "OUT",
+                "name": "F"
+              }
+            ],
+            "wires": [
+              {
+                "from": "A.out",
+                "to": "mux.s2"
+              },
+              {
+                "from": "B.out",
+                "to": "mux.s1"
+              },
+              {
+                "from": "C.out",
+                "to": "mux.s0"
+              },
+              {
+                "from": "D.out",
+                "to": "mux.i0"
+              },
+              {
+                "from": "D.out",
+                "to": "mux.i1"
+              },
+              {
+                "from": "D.out",
+                "to": "g1.in"
+              },
+              {
+                "from": "g1.out",
+                "to": "mux.i2"
+              },
+              {
+                "from": "const0.out",
+                "to": "mux.i3"
+              },
+              {
+                "from": "const0.out",
+                "to": "mux.i4"
+              },
+              {
+                "from": "D.out",
+                "to": "mux.i5"
+              },
+              {
+                "from": "const1.out",
+                "to": "mux.i6"
+              },
+              {
+                "from": "const1.out",
+                "to": "mux.i7"
+              },
+              {
+                "from": "mux.y",
+                "to": "outF.in"
+              }
+            ]
+          },
+          "check": {
+            "circuit": {
+              "outputs": {
+                "F": "AB + A'B'D + BC'D' + ACD"
+              },
+              "allowed": [
+                "MUX",
+                "NOT",
+                "CONST"
+              ],
+              "require": {
+                "MUX": 1
+              }
+            }
+          },
+          "rubric": "2 = one 8x1 MUX, selects A/B/C, data inputs as listed, output F correct for every input; 1 = one data input wrong; 0 = otherwise"
+        }
+      ],
+      "answer": "Mano 4.11 method: the first 3 variables (A, B, C) drive the select lines (A → S2, the MSB select); for each select value the D minterms left over decide the data input.\n\n- A B C = 000 → I0: minterms m0, m1; F has 1 → **I0 = D**\n- A B C = 001 → I1: minterms m2, m3; F has 3 → **I1 = D**\n- A B C = 010 → I2: minterms m4, m5; F has 4 → **I2 = D'**\n- A B C = 011 → I3: minterms m6, m7; F has — → **I3 = 0**\n- A B C = 100 → I4: minterms m8, m9; F has — → **I4 = 0**\n- A B C = 101 → I5: minterms m10, m11; F has 11 → **I5 = D**\n- A B C = 110 → I6: minterms m12, m13; F has 12, 13 → **I6 = 1**\n- A B C = 111 → I7: minterms m14, m15; F has 14, 15 → **I7 = 1**\n\nI0 = D, I1 = D, I2 = D', I3 = 0, I4 = 0, I5 = D, I6 = 1, I7 = 1. (As a check, the function simplifies to F = AB + A'B'D + BC'D' + ACD.)",
+      "rubric": [
+        "a: data-input list (2)",
+        "b: drawing (2)",
+        "selects in the right order (MSB variable on S2)"
+      ]
+    },
+    {
+      "id": "msi-007",
+      "type": "design",
+      "points": 4,
+      "difficulty": 3,
+      "source": "final-s25",
+      "tags": [
+        "stretch",
+        "mux",
+        "4.11"
+      ],
+      "prompt": "(Spring 2025 final, Part IV.2) Implement the following Boolean function with a 4 x 1 multiplexer and external gates: F(A, B, C, D) = Σ(1, 3, 4, 12, 13, 14, 15). Connect A and B to the selection lines.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "List what each data input I0…I3 is connected to (0, 1, C/D, or a function of C, D).",
+          "points": 2,
+          "answer_kind": "text",
+          "config": {
+            "lines": 4
+          },
+          "answer": {
+            "text": "I0 = D, I1 = C'D', I2 = 0, I3 = 1"
+          },
+          "rubric": "1 point per data input; selects must be A, B (S1 = A is the MSB)"
+        },
+        {
+          "id": "b",
+          "prompt": "Draw the implementation.",
+          "points": 2,
+          "answer_kind": "circuit",
+          "config": {
+            "inputs": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "outputs": [
+              "F"
+            ],
+            "palette": [
+              "MUX",
+              "NOT",
+              "CONST",
+              "AND",
+              "OR",
+              "NAND",
+              "NOR"
+            ]
+          },
+          "answer": {
+            "kind": "circuit",
+            "components": [
+              {
+                "id": "A",
+                "type": "IN",
+                "name": "A"
+              },
+              {
+                "id": "B",
+                "type": "IN",
+                "name": "B"
+              },
+              {
+                "id": "C",
+                "type": "IN",
+                "name": "C"
+              },
+              {
+                "id": "D",
+                "type": "IN",
+                "name": "D"
+              },
+              {
+                "id": "mux",
+                "type": "MUX",
+                "size": 4
+              },
+              {
+                "id": "g1",
+                "type": "NOT"
+              },
+              {
+                "id": "g2",
+                "type": "NOT"
+              },
+              {
+                "id": "g3",
+                "type": "AND",
+                "n": 2
+              },
+              {
+                "id": "const0",
+                "type": "CONST",
+                "value": 0
+              },
+              {
+                "id": "const1",
+                "type": "CONST",
+                "value": 1
+              },
+              {
+                "id": "outF",
+                "type": "OUT",
+                "name": "F"
+              }
+            ],
+            "wires": [
+              {
+                "from": "A.out",
+                "to": "mux.s1"
+              },
+              {
+                "from": "B.out",
+                "to": "mux.s0"
+              },
+              {
+                "from": "D.out",
+                "to": "mux.i0"
+              },
+              {
+                "from": "C.out",
+                "to": "g1.in"
+              },
+              {
+                "from": "D.out",
+                "to": "g2.in"
+              },
+              {
+                "from": "g1.out",
+                "to": "g3.in0"
+              },
+              {
+                "from": "g2.out",
+                "to": "g3.in1"
+              },
+              {
+                "from": "g3.out",
+                "to": "mux.i1"
+              },
+              {
+                "from": "const0.out",
+                "to": "mux.i2"
+              },
+              {
+                "from": "const1.out",
+                "to": "mux.i3"
+              },
+              {
+                "from": "mux.y",
+                "to": "outF.in"
+              }
+            ]
+          },
+          "check": {
+            "circuit": {
+              "outputs": {
+                "F": "AB + A'B'D + BC'D'"
+              },
+              "allowed": [
+                "MUX",
+                "NOT",
+                "CONST",
+                "AND",
+                "OR",
+                "NAND",
+                "NOR"
+              ],
+              "require": {
+                "MUX": 1
+              }
+            }
+          },
+          "rubric": "2 = one 4x1 MUX, selects A/B, data inputs as listed, output F correct for every input; 1 = one data input wrong; 0 = otherwise"
+        }
+      ],
+      "answer": "Mano 4.11 method: the first 2 variables (A, B) drive the select lines (A → S1, the MSB select); for each select value the C/D minterms left over decide the data input.\n\n- A B = 00 → I0: minterms m0, m1, m2, m3; F has 1, 3 → **I0 = D**\n- A B = 01 → I1: minterms m4, m5, m6, m7; F has 4 → **I1 = C'D'**\n- A B = 10 → I2: minterms m8, m9, m10, m11; F has — → **I2 = 0**\n- A B = 11 → I3: minterms m12, m13, m14, m15; F has 12, 13, 14, 15 → **I3 = 1**\n\nI0 = D, I1 = C'D', I2 = 0, I3 = 1. (As a check, the function simplifies to F = AB + A'B'D + BC'D'.)",
+      "rubric": [
+        "a: data-input list (2)",
+        "b: drawing (2)",
+        "selects in the right order (MSB variable on S1)"
+      ]
+    },
+    {
+      "id": "msi-008",
+      "type": "design",
+      "points": 4,
+      "difficulty": 3,
+      "source": "final-old",
+      "tags": [
+        "stretch",
+        "mux",
+        "4.11"
+      ],
+      "prompt": "(Old final) Implement the following Boolean function with a 4 x 1 multiplexer: F(A, B, C) = Σ(0, 1, 2, 4)",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "List what each data input I0…I3 is connected to (0, 1, C or C′, or a function of C).",
+          "points": 2,
+          "answer_kind": "text",
+          "config": {
+            "lines": 4
+          },
+          "answer": {
+            "text": "I0 = 1, I1 = C', I2 = C', I3 = 0"
+          },
+          "rubric": "1 point per data input; selects must be A, B (S1 = A is the MSB)"
+        },
+        {
+          "id": "b",
+          "prompt": "Draw the implementation.",
+          "points": 2,
+          "answer_kind": "circuit",
+          "config": {
+            "inputs": [
+              "A",
+              "B",
+              "C"
+            ],
+            "outputs": [
+              "F"
+            ],
+            "palette": [
+              "MUX",
+              "NOT",
+              "CONST"
+            ]
+          },
+          "answer": {
+            "kind": "circuit",
+            "components": [
+              {
+                "id": "A",
+                "type": "IN",
+                "name": "A"
+              },
+              {
+                "id": "B",
+                "type": "IN",
+                "name": "B"
+              },
+              {
+                "id": "C",
+                "type": "IN",
+                "name": "C"
+              },
+              {
+                "id": "mux",
+                "type": "MUX",
+                "size": 4
+              },
+              {
+                "id": "const1",
+                "type": "CONST",
+                "value": 1
+              },
+              {
+                "id": "g1",
+                "type": "NOT"
+              },
+              {
+                "id": "const0",
+                "type": "CONST",
+                "value": 0
+              },
+              {
+                "id": "outF",
+                "type": "OUT",
+                "name": "F"
+              }
+            ],
+            "wires": [
+              {
+                "from": "A.out",
+                "to": "mux.s1"
+              },
+              {
+                "from": "B.out",
+                "to": "mux.s0"
+              },
+              {
+                "from": "const1.out",
+                "to": "mux.i0"
+              },
+              {
+                "from": "C.out",
+                "to": "g1.in"
+              },
+              {
+                "from": "g1.out",
+                "to": "mux.i1"
+              },
+              {
+                "from": "g1.out",
+                "to": "mux.i2"
+              },
+              {
+                "from": "const0.out",
+                "to": "mux.i3"
+              },
+              {
+                "from": "mux.y",
+                "to": "outF.in"
+              }
+            ]
+          },
+          "check": {
+            "circuit": {
+              "outputs": {
+                "F": "A'B' + A'C' + B'C'"
+              },
+              "allowed": [
+                "MUX",
+                "NOT",
+                "CONST"
+              ],
+              "require": {
+                "MUX": 1
+              }
+            }
+          },
+          "rubric": "2 = one 4x1 MUX, selects A/B, data inputs as listed, output F correct for every input; 1 = one data input wrong; 0 = otherwise"
+        }
+      ],
+      "answer": "Mano 4.11 method: the first 2 variables (A, B) drive the select lines (A → S1, the MSB select); for each select value the C minterms left over decide the data input.\n\n- A B = 00 → I0: minterms m0, m1; F has 0, 1 → **I0 = 1**\n- A B = 01 → I1: minterms m2, m3; F has 2 → **I1 = C'**\n- A B = 10 → I2: minterms m4, m5; F has 4 → **I2 = C'**\n- A B = 11 → I3: minterms m6, m7; F has — → **I3 = 0**\n\nI0 = 1, I1 = C', I2 = C', I3 = 0. (As a check, the function simplifies to F = A'B' + A'C' + B'C'.)",
+      "rubric": [
+        "a: data-input list (2)",
+        "b: drawing (2)",
+        "selects in the right order (MSB variable on S1)"
+      ]
+    },
+    {
+      "id": "msi-009",
+      "type": "design",
+      "points": 4,
+      "difficulty": 3,
+      "source": "final-old",
+      "tags": [
+        "stretch",
+        "mux",
+        "4.11"
+      ],
+      "prompt": "(Old final) Implement the following Boolean function with a 4 x 1 multiplexer: F(A, B, C) = Π(1, 3, 4, 5)",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "List what each data input I0…I3 is connected to (0, 1, C or C′, or a function of C).",
+          "points": 2,
+          "answer_kind": "text",
+          "config": {
+            "lines": 4
+          },
+          "answer": {
+            "text": "I0 = C', I1 = C', I2 = 0, I3 = 1"
+          },
+          "rubric": "1 point per data input; selects must be A, B (S1 = A is the MSB)"
+        },
+        {
+          "id": "b",
+          "prompt": "Draw the implementation.",
+          "points": 2,
+          "answer_kind": "circuit",
+          "config": {
+            "inputs": [
+              "A",
+              "B",
+              "C"
+            ],
+            "outputs": [
+              "F"
+            ],
+            "palette": [
+              "MUX",
+              "NOT",
+              "CONST"
+            ]
+          },
+          "answer": {
+            "kind": "circuit",
+            "components": [
+              {
+                "id": "A",
+                "type": "IN",
+                "name": "A"
+              },
+              {
+                "id": "B",
+                "type": "IN",
+                "name": "B"
+              },
+              {
+                "id": "C",
+                "type": "IN",
+                "name": "C"
+              },
+              {
+                "id": "mux",
+                "type": "MUX",
+                "size": 4
+              },
+              {
+                "id": "g1",
+                "type": "NOT"
+              },
+              {
+                "id": "const0",
+                "type": "CONST",
+                "value": 0
+              },
+              {
+                "id": "const1",
+                "type": "CONST",
+                "value": 1
+              },
+              {
+                "id": "outF",
+                "type": "OUT",
+                "name": "F"
+              }
+            ],
+            "wires": [
+              {
+                "from": "A.out",
+                "to": "mux.s1"
+              },
+              {
+                "from": "B.out",
+                "to": "mux.s0"
+              },
+              {
+                "from": "C.out",
+                "to": "g1.in"
+              },
+              {
+                "from": "g1.out",
+                "to": "mux.i0"
+              },
+              {
+                "from": "g1.out",
+                "to": "mux.i1"
+              },
+              {
+                "from": "const0.out",
+                "to": "mux.i2"
+              },
+              {
+                "from": "const1.out",
+                "to": "mux.i3"
+              },
+              {
+                "from": "mux.y",
+                "to": "outF.in"
+              }
+            ]
+          },
+          "check": {
+            "circuit": {
+              "outputs": {
+                "F": "A'C' + AB"
+              },
+              "allowed": [
+                "MUX",
+                "NOT",
+                "CONST"
+              ],
+              "require": {
+                "MUX": 1
+              }
+            }
+          },
+          "rubric": "2 = one 4x1 MUX, selects A/B, data inputs as listed, output F correct for every input; 1 = one data input wrong; 0 = otherwise"
+        }
+      ],
+      "answer": "Π lists the 0s, so first convert: F = Σ(0, 2, 6, 7). Mano 4.11 method: the first 2 variables (A, B) drive the select lines (A → S1, the MSB select); for each select value the C minterms left over decide the data input.\n\n- A B = 00 → I0: minterms m0, m1; F has 0 → **I0 = C'**\n- A B = 01 → I1: minterms m2, m3; F has 2 → **I1 = C'**\n- A B = 10 → I2: minterms m4, m5; F has — → **I2 = 0**\n- A B = 11 → I3: minterms m6, m7; F has 6, 7 → **I3 = 1**\n\nI0 = C', I1 = C', I2 = 0, I3 = 1. (As a check, the function simplifies to F = A'C' + AB.)",
+      "rubric": [
+        "a: data-input list (2)",
+        "b: drawing (2)",
+        "selects in the right order (MSB variable on S1)"
+      ]
+    },
+    {
+      "id": "msi-010",
+      "type": "design",
+      "points": 4,
+      "difficulty": 3,
+      "source": "final-old",
+      "tags": [
+        "stretch",
+        "mux",
+        "4.11"
+      ],
+      "prompt": "(Old final) Implement the following Boolean function with an 8 x 1 multiplexer: F(A, B, C, D) = Σ(0, 2, 4, 11, 13, 15)",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "List what each data input I0…I7 is connected to (0, 1, D or D′, or a function of D).",
+          "points": 2,
+          "answer_kind": "text",
+          "config": {
+            "lines": 4
+          },
+          "answer": {
+            "text": "I0 = D', I1 = D', I2 = D', I3 = 0, I4 = 0, I5 = D, I6 = D, I7 = D"
+          },
+          "rubric": "1 point per data input; selects must be A, B, C (S2 = A is the MSB)"
+        },
+        {
+          "id": "b",
+          "prompt": "Draw the implementation.",
+          "points": 2,
+          "answer_kind": "circuit",
+          "config": {
+            "inputs": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "outputs": [
+              "F"
+            ],
+            "palette": [
+              "MUX",
+              "NOT",
+              "CONST"
+            ]
+          },
+          "answer": {
+            "kind": "circuit",
+            "components": [
+              {
+                "id": "A",
+                "type": "IN",
+                "name": "A"
+              },
+              {
+                "id": "B",
+                "type": "IN",
+                "name": "B"
+              },
+              {
+                "id": "C",
+                "type": "IN",
+                "name": "C"
+              },
+              {
+                "id": "D",
+                "type": "IN",
+                "name": "D"
+              },
+              {
+                "id": "mux",
+                "type": "MUX",
+                "size": 8
+              },
+              {
+                "id": "g1",
+                "type": "NOT"
+              },
+              {
+                "id": "const0",
+                "type": "CONST",
+                "value": 0
+              },
+              {
+                "id": "outF",
+                "type": "OUT",
+                "name": "F"
+              }
+            ],
+            "wires": [
+              {
+                "from": "A.out",
+                "to": "mux.s2"
+              },
+              {
+                "from": "B.out",
+                "to": "mux.s1"
+              },
+              {
+                "from": "C.out",
+                "to": "mux.s0"
+              },
+              {
+                "from": "D.out",
+                "to": "g1.in"
+              },
+              {
+                "from": "g1.out",
+                "to": "mux.i0"
+              },
+              {
+                "from": "g1.out",
+                "to": "mux.i1"
+              },
+              {
+                "from": "g1.out",
+                "to": "mux.i2"
+              },
+              {
+                "from": "const0.out",
+                "to": "mux.i3"
+              },
+              {
+                "from": "const0.out",
+                "to": "mux.i4"
+              },
+              {
+                "from": "D.out",
+                "to": "mux.i5"
+              },
+              {
+                "from": "D.out",
+                "to": "mux.i6"
+              },
+              {
+                "from": "D.out",
+                "to": "mux.i7"
+              },
+              {
+                "from": "mux.y",
+                "to": "outF.in"
+              }
+            ]
+          },
+          "check": {
+            "circuit": {
+              "outputs": {
+                "F": "A'B'D' + A'C'D' + ACD + ABD"
+              },
+              "allowed": [
+                "MUX",
+                "NOT",
+                "CONST"
+              ],
+              "require": {
+                "MUX": 1
+              }
+            }
+          },
+          "rubric": "2 = one 8x1 MUX, selects A/B/C, data inputs as listed, output F correct for every input; 1 = one data input wrong; 0 = otherwise"
+        }
+      ],
+      "answer": "Mano 4.11 method: the first 3 variables (A, B, C) drive the select lines (A → S2, the MSB select); for each select value the D minterms left over decide the data input.\n\n- A B C = 000 → I0: minterms m0, m1; F has 0 → **I0 = D'**\n- A B C = 001 → I1: minterms m2, m3; F has 2 → **I1 = D'**\n- A B C = 010 → I2: minterms m4, m5; F has 4 → **I2 = D'**\n- A B C = 011 → I3: minterms m6, m7; F has — → **I3 = 0**\n- A B C = 100 → I4: minterms m8, m9; F has — → **I4 = 0**\n- A B C = 101 → I5: minterms m10, m11; F has 11 → **I5 = D**\n- A B C = 110 → I6: minterms m12, m13; F has 13 → **I6 = D**\n- A B C = 111 → I7: minterms m14, m15; F has 15 → **I7 = D**\n\nI0 = D', I1 = D', I2 = D', I3 = 0, I4 = 0, I5 = D, I6 = D, I7 = D. (As a check, the function simplifies to F = A'B'D' + A'C'D' + ACD + ABD.)",
+      "rubric": [
+        "a: data-input list (2)",
+        "b: drawing (2)",
+        "selects in the right order (MSB variable on S2)"
+      ]
+    },
+    {
+      "id": "msi-011",
+      "type": "design",
+      "points": 4,
+      "difficulty": 3,
+      "source": "final-old",
+      "tags": [
+        "stretch",
+        "mux",
+        "4.11"
+      ],
+      "prompt": "(Old final) Implement the following Boolean function with an 8 x 1 multiplexer: F(A, B, C, D) = Π(1, 3, 4, 12, 13, 14, 15)",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "List what each data input I0…I7 is connected to (0, 1, D or D′, or a function of D).",
+          "points": 2,
+          "answer_kind": "text",
+          "config": {
+            "lines": 4
+          },
+          "answer": {
+            "text": "I0 = D', I1 = D', I2 = D, I3 = 1, I4 = 1, I5 = 1, I6 = 0, I7 = 0"
+          },
+          "rubric": "1 point per data input; selects must be A, B, C (S2 = A is the MSB)"
+        },
+        {
+          "id": "b",
+          "prompt": "Draw the implementation.",
+          "points": 2,
+          "answer_kind": "circuit",
+          "config": {
+            "inputs": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "outputs": [
+              "F"
+            ],
+            "palette": [
+              "MUX",
+              "NOT",
+              "CONST"
+            ]
+          },
+          "answer": {
+            "kind": "circuit",
+            "components": [
+              {
+                "id": "A",
+                "type": "IN",
+                "name": "A"
+              },
+              {
+                "id": "B",
+                "type": "IN",
+                "name": "B"
+              },
+              {
+                "id": "C",
+                "type": "IN",
+                "name": "C"
+              },
+              {
+                "id": "D",
+                "type": "IN",
+                "name": "D"
+              },
+              {
+                "id": "mux",
+                "type": "MUX",
+                "size": 8
+              },
+              {
+                "id": "g1",
+                "type": "NOT"
+              },
+              {
+                "id": "const1",
+                "type": "CONST",
+                "value": 1
+              },
+              {
+                "id": "const0",
+                "type": "CONST",
+                "value": 0
+              },
+              {
+                "id": "outF",
+                "type": "OUT",
+                "name": "F"
+              }
+            ],
+            "wires": [
+              {
+                "from": "A.out",
+                "to": "mux.s2"
+              },
+              {
+                "from": "B.out",
+                "to": "mux.s1"
+              },
+              {
+                "from": "C.out",
+                "to": "mux.s0"
+              },
+              {
+                "from": "D.out",
+                "to": "g1.in"
+              },
+              {
+                "from": "g1.out",
+                "to": "mux.i0"
+              },
+              {
+                "from": "g1.out",
+                "to": "mux.i1"
+              },
+              {
+                "from": "D.out",
+                "to": "mux.i2"
+              },
+              {
+                "from": "const1.out",
+                "to": "mux.i3"
+              },
+              {
+                "from": "const1.out",
+                "to": "mux.i4"
+              },
+              {
+                "from": "const1.out",
+                "to": "mux.i5"
+              },
+              {
+                "from": "const0.out",
+                "to": "mux.i6"
+              },
+              {
+                "from": "const0.out",
+                "to": "mux.i7"
+              },
+              {
+                "from": "mux.y",
+                "to": "outF.in"
+              }
+            ]
+          },
+          "check": {
+            "circuit": {
+              "outputs": {
+                "F": "B'D' + AB' + A'BD + A'BC"
+              },
+              "allowed": [
+                "MUX",
+                "NOT",
+                "CONST"
+              ],
+              "require": {
+                "MUX": 1
+              }
+            }
+          },
+          "rubric": "2 = one 8x1 MUX, selects A/B/C, data inputs as listed, output F correct for every input; 1 = one data input wrong; 0 = otherwise"
+        }
+      ],
+      "answer": "Π lists the 0s, so first convert: F = Σ(0, 2, 5, 6, 7, 8, 9, 10, 11). Mano 4.11 method: the first 3 variables (A, B, C) drive the select lines (A → S2, the MSB select); for each select value the D minterms left over decide the data input.\n\n- A B C = 000 → I0: minterms m0, m1; F has 0 → **I0 = D'**\n- A B C = 001 → I1: minterms m2, m3; F has 2 → **I1 = D'**\n- A B C = 010 → I2: minterms m4, m5; F has 5 → **I2 = D**\n- A B C = 011 → I3: minterms m6, m7; F has 6, 7 → **I3 = 1**\n- A B C = 100 → I4: minterms m8, m9; F has 8, 9 → **I4 = 1**\n- A B C = 101 → I5: minterms m10, m11; F has 10, 11 → **I5 = 1**\n- A B C = 110 → I6: minterms m12, m13; F has — → **I6 = 0**\n- A B C = 111 → I7: minterms m14, m15; F has — → **I7 = 0**\n\nI0 = D', I1 = D', I2 = D, I3 = 1, I4 = 1, I5 = 1, I6 = 0, I7 = 0. (As a check, the function simplifies to F = B'D' + AB' + A'BD + A'BC.)",
+      "rubric": [
+        "a: data-input list (2)",
+        "b: drawing (2)",
+        "selects in the right order (MSB variable on S2)"
+      ]
+    },
+    {
+      "id": "msi-012",
+      "type": "design",
+      "points": 4,
+      "difficulty": 2,
+      "source": "textbook-4.32",
+      "tags": [
+        "mux",
+        "4.11"
+      ],
+      "prompt": "(Mano 4.32a) Implement F(A, B, C, D) = Σ(0, 2, 5, 8, 10, 14) with a multiplexer (8 x 1, A B C on the selects).",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "List what each data input I0…I7 is connected to (0, 1, D or D′, or a function of D).",
+          "points": 2,
+          "answer_kind": "text",
+          "config": {
+            "lines": 4
+          },
+          "answer": {
+            "text": "I0 = D', I1 = D', I2 = D, I3 = 0, I4 = D', I5 = D', I6 = 0, I7 = D'"
+          },
+          "rubric": "1 point per data input; selects must be A, B, C (S2 = A is the MSB)"
+        },
+        {
+          "id": "b",
+          "prompt": "Draw the implementation.",
+          "points": 2,
+          "answer_kind": "circuit",
+          "config": {
+            "inputs": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "outputs": [
+              "F"
+            ],
+            "palette": [
+              "MUX",
+              "NOT",
+              "CONST"
+            ]
+          },
+          "answer": {
+            "kind": "circuit",
+            "components": [
+              {
+                "id": "A",
+                "type": "IN",
+                "name": "A"
+              },
+              {
+                "id": "B",
+                "type": "IN",
+                "name": "B"
+              },
+              {
+                "id": "C",
+                "type": "IN",
+                "name": "C"
+              },
+              {
+                "id": "D",
+                "type": "IN",
+                "name": "D"
+              },
+              {
+                "id": "mux",
+                "type": "MUX",
+                "size": 8
+              },
+              {
+                "id": "g1",
+                "type": "NOT"
+              },
+              {
+                "id": "const0",
+                "type": "CONST",
+                "value": 0
+              },
+              {
+                "id": "outF",
+                "type": "OUT",
+                "name": "F"
+              }
+            ],
+            "wires": [
+              {
+                "from": "A.out",
+                "to": "mux.s2"
+              },
+              {
+                "from": "B.out",
+                "to": "mux.s1"
+              },
+              {
+                "from": "C.out",
+                "to": "mux.s0"
+              },
+              {
+                "from": "D.out",
+                "to": "g1.in"
+              },
+              {
+                "from": "g1.out",
+                "to": "mux.i0"
+              },
+              {
+                "from": "g1.out",
+                "to": "mux.i1"
+              },
+              {
+                "from": "D.out",
+                "to": "mux.i2"
+              },
+              {
+                "from": "const0.out",
+                "to": "mux.i3"
+              },
+              {
+                "from": "g1.out",
+                "to": "mux.i4"
+              },
+              {
+                "from": "g1.out",
+                "to": "mux.i5"
+              },
+              {
+                "from": "const0.out",
+                "to": "mux.i6"
+              },
+              {
+                "from": "g1.out",
+                "to": "mux.i7"
+              },
+              {
+                "from": "mux.y",
+                "to": "outF.in"
+              }
+            ]
+          },
+          "check": {
+            "circuit": {
+              "outputs": {
+                "F": "B'D' + ACD' + A'BC'D"
+              },
+              "allowed": [
+                "MUX",
+                "NOT",
+                "CONST"
+              ],
+              "require": {
+                "MUX": 1
+              }
+            }
+          },
+          "rubric": "2 = one 8x1 MUX, selects A/B/C, data inputs as listed, output F correct for every input; 1 = one data input wrong; 0 = otherwise"
+        }
+      ],
+      "answer": "Mano 4.11 method: the first 3 variables (A, B, C) drive the select lines (A → S2, the MSB select); for each select value the D minterms left over decide the data input.\n\n- A B C = 000 → I0: minterms m0, m1; F has 0 → **I0 = D'**\n- A B C = 001 → I1: minterms m2, m3; F has 2 → **I1 = D'**\n- A B C = 010 → I2: minterms m4, m5; F has 5 → **I2 = D**\n- A B C = 011 → I3: minterms m6, m7; F has — → **I3 = 0**\n- A B C = 100 → I4: minterms m8, m9; F has 8 → **I4 = D'**\n- A B C = 101 → I5: minterms m10, m11; F has 10 → **I5 = D'**\n- A B C = 110 → I6: minterms m12, m13; F has — → **I6 = 0**\n- A B C = 111 → I7: minterms m14, m15; F has 14 → **I7 = D'**\n\nI0 = D', I1 = D', I2 = D, I3 = 0, I4 = D', I5 = D', I6 = 0, I7 = D'. (As a check, the function simplifies to F = B'D' + ACD' + A'BC'D.)",
+      "rubric": [
+        "a: data-input list (2)",
+        "b: drawing (2)",
+        "selects in the right order (MSB variable on S2)"
+      ]
+    },
+    {
+      "id": "msi-013",
+      "type": "design",
+      "points": 4,
+      "difficulty": 3,
+      "source": "final-s25",
+      "tags": [
+        "stretch",
+        "mux",
+        "full-adder",
+        "4.33"
+      ],
+      "prompt": "(Spring 2025 final IV.1, Fall 2025 final IV.3; Mano 4.33) Implement a full adder with two 4 x 1 multiplexers.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Full adder from two 4x1 MUXes (x, y on the selects)",
+          "points": 4,
+          "answer_kind": "circuit",
+          "config": {
+            "inputs": [
+              "x",
+              "y",
+              "z"
+            ],
+            "outputs": [
+              "S",
+              "C"
+            ],
+            "palette": [
+              "MUX",
+              "NOT",
+              "CONST"
+            ]
+          },
+          "answer": {
+            "kind": "circuit",
+            "caption": "Full adder with two 4x1 multiplexers",
+            "components": [
+              {
+                "id": "x",
+                "type": "IN",
+                "name": "x",
+                "x": 40,
+                "y": 40
+              },
+              {
+                "id": "y",
+                "type": "IN",
+                "name": "y",
+                "x": 40,
+                "y": 120
+              },
+              {
+                "id": "z",
+                "type": "IN",
+                "name": "z",
+                "x": 40,
+                "y": 200
+              },
+              {
+                "id": "nz",
+                "type": "NOT",
+                "x": 180,
+                "y": 40
+              },
+              {
+                "id": "k0",
+                "type": "CONST",
+                "value": 0,
+                "x": 40,
+                "y": 280
+              },
+              {
+                "id": "k1",
+                "type": "CONST",
+                "value": 1,
+                "x": 40,
+                "y": 360
+              },
+              {
+                "id": "muxS",
+                "type": "MUX",
+                "size": 4,
+                "x": 320,
+                "y": 40
+              },
+              {
+                "id": "o_S",
+                "type": "OUT",
+                "name": "S",
+                "x": 600,
+                "y": 40
+              },
+              {
+                "id": "muxC",
+                "type": "MUX",
+                "size": 4,
+                "x": 180,
+                "y": 120
+              },
+              {
+                "id": "o_C",
+                "type": "OUT",
+                "name": "C",
+                "x": 600,
+                "y": 120
+              }
+            ],
+            "wires": [
+              {
+                "from": "z.out",
+                "to": "nz.in"
+              },
+              {
+                "from": "x.out",
+                "to": "muxS.s1"
+              },
+              {
+                "from": "y.out",
+                "to": "muxS.s0"
+              },
+              {
+                "from": "z.out",
+                "to": "muxS.i0"
+              },
+              {
+                "from": "nz.out",
+                "to": "muxS.i1"
+              },
+              {
+                "from": "nz.out",
+                "to": "muxS.i2"
+              },
+              {
+                "from": "z.out",
+                "to": "muxS.i3"
+              },
+              {
+                "from": "muxS.y",
+                "to": "o_S.in"
+              },
+              {
+                "from": "x.out",
+                "to": "muxC.s1"
+              },
+              {
+                "from": "y.out",
+                "to": "muxC.s0"
+              },
+              {
+                "from": "k0.out",
+                "to": "muxC.i0"
+              },
+              {
+                "from": "z.out",
+                "to": "muxC.i1"
+              },
+              {
+                "from": "z.out",
+                "to": "muxC.i2"
+              },
+              {
+                "from": "k1.out",
+                "to": "muxC.i3"
+              },
+              {
+                "from": "muxC.y",
+                "to": "o_C.in"
+              }
+            ]
+          },
+          "check": {
+            "circuit": {
+              "outputs": {
+                "S": "(x ⊕ y ⊕ z)",
+                "C": "xy + xz + yz"
+              },
+              "allowed": [
+                "MUX",
+                "NOT",
+                "CONST"
+              ],
+              "require": {
+                "MUX": 2
+              }
+            }
+          },
+          "rubric": "4 = both MUXes right; 2 = one output right; 0 = otherwise"
+        }
+      ],
+      "answer": "Selects S1 = x, S0 = y; the data inputs are functions of z.\n- S: xy = 00 → z; 01 → z′; 10 → z′; 11 → z (S = x ⊕ y ⊕ z).\n- C: xy = 00 → 0; 01 → z; 10 → z; 11 → 1.",
+      "rubric": [
+        "2 points per MUX"
+      ]
+    },
+    {
+      "id": "msi-014",
+      "type": "design",
+      "points": 4,
+      "difficulty": 3,
+      "source": "final-s25",
+      "tags": [
+        "stretch",
+        "decoder",
+        "4.28"
+      ],
+      "prompt": "(Spring 2025 final, Part IV.3; Mano 4.28a) Using a decoder and external gates, design the combinational circuit defined by the three Boolean functions F1 = x′yz′ + xz, F2 = xy′z′ + x′y, F3 = x′y′z′ + xy.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "F1, F2, F3 as sums of minterms (one per line)",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "F1 = Σ(2,5,7); F2 = Σ(2,3,4); F3 = Σ(0,6,7)"
+          },
+          "rubric": "1 point if all three minterm lists are right",
+          "check": {
+            "text_any": [
+              "F1 = Σ(2,5,7); F2 = Σ(2,3,4); F3 = Σ(0,6,7)",
+              "F1=Σ(2,5,7), F2=Σ(2,3,4), F3=Σ(0,6,7)",
+              "F1=Σ(2,5,7) F2=Σ(2,3,4) F3=Σ(0,6,7)"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "b",
+          "prompt": "3-to-8 decoder (x = MSB) + OR gates",
+          "points": 3,
+          "answer_kind": "circuit",
+          "config": {
+            "inputs": [
+              "x",
+              "y",
+              "z"
+            ],
+            "outputs": [
+              "F1",
+              "F2",
+              "F3"
+            ],
+            "palette": [
+              "DEC",
+              "OR",
+              "NOR",
+              "NOT"
+            ]
+          },
+          "answer": {
+            "kind": "circuit",
+            "caption": "Decoder + OR gates for F1 = x'yz' + xz, F2 = xy'z' + x'y, F3 = x'y'z' + xy",
+            "components": [
+              {
+                "id": "x",
+                "type": "IN",
+                "name": "x",
+                "x": 40,
+                "y": 40
+              },
+              {
+                "id": "y",
+                "type": "IN",
+                "name": "y",
+                "x": 40,
+                "y": 120
+              },
+              {
+                "id": "z",
+                "type": "IN",
+                "name": "z",
+                "x": 40,
+                "y": 200
+              },
+              {
+                "id": "dec",
+                "type": "DEC",
+                "n": 3,
+                "x": 180,
+                "y": 40
+              },
+              {
+                "id": "g1",
+                "type": "OR",
+                "n": 3,
+                "x": 320,
+                "y": 40
+              },
+              {
+                "id": "o_F1",
+                "type": "OUT",
+                "name": "F1",
+                "x": 600,
+                "y": 40
+              },
+              {
+                "id": "g2",
+                "type": "OR",
+                "n": 3,
+                "x": 320,
+                "y": 120
+              },
+              {
+                "id": "o_F2",
+                "type": "OUT",
+                "name": "F2",
+                "x": 600,
+                "y": 120
+              },
+              {
+                "id": "g3",
+                "type": "OR",
+                "n": 3,
+                "x": 320,
+                "y": 200
+              },
+              {
+                "id": "o_F3",
+                "type": "OUT",
+                "name": "F3",
+                "x": 600,
+                "y": 200
+              }
+            ],
+            "wires": [
+              {
+                "from": "z.out",
+                "to": "dec.a0"
+              },
+              {
+                "from": "y.out",
+                "to": "dec.a1"
+              },
+              {
+                "from": "x.out",
+                "to": "dec.a2"
+              },
+              {
+                "from": "dec.d2",
+                "to": "g1.in0"
+              },
+              {
+                "from": "dec.d5",
+                "to": "g1.in1"
+              },
+              {
+                "from": "dec.d7",
+                "to": "g1.in2"
+              },
+              {
+                "from": "g1.out",
+                "to": "o_F1.in"
+              },
+              {
+                "from": "dec.d2",
+                "to": "g2.in0"
+              },
+              {
+                "from": "dec.d3",
+                "to": "g2.in1"
+              },
+              {
+                "from": "dec.d4",
+                "to": "g2.in2"
+              },
+              {
+                "from": "g2.out",
+                "to": "o_F2.in"
+              },
+              {
+                "from": "dec.d0",
+                "to": "g3.in0"
+              },
+              {
+                "from": "dec.d6",
+                "to": "g3.in1"
+              },
+              {
+                "from": "dec.d7",
+                "to": "g3.in2"
+              },
+              {
+                "from": "g3.out",
+                "to": "o_F3.in"
+              }
+            ]
+          },
+          "check": {
+            "circuit": {
+              "outputs": {
+                "F1": "x'yz' + xz",
+                "F2": "xy'z' + x'y",
+                "F3": "x'y'z' + xy"
+              },
+              "allowed": [
+                "DEC",
+                "OR",
+                "NOR",
+                "NOT"
+              ],
+              "require": {
+                "DEC": 1
+              }
+            }
+          },
+          "rubric": "3 = one 3x8 decoder and one OR per output on the right decoder outputs; 1 per output"
+        }
+      ],
+      "answer": "Expand to minterms: F1 = x′yz′ (2) + xz (5, 7) = Σ(2,5,7); F2 = xy′z′ (4) + x′y (2, 3) = Σ(2,3,4); F3 = x′y′z′ (0) + xy (6, 7) = Σ(0,6,7). A 3-to-8 decoder (inputs x, y, z with x as the MSB) produces every minterm; OR together D2, D5, D7 for F1; D2, D3, D4 for F2; D0, D6, D7 for F3.",
+      "rubric": [
+        "minterms 1",
+        "circuit 3"
+      ]
+    },
+    {
+      "id": "msi-015",
+      "type": "design",
+      "points": 10,
+      "difficulty": 3,
+      "source": "final-s25",
+      "tags": [
+        "stretch",
+        "three-state",
+        "mux"
+      ],
+      "prompt": "(Spring 2025 final, Part VI) Three-state buffers.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "1. Describe the three possible states of a three-state buffer.",
+          "points": 2,
+          "answer_kind": "text",
+          "config": {
+            "lines": 4
+          },
+          "answer": {
+            "text": "Logic 1 and logic 0 (when the control input enables it, it behaves like a normal buffer: output = input), and the high-impedance state Z (when disabled: the output behaves like an open circuit, is effectively disconnected, and has no logic significance), so many three-state outputs can share one wire."
+          },
+          "rubric": "2 = 0, 1 and high-impedance, with what the control input does; 1 = names the three states only"
+        },
+        {
+          "id": "b",
+          "prompt": "2. Construct a two-to-one-line multiplexer with 2 three-state buffers and an inverter (S = 0 selects A, S = 1 selects B).",
+          "points": 3,
+          "answer_kind": "circuit",
+          "config": {
+            "inputs": [
+              "A",
+              "B",
+              "S"
+            ],
+            "outputs": [
+              "Y"
+            ],
+            "palette": [
+              "TRI",
+              "NOT"
+            ]
+          },
+          "answer": {
+            "kind": "circuit",
+            "components": [
+              {
+                "id": "A",
+                "type": "IN",
+                "name": "A"
+              },
+              {
+                "id": "B",
+                "type": "IN",
+                "name": "B"
+              },
+              {
+                "id": "S",
+                "type": "IN",
+                "name": "S"
+              },
+              {
+                "id": "t0",
+                "type": "TRI"
+              },
+              {
+                "id": "t1",
+                "type": "TRI"
+              },
+              {
+                "id": "g1",
+                "type": "NOT"
+              },
+              {
+                "id": "outY",
+                "type": "OUT",
+                "name": "Y"
+              }
+            ],
+            "wires": [
+              {
+                "from": "S.out",
+                "to": "g1.in"
+              },
+              {
+                "from": "A.out",
+                "to": "t0.in"
+              },
+              {
+                "from": "g1.out",
+                "to": "t0.en"
+              },
+              {
+                "from": "B.out",
+                "to": "t1.in"
+              },
+              {
+                "from": "S.out",
+                "to": "t1.en"
+              },
+              {
+                "from": "t0.out",
+                "to": "outY.in"
+              },
+              {
+                "from": "t1.out",
+                "to": "outY.in"
+              }
+            ]
+          },
+          "check": {
+            "circuit": {
+              "outputs": {
+                "Y": "S'A + SB"
+              },
+              "allowed": [
+                "TRI",
+                "NOT"
+              ]
+            }
+          },
+          "rubric": "3 = A’s buffer enabled by S′, B’s by S, outputs tied; 0 = both enabled at once"
+        },
+        {
+          "id": "c",
+          "prompt": "3. Construct a four-to-one-line multiplexer using 4 three-state buffers connected to a single output line, with a 2x4 decoder driving the controls.",
+          "points": 5,
+          "answer_kind": "circuit",
+          "config": {
+            "inputs": [
+              "I0",
+              "I1",
+              "I2",
+              "I3",
+              "S1",
+              "S0"
+            ],
+            "outputs": [
+              "Y"
+            ],
+            "palette": [
+              "TRI",
+              "DEC"
+            ]
+          },
+          "answer": {
+            "kind": "circuit",
+            "components": [
+              {
+                "id": "I0",
+                "type": "IN",
+                "name": "I0"
+              },
+              {
+                "id": "I1",
+                "type": "IN",
+                "name": "I1"
+              },
+              {
+                "id": "I2",
+                "type": "IN",
+                "name": "I2"
+              },
+              {
+                "id": "I3",
+                "type": "IN",
+                "name": "I3"
+              },
+              {
+                "id": "S1",
+                "type": "IN",
+                "name": "S1"
+              },
+              {
+                "id": "S0",
+                "type": "IN",
+                "name": "S0"
+              },
+              {
+                "id": "dec",
+                "type": "DEC",
+                "n": 2,
+                "enable": "none"
+              },
+              {
+                "id": "outY",
+                "type": "OUT",
+                "name": "Y"
+              },
+              {
+                "id": "t0",
+                "type": "TRI"
+              },
+              {
+                "id": "t1",
+                "type": "TRI"
+              },
+              {
+                "id": "t2",
+                "type": "TRI"
+              },
+              {
+                "id": "t3",
+                "type": "TRI"
+              }
+            ],
+            "wires": [
+              {
+                "from": "S0.out",
+                "to": "dec.a0"
+              },
+              {
+                "from": "S1.out",
+                "to": "dec.a1"
+              },
+              {
+                "from": "I0.out",
+                "to": "t0.in"
+              },
+              {
+                "from": "dec.d0",
+                "to": "t0.en"
+              },
+              {
+                "from": "t0.out",
+                "to": "outY.in"
+              },
+              {
+                "from": "I1.out",
+                "to": "t1.in"
+              },
+              {
+                "from": "dec.d1",
+                "to": "t1.en"
+              },
+              {
+                "from": "t1.out",
+                "to": "outY.in"
+              },
+              {
+                "from": "I2.out",
+                "to": "t2.in"
+              },
+              {
+                "from": "dec.d2",
+                "to": "t2.en"
+              },
+              {
+                "from": "t2.out",
+                "to": "outY.in"
+              },
+              {
+                "from": "I3.out",
+                "to": "t3.in"
+              },
+              {
+                "from": "dec.d3",
+                "to": "t3.en"
+              },
+              {
+                "from": "t3.out",
+                "to": "outY.in"
+              }
+            ]
+          },
+          "check": {
+            "circuit": {
+              "outputs": {
+                "Y": "S1'S0'I0 + S1'S0I1 + S1S0'I2 + S1S0I3"
+              },
+              "allowed": [
+                "TRI",
+                "DEC"
+              ]
+            }
+          },
+          "rubric": "5 = decoder output Dk enables the buffer of Ik, outputs tied together; 3 = right idea, select bits swapped"
+        }
+      ],
+      "answer": "(1) 0, 1 and high impedance (Z). (2) Mano Fig. 4.30(a): A → buffer controlled by S′ (through the inverter), B → buffer controlled by S; tie the outputs: Y = A when S = 0, B when S = 1. (3) Mano Fig. 4.30(b): S1 S0 drive a 2-to-4 decoder; decoder output k enables the buffer of input Ik; the four buffer outputs form the single line Y. The decoder guarantees only one buffer is enabled.",
+      "rubric": [
+        "1: 2 points",
+        "2: 3 points",
+        "3: 5 points"
+      ]
+    },
+    {
+      "id": "msi-016",
+      "type": "design",
+      "points": 7,
+      "difficulty": 3,
+      "source": "final-f25",
+      "tags": [
+        "stretch",
+        "seven-segment",
+        "kmap",
+        "4.9"
+      ],
+      "prompt": "(Fall 2025 final, Part I.3; Mano 4.9) An ABCD-to-seven-segment decoder converts a decimal digit in BCD (A = MSB) to the segments a–g of a display (a top, b upper right, c lower right, d bottom, e lower left, f upper left, g middle; use 6 = acdefg, 7 = abc, 9 = abcdfg). The six invalid combinations (1010–1111) should result in a blank display. Using a truth table and Karnaugh maps, provide the minimized sum-of-products expressions for at least TWO of the seven outputs (give a and b).",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Truth table for a–g",
+          "points": 3,
+          "answer_kind": "truthtable",
+          "config": {
+            "inputs": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "outputs": [
+              "a",
+              "b",
+              "c",
+              "d",
+              "e",
+              "f",
+              "g"
+            ],
+            "editable_headers": false,
+            "dontcare": false
+          },
+          "answer": {
+            "inputs": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "outputs": [
+              "a",
+              "b",
+              "c",
+              "d",
+              "e",
+              "f",
+              "g"
+            ],
+            "rows": [
+              [
+                "1",
+                "1",
+                "1",
+                "1",
+                "1",
+                "1",
+                "0"
+              ],
+              [
+                "0",
+                "1",
+                "1",
+                "0",
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "1",
+                "1",
+                "0",
+                "1",
+                "1",
+                "0",
+                "1"
+              ],
+              [
+                "1",
+                "1",
+                "1",
+                "1",
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "1",
+                "1",
+                "0",
+                "0",
+                "1",
+                "1"
+              ],
+              [
+                "1",
+                "0",
+                "1",
+                "1",
+                "0",
+                "1",
+                "1"
+              ],
+              [
+                "1",
+                "0",
+                "1",
+                "1",
+                "1",
+                "1",
+                "1"
+              ],
+              [
+                "1",
+                "1",
+                "1",
+                "0",
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "1",
+                "1",
+                "1",
+                "1",
+                "1",
+                "1",
+                "1"
+              ],
+              [
+                "1",
+                "1",
+                "1",
+                "1",
+                "0",
+                "1",
+                "1"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0"
+              ]
+            ]
+          },
+          "check": {
+            "rows": {
+              "a": [
+                1,
+                0,
+                1,
+                1,
+                0,
+                1,
+                1,
+                1,
+                1,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "b": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                0,
+                0,
+                1,
+                1,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "c": [
+                1,
+                1,
+                0,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "d": [
+                1,
+                0,
+                1,
+                1,
+                0,
+                1,
+                1,
+                0,
+                1,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "e": [
+                1,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "f": [
+                1,
+                0,
+                0,
+                0,
+                1,
+                1,
+                1,
+                0,
+                1,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "g": [
+                0,
+                0,
+                1,
+                1,
+                1,
+                1,
+                1,
+                0,
+                1,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          "rubric": "3 = all ten digits right and rows 10–15 all 0 (blank); 2 = one digit wrong"
+        },
+        {
+          "id": "b",
+          "prompt": "a =",
+          "points": 2,
+          "answer_kind": "expr",
+          "config": {
+            "vars": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "label": "a ="
+          },
+          "answer": {
+            "text": "A'C + A'B'D' + A'BD + AB'C'"
+          },
+          "check": {
+            "function": {
+              "vars": [
+                "A",
+                "B",
+                "C",
+                "D"
+              ],
+              "minterms": [
+                0,
+                2,
+                3,
+                5,
+                6,
+                7,
+                8,
+                9
+              ],
+              "dontcare": []
+            },
+            "form": "sop"
+          },
+          "rubric": "2 = minimal SOP; 1 = correct but not minimal"
+        },
+        {
+          "id": "c",
+          "prompt": "b =",
+          "points": 2,
+          "answer_kind": "expr",
+          "config": {
+            "vars": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "label": "b ="
+          },
+          "answer": {
+            "text": "A'B' + B'C' + A'C'D' + A'CD"
+          },
+          "check": {
+            "function": {
+              "vars": [
+                "A",
+                "B",
+                "C",
+                "D"
+              ],
+              "minterms": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                7,
+                8,
+                9
+              ],
+              "dontcare": []
+            },
+            "form": "sop"
+          },
+          "rubric": "2 = minimal SOP; 1 = correct but not minimal"
+        }
+      ],
+      "answer": "Blank display ⇒ the invalid inputs are 0s, NOT don’t-cares (that is what makes this harder than the textbook version). a = Σ(0,2,3,5,6,7,8,9) → **a = A'C + A'B'D' + A'BD + AB'C'**. b = Σ(0,1,2,3,4,7,8,9) → **b = A'B' + B'C' + A'C'D' + A'CD**. (Any other two outputs, minimized the same way, also earn credit.)",
+      "rubric": [
+        "table 3",
+        "two minimized outputs, 2 each"
+      ]
+    },
+    {
+      "id": "msi-017",
+      "type": "design",
+      "points": 10,
+      "difficulty": 3,
+      "source": "final-s26",
+      "tags": [
+        "stretch",
+        "code-converter",
+        "excess-3",
+        "4.22"
+      ],
+      "prompt": "(Spring 2026 final, Q4; Mano 4.22) Design a combinational circuit that takes an input in the excess-3 code (w x y z, w = MSB) and outputs the value in BCD (A B C D). Provide a truth table and a logic diagram. Any correct implementation of the output functions will receive full credit.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Truth table (unused excess-3 codes 0000, 0001, 0010, 1101, 1110, 1111 are don’t-cares)",
+          "points": 3,
+          "answer_kind": "truthtable",
+          "config": {
+            "inputs": [
+              "w",
+              "x",
+              "y",
+              "z"
+            ],
+            "outputs": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "editable_headers": false,
+            "dontcare": true
+          },
+          "answer": {
+            "inputs": [
+              "w",
+              "x",
+              "y",
+              "z"
+            ],
+            "outputs": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "rows": [
+              [
+                "X",
+                "X",
+                "X",
+                "X"
+              ],
+              [
+                "X",
+                "X",
+                "X",
+                "X"
+              ],
+              [
+                "X",
+                "X",
+                "X",
+                "X"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "0",
+                "1",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "1",
+                "1"
+              ],
+              [
+                "0",
+                "1",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "1",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "1",
+                "1",
+                "0"
+              ],
+              [
+                "0",
+                "1",
+                "1",
+                "1"
+              ],
+              [
+                "1",
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "1",
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "X",
+                "X",
+                "X",
+                "X"
+              ],
+              [
+                "X",
+                "X",
+                "X",
+                "X"
+              ],
+              [
+                "X",
+                "X",
+                "X",
+                "X"
+              ]
+            ]
+          },
+          "check": {
+            "rows": {
+              "A": [
+                "X",
+                "X",
+                "X",
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                1,
+                "X",
+                "X",
+                "X"
+              ],
+              "B": [
+                "X",
+                "X",
+                "X",
+                0,
+                0,
+                0,
+                0,
+                1,
+                1,
+                1,
+                1,
+                0,
+                0,
+                "X",
+                "X",
+                "X"
+              ],
+              "C": [
+                "X",
+                "X",
+                "X",
+                0,
+                0,
+                1,
+                1,
+                0,
+                0,
+                1,
+                1,
+                0,
+                0,
+                "X",
+                "X",
+                "X"
+              ],
+              "D": [
+                "X",
+                "X",
+                "X",
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                "X",
+                "X",
+                "X"
+              ]
+            }
+          },
+          "rubric": "1 = all rows correct and listed in ascending order (000 first); 0 = any wrong row or wrong order"
+        },
+        {
+          "id": "b",
+          "prompt": "A =",
+          "points": 1,
+          "answer_kind": "expr",
+          "config": {
+            "vars": [
+              "w",
+              "x",
+              "y",
+              "z"
+            ],
+            "label": "A ="
+          },
+          "answer": {
+            "text": "wx + wyz"
+          },
+          "check": {
+            "function": {
+              "vars": [
+                "w",
+                "x",
+                "y",
+                "z"
+              ],
+              "minterms": [
+                11,
+                12
+              ],
+              "dontcare": [
+                0,
+                1,
+                2,
+                13,
+                14,
+                15
+              ]
+            },
+            "form": "sop"
+          },
+          "rubric": "1 = correct simplified expression; 0 = otherwise"
+        },
+        {
+          "id": "c",
+          "prompt": "B =",
+          "points": 1,
+          "answer_kind": "expr",
+          "config": {
+            "vars": [
+              "w",
+              "x",
+              "y",
+              "z"
+            ],
+            "label": "B ="
+          },
+          "answer": {
+            "text": "x'y' + x'z' + xyz"
+          },
+          "check": {
+            "function": {
+              "vars": [
+                "w",
+                "x",
+                "y",
+                "z"
+              ],
+              "minterms": [
+                7,
+                8,
+                9,
+                10
+              ],
+              "dontcare": [
+                0,
+                1,
+                2,
+                13,
+                14,
+                15
+              ]
+            },
+            "form": "sop"
+          },
+          "rubric": "1 = correct simplified expression; 0 = otherwise"
+        },
+        {
+          "id": "d",
+          "prompt": "C =",
+          "points": 1,
+          "answer_kind": "expr",
+          "config": {
+            "vars": [
+              "w",
+              "x",
+              "y",
+              "z"
+            ],
+            "label": "C ="
+          },
+          "answer": {
+            "text": "y'z + yz'"
+          },
+          "check": {
+            "function": {
+              "vars": [
+                "w",
+                "x",
+                "y",
+                "z"
+              ],
+              "minterms": [
+                5,
+                6,
+                9,
+                10
+              ],
+              "dontcare": [
+                0,
+                1,
+                2,
+                13,
+                14,
+                15
+              ]
+            },
+            "form": "sop"
+          },
+          "rubric": "1 = correct simplified expression; 0 = otherwise"
+        },
+        {
+          "id": "e",
+          "prompt": "D =",
+          "points": 1,
+          "answer_kind": "expr",
+          "config": {
+            "vars": [
+              "w",
+              "x",
+              "y",
+              "z"
+            ],
+            "label": "D ="
+          },
+          "answer": {
+            "text": "z'"
+          },
+          "check": {
+            "function": {
+              "vars": [
+                "w",
+                "x",
+                "y",
+                "z"
+              ],
+              "minterms": [
+                4,
+                6,
+                8,
+                10,
+                12
+              ],
+              "dontcare": [
+                0,
+                1,
+                2,
+                13,
+                14,
+                15
+              ]
+            },
+            "form": "sop"
+          },
+          "rubric": "1 = correct simplified expression; 0 = otherwise"
+        },
+        {
+          "id": "f",
+          "prompt": "Logic diagram",
+          "points": 3,
+          "answer_kind": "circuit",
+          "config": {
+            "inputs": [
+              "w",
+              "x",
+              "y",
+              "z"
+            ],
+            "outputs": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "palette": [
+              "AND",
+              "OR",
+              "NOT",
+              "NAND",
+              "NOR",
+              "XOR",
+              "XNOR"
+            ]
+          },
+          "answer": {
+            "kind": "circuit",
+            "components": [
+              {
+                "id": "w",
+                "type": "IN",
+                "name": "w"
+              },
+              {
+                "id": "x",
+                "type": "IN",
+                "name": "x"
+              },
+              {
+                "id": "y",
+                "type": "IN",
+                "name": "y"
+              },
+              {
+                "id": "z",
+                "type": "IN",
+                "name": "z"
+              },
+              {
+                "id": "g1",
+                "type": "AND",
+                "n": 2
+              },
+              {
+                "id": "g2",
+                "type": "AND",
+                "n": 3
+              },
+              {
+                "id": "g3",
+                "type": "OR",
+                "n": 2
+              },
+              {
+                "id": "outA",
+                "type": "OUT",
+                "name": "A"
+              },
+              {
+                "id": "g4",
+                "type": "NOT"
+              },
+              {
+                "id": "g5",
+                "type": "NOT"
+              },
+              {
+                "id": "g6",
+                "type": "AND",
+                "n": 2
+              },
+              {
+                "id": "g7",
+                "type": "NOT"
+              },
+              {
+                "id": "g8",
+                "type": "AND",
+                "n": 2
+              },
+              {
+                "id": "g9",
+                "type": "AND",
+                "n": 3
+              },
+              {
+                "id": "g10",
+                "type": "OR",
+                "n": 3
+              },
+              {
+                "id": "outB",
+                "type": "OUT",
+                "name": "B"
+              },
+              {
+                "id": "g11",
+                "type": "AND",
+                "n": 2
+              },
+              {
+                "id": "g12",
+                "type": "AND",
+                "n": 2
+              },
+              {
+                "id": "g13",
+                "type": "OR",
+                "n": 2
+              },
+              {
+                "id": "outC",
+                "type": "OUT",
+                "name": "C"
+              },
+              {
+                "id": "outD",
+                "type": "OUT",
+                "name": "D"
+              }
+            ],
+            "wires": [
+              {
+                "from": "w.out",
+                "to": "g1.in0"
+              },
+              {
+                "from": "x.out",
+                "to": "g1.in1"
+              },
+              {
+                "from": "w.out",
+                "to": "g2.in0"
+              },
+              {
+                "from": "y.out",
+                "to": "g2.in1"
+              },
+              {
+                "from": "z.out",
+                "to": "g2.in2"
+              },
+              {
+                "from": "g1.out",
+                "to": "g3.in0"
+              },
+              {
+                "from": "g2.out",
+                "to": "g3.in1"
+              },
+              {
+                "from": "g3.out",
+                "to": "outA.in"
+              },
+              {
+                "from": "x.out",
+                "to": "g4.in"
+              },
+              {
+                "from": "y.out",
+                "to": "g5.in"
+              },
+              {
+                "from": "g4.out",
+                "to": "g6.in0"
+              },
+              {
+                "from": "g5.out",
+                "to": "g6.in1"
+              },
+              {
+                "from": "z.out",
+                "to": "g7.in"
+              },
+              {
+                "from": "g4.out",
+                "to": "g8.in0"
+              },
+              {
+                "from": "g7.out",
+                "to": "g8.in1"
+              },
+              {
+                "from": "x.out",
+                "to": "g9.in0"
+              },
+              {
+                "from": "y.out",
+                "to": "g9.in1"
+              },
+              {
+                "from": "z.out",
+                "to": "g9.in2"
+              },
+              {
+                "from": "g6.out",
+                "to": "g10.in0"
+              },
+              {
+                "from": "g8.out",
+                "to": "g10.in1"
+              },
+              {
+                "from": "g9.out",
+                "to": "g10.in2"
+              },
+              {
+                "from": "g10.out",
+                "to": "outB.in"
+              },
+              {
+                "from": "g5.out",
+                "to": "g11.in0"
+              },
+              {
+                "from": "z.out",
+                "to": "g11.in1"
+              },
+              {
+                "from": "y.out",
+                "to": "g12.in0"
+              },
+              {
+                "from": "g7.out",
+                "to": "g12.in1"
+              },
+              {
+                "from": "g11.out",
+                "to": "g13.in0"
+              },
+              {
+                "from": "g12.out",
+                "to": "g13.in1"
+              },
+              {
+                "from": "g13.out",
+                "to": "outC.in"
+              },
+              {
+                "from": "g7.out",
+                "to": "outD.in"
+              }
+            ]
+          },
+          "rubric": "3 = implements the four functions (any correct form; don’t-care rows may be anything); 1 per wrong output off"
+        }
+      ],
+      "answer": "Excess-3 input = BCD + 3, so output = input − 3 for inputs 0011…1100; the other six inputs never occur (don’t-cares). Minimized with the don’t-cares: **A = wx + wyz**; **B = x'y' + x'z' + xyz**; **C = y'z + yz'**; **D = z'**. (D = z′ because subtracting 3 flips the LSB.)",
+      "rubric": [
+        "table 3, expressions 1 each, diagram 3"
+      ]
+    },
+    {
+      "id": "msi-018",
+      "type": "design",
+      "points": 6,
+      "difficulty": 3,
+      "source": "final-s26",
+      "tags": [
+        "stretch",
+        "mux",
+        "4.11"
+      ],
+      "prompt": "(Spring 2026 final, Q3) A majority circuit is a combinational circuit whose output is equal to 1 if the input variables have more 1’s than 0’s. Give the truth table for a 4-input majority circuit. Implement the resulting Boolean function using a multiplexer (8 x 1, A B C on the selects).",
+      "parts": [
+        {
+          "id": "t",
+          "prompt": "Truth table (A B C D ascending)",
+          "points": 2,
+          "answer_kind": "truthtable",
+          "config": {
+            "inputs": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "outputs": [
+              "F"
+            ],
+            "editable_headers": false,
+            "dontcare": false
+          },
+          "answer": {
+            "inputs": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "outputs": [
+              "F"
+            ],
+            "rows": [
+              [
+                "0"
+              ],
+              [
+                "0"
+              ],
+              [
+                "0"
+              ],
+              [
+                "0"
+              ],
+              [
+                "0"
+              ],
+              [
+                "0"
+              ],
+              [
+                "0"
+              ],
+              [
+                "1"
+              ],
+              [
+                "0"
+              ],
+              [
+                "0"
+              ],
+              [
+                "0"
+              ],
+              [
+                "1"
+              ],
+              [
+                "0"
+              ],
+              [
+                "1"
+              ],
+              [
+                "1"
+              ],
+              [
+                "1"
+              ]
+            ]
+          },
+          "check": {
+            "rows": {
+              "F": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0,
+                1,
+                1,
+                1
+              ]
+            }
+          },
+          "rubric": "1 = all rows correct and listed in ascending order (000 first); 0 = any wrong row or wrong order"
+        },
+        {
+          "id": "a",
+          "prompt": "List what each data input I0…I7 is connected to (0, 1, D or D′, or a function of D).",
+          "points": 2,
+          "answer_kind": "text",
+          "config": {
+            "lines": 4
+          },
+          "answer": {
+            "text": "I0 = 0, I1 = 0, I2 = 0, I3 = D, I4 = 0, I5 = D, I6 = D, I7 = 1"
+          },
+          "rubric": "1 point per data input; selects must be A, B, C (S2 = A is the MSB)"
+        },
+        {
+          "id": "b",
+          "prompt": "Draw the implementation.",
+          "points": 2,
+          "answer_kind": "circuit",
+          "config": {
+            "inputs": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "outputs": [
+              "F"
+            ],
+            "palette": [
+              "MUX",
+              "NOT",
+              "CONST"
+            ]
+          },
+          "answer": {
+            "kind": "circuit",
+            "components": [
+              {
+                "id": "A",
+                "type": "IN",
+                "name": "A"
+              },
+              {
+                "id": "B",
+                "type": "IN",
+                "name": "B"
+              },
+              {
+                "id": "C",
+                "type": "IN",
+                "name": "C"
+              },
+              {
+                "id": "D",
+                "type": "IN",
+                "name": "D"
+              },
+              {
+                "id": "mux",
+                "type": "MUX",
+                "size": 8
+              },
+              {
+                "id": "const0",
+                "type": "CONST",
+                "value": 0
+              },
+              {
+                "id": "const1",
+                "type": "CONST",
+                "value": 1
+              },
+              {
+                "id": "outF",
+                "type": "OUT",
+                "name": "F"
+              }
+            ],
+            "wires": [
+              {
+                "from": "A.out",
+                "to": "mux.s2"
+              },
+              {
+                "from": "B.out",
+                "to": "mux.s1"
+              },
+              {
+                "from": "C.out",
+                "to": "mux.s0"
+              },
+              {
+                "from": "const0.out",
+                "to": "mux.i0"
+              },
+              {
+                "from": "const0.out",
+                "to": "mux.i1"
+              },
+              {
+                "from": "const0.out",
+                "to": "mux.i2"
+              },
+              {
+                "from": "D.out",
+                "to": "mux.i3"
+              },
+              {
+                "from": "const0.out",
+                "to": "mux.i4"
+              },
+              {
+                "from": "D.out",
+                "to": "mux.i5"
+              },
+              {
+                "from": "D.out",
+                "to": "mux.i6"
+              },
+              {
+                "from": "const1.out",
+                "to": "mux.i7"
+              },
+              {
+                "from": "mux.y",
+                "to": "outF.in"
+              }
+            ]
+          },
+          "check": {
+            "circuit": {
+              "outputs": {
+                "F": "BCD + ACD + ABD + ABC"
+              },
+              "allowed": [
+                "MUX",
+                "NOT",
+                "CONST"
+              ],
+              "require": {
+                "MUX": 1
+              }
+            }
+          },
+          "rubric": "2 = one 8x1 MUX, selects A/B/C, data inputs as listed, output F correct for every input; 1 = one data input wrong; 0 = otherwise"
+        }
+      ],
+      "answer": "More 1s than 0s with 4 inputs means three or four 1s: F = Σ(7, 11, 13, 14, 15) (a 2–2 tie gives 0). Mano 4.11 method: the first 3 variables (A, B, C) drive the select lines (A → S2, the MSB select); for each select value the D minterms left over decide the data input.\n\n- A B C = 000 → I0: minterms m0, m1; F has — → **I0 = 0**\n- A B C = 001 → I1: minterms m2, m3; F has — → **I1 = 0**\n- A B C = 010 → I2: minterms m4, m5; F has — → **I2 = 0**\n- A B C = 011 → I3: minterms m6, m7; F has 7 → **I3 = D**\n- A B C = 100 → I4: minterms m8, m9; F has — → **I4 = 0**\n- A B C = 101 → I5: minterms m10, m11; F has 11 → **I5 = D**\n- A B C = 110 → I6: minterms m12, m13; F has 13 → **I6 = D**\n- A B C = 111 → I7: minterms m14, m15; F has 14, 15 → **I7 = 1**\n\nI0 = 0, I1 = 0, I2 = 0, I3 = D, I4 = 0, I5 = D, I6 = D, I7 = 1. (As a check, the function simplifies to F = BCD + ACD + ABD + ABC.)",
+      "rubric": [
+        "a: data-input list (2)",
+        "b: drawing (2)",
+        "selects in the right order (MSB variable on S2)"
+      ]
+    },
+    {
+      "id": "msi-019",
+      "type": "design",
+      "points": 7,
+      "difficulty": 3,
+      "source": "final-s25",
+      "tags": [
+        "stretch",
+        "design",
+        "kmap"
+      ],
+      "prompt": "(Spring 2025 final, Part II.3; cf. Mano 4.5) Design a combinational circuit with three inputs, x, y, and z, and three outputs, A, B, and C. When the binary input is 0, 1, 2, or 3, the binary output is one greater than the input. When the binary input is 4, 5, 6, or 7, the binary output is three less than the input. Provide a truth table and K-maps, derive the minimized SOP expressions, and draw the logic diagram.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Truth table",
+          "points": 2,
+          "answer_kind": "truthtable",
+          "config": {
+            "inputs": [
+              "x",
+              "y",
+              "z"
+            ],
+            "outputs": [
+              "A",
+              "B",
+              "C"
+            ],
+            "editable_headers": false,
+            "dontcare": false
+          },
+          "answer": {
+            "inputs": [
+              "x",
+              "y",
+              "z"
+            ],
+            "outputs": [
+              "A",
+              "B",
+              "C"
+            ],
+            "rows": [
+              [
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "1",
+                "0"
+              ],
+              [
+                "0",
+                "1",
+                "1"
+              ],
+              [
+                "1",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "1",
+                "0"
+              ],
+              [
+                "0",
+                "1",
+                "1"
+              ],
+              [
+                "1",
+                "0",
+                "0"
+              ]
+            ]
+          },
+          "check": {
+            "rows": {
+              "A": [
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1
+              ],
+              "B": [
+                0,
+                1,
+                1,
+                0,
+                0,
+                1,
+                1,
+                0
+              ],
+              "C": [
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0
+              ]
+            }
+          },
+          "rubric": "1 = all rows correct and listed in ascending order (000 first); 0 = any wrong row or wrong order"
+        },
+        {
+          "id": "b",
+          "prompt": "A =",
+          "points": 1,
+          "answer_kind": "expr",
+          "config": {
+            "vars": [
+              "x",
+              "y",
+              "z"
+            ],
+            "label": "A ="
+          },
+          "answer": {
+            "text": "yz"
+          },
+          "check": {
+            "equiv": "yz",
+            "vars": [
+              "x",
+              "y",
+              "z"
+            ],
+            "form": "sop"
+          },
+          "rubric": "1 = correct simplified expression; 0 = otherwise"
+        },
+        {
+          "id": "c",
+          "prompt": "B =",
+          "points": 1,
+          "answer_kind": "expr",
+          "config": {
+            "vars": [
+              "x",
+              "y",
+              "z"
+            ],
+            "label": "B ="
+          },
+          "answer": {
+            "text": "y'z + yz'"
+          },
+          "check": {
+            "equiv": "y'z + yz'",
+            "vars": [
+              "x",
+              "y",
+              "z"
+            ],
+            "form": "sop"
+          },
+          "rubric": "1 = correct simplified expression; 0 = otherwise"
+        },
+        {
+          "id": "d",
+          "prompt": "C =",
+          "points": 1,
+          "answer_kind": "expr",
+          "config": {
+            "vars": [
+              "x",
+              "y",
+              "z"
+            ],
+            "label": "C ="
+          },
+          "answer": {
+            "text": "z'"
+          },
+          "check": {
+            "equiv": "z'",
+            "vars": [
+              "x",
+              "y",
+              "z"
+            ],
+            "form": "sop"
+          },
+          "rubric": "1 = correct simplified expression; 0 = otherwise"
+        },
+        {
+          "id": "e",
+          "prompt": "Logic diagram",
+          "points": 2,
+          "answer_kind": "circuit",
+          "config": {
+            "inputs": [
+              "x",
+              "y",
+              "z"
+            ],
+            "outputs": [
+              "A",
+              "B",
+              "C"
+            ],
+            "palette": [
+              "AND",
+              "OR",
+              "NOT",
+              "NAND",
+              "NOR",
+              "XOR",
+              "XNOR"
+            ]
+          },
+          "answer": {
+            "kind": "circuit",
+            "components": [
+              {
+                "id": "x",
+                "type": "IN",
+                "name": "x"
+              },
+              {
+                "id": "y",
+                "type": "IN",
+                "name": "y"
+              },
+              {
+                "id": "z",
+                "type": "IN",
+                "name": "z"
+              },
+              {
+                "id": "g1",
+                "type": "AND",
+                "n": 2
+              },
+              {
+                "id": "outA",
+                "type": "OUT",
+                "name": "A"
+              },
+              {
+                "id": "g2",
+                "type": "NOT"
+              },
+              {
+                "id": "g3",
+                "type": "AND",
+                "n": 2
+              },
+              {
+                "id": "g4",
+                "type": "NOT"
+              },
+              {
+                "id": "g5",
+                "type": "AND",
+                "n": 2
+              },
+              {
+                "id": "g6",
+                "type": "OR",
+                "n": 2
+              },
+              {
+                "id": "outB",
+                "type": "OUT",
+                "name": "B"
+              },
+              {
+                "id": "outC",
+                "type": "OUT",
+                "name": "C"
+              }
+            ],
+            "wires": [
+              {
+                "from": "y.out",
+                "to": "g1.in0"
+              },
+              {
+                "from": "z.out",
+                "to": "g1.in1"
+              },
+              {
+                "from": "g1.out",
+                "to": "outA.in"
+              },
+              {
+                "from": "y.out",
+                "to": "g2.in"
+              },
+              {
+                "from": "g2.out",
+                "to": "g3.in0"
+              },
+              {
+                "from": "z.out",
+                "to": "g3.in1"
+              },
+              {
+                "from": "z.out",
+                "to": "g4.in"
+              },
+              {
+                "from": "y.out",
+                "to": "g5.in0"
+              },
+              {
+                "from": "g4.out",
+                "to": "g5.in1"
+              },
+              {
+                "from": "g3.out",
+                "to": "g6.in0"
+              },
+              {
+                "from": "g5.out",
+                "to": "g6.in1"
+              },
+              {
+                "from": "g6.out",
+                "to": "outB.in"
+              },
+              {
+                "from": "g4.out",
+                "to": "outC.in"
+              }
+            ]
+          },
+          "check": {
+            "circuit": {
+              "outputs": {
+                "A": "yz",
+                "B": "y'z + yz'",
+                "C": "z'"
+              }
+            }
+          },
+          "rubric": "1 = circuit computes the function with the allowed gates, every input wired; 0 = wrong function or forbidden gates"
+        }
+      ],
+      "answer": "Outputs: 0→1, 1→2, 2→3, 3→4, 4→1, 5→2, 6→3, 7→4, i.e. ABC = 001, 010, 011, 100, 001, 010, 011, 100 — the output depends only on yz. **A = yz**, **B = y'z + yz'** (= y ⊕ z), **C = z'**.",
+      "rubric": [
+        "table 2, expressions 1 each, diagram 2"
+      ]
+    },
+    {
+      "id": "msi-020",
+      "type": "design",
+      "points": 2,
+      "difficulty": 2,
+      "source": "textbook-4.34",
+      "tags": [
+        "mux",
+        "4.34"
+      ],
+      "prompt": "(Mano 4.34a) An 8 × 1 multiplexer has inputs A, B, and C connected to the selection inputs S2, S1, and S0, respectively. The data inputs are I1 = I2 = I7 = 0; I3 = I5 = 1; I0 = I4 = D; and I6 = D′. Determine the Boolean function that the multiplexer implements.",
+      "figures": [
+        {
+          "kind": "circuit",
+          "components": [
+            {
+              "id": "A",
+              "type": "IN",
+              "name": "A"
+            },
+            {
+              "id": "B",
+              "type": "IN",
+              "name": "B"
+            },
+            {
+              "id": "C",
+              "type": "IN",
+              "name": "C"
+            },
+            {
+              "id": "D",
+              "type": "IN",
+              "name": "D"
+            },
+            {
+              "id": "mux",
+              "type": "MUX",
+              "size": 8
+            },
+            {
+              "id": "g1",
+              "type": "NOT"
+            },
+            {
+              "id": "const1",
+              "type": "CONST",
+              "value": 1
+            },
+            {
+              "id": "const0",
+              "type": "CONST",
+              "value": 0
+            },
+            {
+              "id": "outF",
+              "type": "OUT",
+              "name": "F"
+            }
+          ],
+          "wires": [
+            {
+              "from": "A.out",
+              "to": "mux.s2"
+            },
+            {
+              "from": "B.out",
+              "to": "mux.s1"
+            },
+            {
+              "from": "C.out",
+              "to": "mux.s0"
+            },
+            {
+              "from": "D.out",
+              "to": "g1.in"
+            },
+            {
+              "from": "D.out",
+              "to": "mux.i0"
+            },
+            {
+              "from": "const0.out",
+              "to": "mux.i1"
+            },
+            {
+              "from": "const0.out",
+              "to": "mux.i2"
+            },
+            {
+              "from": "const1.out",
+              "to": "mux.i3"
+            },
+            {
+              "from": "D.out",
+              "to": "mux.i4"
+            },
+            {
+              "from": "const1.out",
+              "to": "mux.i5"
+            },
+            {
+              "from": "g1.out",
+              "to": "mux.i6"
+            },
+            {
+              "from": "const0.out",
+              "to": "mux.i7"
+            },
+            {
+              "from": "mux.y",
+              "to": "outF.in"
+            }
+          ],
+          "caption": "8x1 MUX: S2 = A, S1 = B, S0 = C; I1 = I2 = I7 = 0; I3 = I5 = 1; I0 = I4 = D; I6 = D′"
+        }
+      ],
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "F(A, B, C, D) as a sum of minterms",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "F = Σ(1,6,7,9,10,11,12)"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "F = Σ(1,6,7,9,10,11,12)",
+              "Σ(1,6,7,9,10,11,12)",
+              "Σm(1,6,7,9,10,11,12)",
+              "sum(1,6,7,9,10,11,12)",
+              "m(1,6,7,9,10,11,12)",
+              "F=Σm(1,6,7,9,10,11,12)",
+              "F=sum(1,6,7,9,10,11,12)",
+              "F=m(1,6,7,9,10,11,12)",
+              "F(A,B,C,D)=Σ(1,6,7,9,10,11,12)",
+              "F(A,B,C,D)=Σm(1,6,7,9,10,11,12)",
+              "F(A,B,C,D)=sum(1,6,7,9,10,11,12)",
+              "F(A,B,C,D)=m(1,6,7,9,10,11,12)",
+              "A'B'C'D + A'BCD' + A'BCD + AB'C'D + AB'CD' + AB'CD + ABC'D'"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "b",
+          "prompt": "Simplified F =",
+          "points": 1,
+          "answer_kind": "expr",
+          "config": {
+            "vars": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "label": "F ="
+          },
+          "answer": {
+            "text": "B'C'D + A'BC + AB'C + ABC'D'"
+          },
+          "check": {
+            "function": {
+              "vars": [
+                "A",
+                "B",
+                "C",
+                "D"
+              ],
+              "minterms": [
+                1,
+                6,
+                7,
+                9,
+                10,
+                11,
+                12
+              ],
+              "dontcare": []
+            },
+            "form": "sop"
+          },
+          "rubric": "1 = correct simplified expression; 0 = otherwise"
+        }
+      ],
+      "answer": "ABC = 000 (I0 = D) → m1; 011 (I3 = 1) → m6, m7; 100 (I4 = D) → m9; 101 (I5 = 1) → m10, m11; 110 (I6 = D′) → m12; the rest give 0. F = Σ(1,6,7,9,10,11,12) = B'C'D + A'BC + AB'C + ABC'D'.",
+      "rubric": [
+        "1 point each"
+      ]
+    },
+    {
+      "id": "msi-021",
+      "type": "design",
+      "points": 3,
+      "difficulty": 2,
+      "source": "textbook-4.28",
+      "tags": [
+        "decoder",
+        "4.28"
+      ],
+      "prompt": "(Mano 4.28b) Using a 3-to-8 decoder and external OR gates, design the circuit defined by F1 = (y′ + x)z, F2 = y′z′ + x′y + yz′, F3 = (x + y)z.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Decoder (x = MSB) + OR gates",
+          "points": 3,
+          "answer_kind": "circuit",
+          "config": {
+            "inputs": [
+              "x",
+              "y",
+              "z"
+            ],
+            "outputs": [
+              "F1",
+              "F2",
+              "F3"
+            ],
+            "palette": [
+              "DEC",
+              "OR"
+            ]
+          },
+          "answer": {
+            "kind": "circuit",
+            "components": [
+              {
+                "id": "x",
+                "type": "IN",
+                "name": "x"
+              },
+              {
+                "id": "y",
+                "type": "IN",
+                "name": "y"
+              },
+              {
+                "id": "z",
+                "type": "IN",
+                "name": "z"
+              },
+              {
+                "id": "dec",
+                "type": "DEC",
+                "n": 3,
+                "enable": "none"
+              },
+              {
+                "id": "g1",
+                "type": "OR",
+                "n": 3
+              },
+              {
+                "id": "outF1",
+                "type": "OUT",
+                "name": "F1"
+              },
+              {
+                "id": "g2",
+                "type": "OR",
+                "n": 5
+              },
+              {
+                "id": "outF2",
+                "type": "OUT",
+                "name": "F2"
+              },
+              {
+                "id": "g3",
+                "type": "OR",
+                "n": 3
+              },
+              {
+                "id": "outF3",
+                "type": "OUT",
+                "name": "F3"
+              }
+            ],
+            "wires": [
+              {
+                "from": "z.out",
+                "to": "dec.a0"
+              },
+              {
+                "from": "y.out",
+                "to": "dec.a1"
+              },
+              {
+                "from": "x.out",
+                "to": "dec.a2"
+              },
+              {
+                "from": "dec.d1",
+                "to": "g1.in0"
+              },
+              {
+                "from": "dec.d5",
+                "to": "g1.in1"
+              },
+              {
+                "from": "dec.d7",
+                "to": "g1.in2"
+              },
+              {
+                "from": "g1.out",
+                "to": "outF1.in"
+              },
+              {
+                "from": "dec.d0",
+                "to": "g2.in0"
+              },
+              {
+                "from": "dec.d2",
+                "to": "g2.in1"
+              },
+              {
+                "from": "dec.d3",
+                "to": "g2.in2"
+              },
+              {
+                "from": "dec.d4",
+                "to": "g2.in3"
+              },
+              {
+                "from": "dec.d6",
+                "to": "g2.in4"
+              },
+              {
+                "from": "g2.out",
+                "to": "outF2.in"
+              },
+              {
+                "from": "dec.d3",
+                "to": "g3.in0"
+              },
+              {
+                "from": "dec.d5",
+                "to": "g3.in1"
+              },
+              {
+                "from": "dec.d7",
+                "to": "g3.in2"
+              },
+              {
+                "from": "g3.out",
+                "to": "outF3.in"
+              }
+            ]
+          },
+          "check": {
+            "circuit": {
+              "outputs": {
+                "F1": "(y' + x)z",
+                "F2": "y'z' + x'y + yz'",
+                "F3": "(x + y)z"
+              },
+              "allowed": [
+                "DEC",
+                "OR"
+              ],
+              "require": {
+                "DEC": 1
+              }
+            }
+          },
+          "rubric": "1 = circuit computes the function with the allowed gates, every input wired; 0 = wrong function or forbidden gates"
+        }
+      ],
+      "answer": "Minterms: F1 = Σ(1,5,7); F2 = Σ(0,2,3,4,6); F3 = Σ(3,5,7). OR the matching decoder outputs for each function.",
+      "rubric": [
+        "1 per output"
+      ]
+    }
+  ]
+}

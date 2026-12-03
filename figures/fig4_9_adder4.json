@@ -1,0 +1,368 @@
+{
+ "kind": "circuit",
+ "caption": "Mano Fig. 4.9: four-bit adder (ripple carry)",
+ "components": [
+  {
+   "id": "B3",
+   "type": "IN",
+   "name": "B3",
+   "orient": "down",
+   "x": 120,
+   "y": 40
+  },
+  {
+   "id": "A3",
+   "type": "IN",
+   "name": "A3",
+   "orient": "down",
+   "x": 140,
+   "y": 40
+  },
+  {
+   "id": "B2",
+   "type": "IN",
+   "name": "B2",
+   "orient": "down",
+   "x": 280,
+   "y": 40
+  },
+  {
+   "id": "A2",
+   "type": "IN",
+   "name": "A2",
+   "orient": "down",
+   "x": 300,
+   "y": 40
+  },
+  {
+   "id": "B1",
+   "type": "IN",
+   "name": "B1",
+   "orient": "down",
+   "x": 440,
+   "y": 40
+  },
+  {
+   "id": "A1",
+   "type": "IN",
+   "name": "A1",
+   "orient": "down",
+   "x": 460,
+   "y": 40
+  },
+  {
+   "id": "B0",
+   "type": "IN",
+   "name": "B0",
+   "orient": "down",
+   "x": 600,
+   "y": 40
+  },
+  {
+   "id": "A0",
+   "type": "IN",
+   "name": "A0",
+   "orient": "down",
+   "x": 620,
+   "y": 40
+  },
+  {
+   "id": "C0",
+   "type": "IN",
+   "name": "C0",
+   "orient": "down",
+   "x": 690,
+   "y": 40
+  },
+  {
+   "id": "fa0",
+   "type": "FA",
+   "orient": "down",
+   "x": 580,
+   "y": 140
+  },
+  {
+   "id": "o_S0",
+   "type": "OUT",
+   "name": "S0",
+   "orient": "down",
+   "x": 610,
+   "y": 260
+  },
+  {
+   "id": "fa1",
+   "type": "FA",
+   "orient": "down",
+   "x": 420,
+   "y": 140
+  },
+  {
+   "id": "o_S1",
+   "type": "OUT",
+   "name": "S1",
+   "orient": "down",
+   "x": 450,
+   "y": 260
+  },
+  {
+   "id": "fa2",
+   "type": "FA",
+   "orient": "down",
+   "x": 260,
+   "y": 140
+  },
+  {
+   "id": "o_S2",
+   "type": "OUT",
+   "name": "S2",
+   "orient": "down",
+   "x": 290,
+   "y": 260
+  },
+  {
+   "id": "fa3",
+   "type": "FA",
+   "orient": "down",
+   "x": 100,
+   "y": 140
+  },
+  {
+   "id": "o_S3",
+   "type": "OUT",
+   "name": "S3",
+   "orient": "down",
+   "x": 130,
+   "y": 260
+  },
+  {
+   "id": "o_C4",
+   "type": "OUT",
+   "name": "C4",
+   "orient": "down",
+   "x": 40,
+   "y": 260
+  }
+ ],
+ "wires": [
+  {
+   "from": "B0.out",
+   "to": "fa0.b",
+   "points": [
+    [
+     610,
+     110
+    ]
+   ]
+  },
+  {
+   "from": "A0.out",
+   "to": "fa0.a",
+   "points": [
+    [
+     630,
+     110
+    ]
+   ]
+  },
+  {
+   "from": "fa0.s",
+   "to": "o_S0.in",
+   "points": [
+    [
+     620,
+     240
+    ]
+   ]
+  },
+  {
+   "from": "C0.out",
+   "to": "fa0.cin",
+   "points": [
+    [
+     700,
+     180
+    ]
+   ]
+  },
+  {
+   "from": "B1.out",
+   "to": "fa1.b",
+   "points": [
+    [
+     450,
+     110
+    ]
+   ]
+  },
+  {
+   "from": "A1.out",
+   "to": "fa1.a",
+   "points": [
+    [
+     470,
+     110
+    ]
+   ]
+  },
+  {
+   "from": "fa1.s",
+   "to": "o_S1.in",
+   "points": [
+    [
+     460,
+     240
+    ]
+   ]
+  },
+  {
+   "from": "fa0.cout",
+   "to": "fa1.cin",
+   "points": [
+    [
+     520,
+     180
+    ]
+   ]
+  },
+  {
+   "from": "B2.out",
+   "to": "fa2.b",
+   "points": [
+    [
+     290,
+     110
+    ]
+   ]
+  },
+  {
+   "from": "A2.out",
+   "to": "fa2.a",
+   "points": [
+    [
+     310,
+     110
+    ]
+   ]
+  },
+  {
+   "from": "fa2.s",
+   "to": "o_S2.in",
+   "points": [
+    [
+     300,
+     240
+    ]
+   ]
+  },
+  {
+   "from": "fa1.cout",
+   "to": "fa2.cin",
+   "points": [
+    [
+     360,
+     180
+    ]
+   ]
+  },
+  {
+   "from": "B3.out",
+   "to": "fa3.b",
+   "points": [
+    [
+     130,
+     110
+    ]
+   ]
+  },
+  {
+   "from": "A3.out",
+   "to": "fa3.a",
+   "points": [
+    [
+     150,
+     110
+    ]
+   ]
+  },
+  {
+   "from": "fa3.s",
+   "to": "o_S3.in",
+   "points": [
+    [
+     140,
+     240
+    ]
+   ]
+  },
+  {
+   "from": "fa2.cout",
+   "to": "fa3.cin",
+   "points": [
+    [
+     200,
+     180
+    ]
+   ]
+  },
+  {
+   "from": "fa3.cout",
+   "to": "o_C4.in",
+   "points": [
+    [
+     50,
+     180
+    ]
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "text": "C1",
+   "x": 516,
+   "y": 172
+  },
+  {
+   "text": "C2",
+   "x": 356,
+   "y": 172
+  },
+  {
+   "text": "C3",
+   "x": 196,
+   "y": 172
+  }
+ ],
+ "meta": {
+  "source": "Mano 5e Fig. 4.9 (p.137); final-f25 Part III Q1",
+  "answer": {
+   "final-f25 Part III Q1": {
+    "sum": "1101 + 1011 = 11000",
+    "A": {
+     "A0": "1",
+     "A1": "0",
+     "A2": "1",
+     "A3": "1"
+    },
+    "B": {
+     "B0": "1",
+     "B1": "1",
+     "B2": "0",
+     "B3": "1"
+    },
+    "C": {
+     "C0": "0",
+     "C1": "1",
+     "C2": "1",
+     "C3": "1",
+     "C4": "1"
+    },
+    "S": {
+     "S0": "0",
+     "S1": "0",
+     "S2": "0",
+     "S3": "1"
+    }
+   }
+  }
+ }
+}

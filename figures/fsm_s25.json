@@ -1,0 +1,32 @@
+{
+ "kind": "statediagram",
+ "caption": "Final s25 extra credit: state diagram (= Mano Fig. 5.16, the circuit of Fig. 5.15)",
+ "states": [
+  {"id": "00", "x": 100, "y": 80},
+  {"id": "10", "x": 340, "y": 80},
+  {"id": "01", "x": 100, "y": 320},
+  {"id": "11", "x": 340, "y": 320}
+ ],
+ "transitions": [
+  {"from": "00", "to": "00", "label": "0/0"},
+  {"from": "00", "to": "01", "label": "1/0"},
+  {"from": "01", "to": "00", "label": "0/1"},
+  {"from": "01", "to": "11", "label": "1/0"},
+  {"from": "11", "to": "00", "label": "0/1"},
+  {"from": "11", "to": "10", "label": "1/0"},
+  {"from": "10", "to": "10", "label": "1/0"},
+  {"from": "10", "to": "00", "label": "0/1"}
+ ],
+ "initial": "00",
+ "meta": {
+  "source": "final-s25 Extra Credit Q2 (CSCI160_FinalExam page 13); identical to Mano 5e Fig. 5.16 (p.208), state table Table 5.3",
+  "model": "mealy",
+  "equations": {"A(t+1)": "Ax + Bx", "B(t+1)": "A'x", "y": "(A + B)x'"},
+  "answer": {
+   "input": "010110111011110",
+   "start": "00",
+   "states": ["00", "00", "01", "00", "01", "11", "00", "01", "11", "10", "00", "01", "11", "10", "10", "00"],
+   "outputs": "001001000100001"
+  }
+ }
+}

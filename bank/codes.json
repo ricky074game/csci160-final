@@ -1,0 +1,3532 @@
+{
+  "topic": "codes",
+  "title": "Binary codes: BCD, excess-3, Gray, ASCII, parity, registers (Mano 1.7–1.9)",
+  "questions": [
+    {
+      "id": "codes-001",
+      "type": "codes",
+      "points": 5,
+      "difficulty": 1,
+      "source": "quiz2",
+      "tags": [
+        "register",
+        "bcd",
+        "signed-decode",
+        "encode-negative"
+      ],
+      "prompt": "For each question below, write your answer in the box.\n\nThe state of an 8-bit register is **10100001**. What is its content if it represents…",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "1. Two decimal digits in BCD?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "Invalid"
+          },
+          "rubric": "1 = says the pattern is not valid BCD (1010 is not a decimal digit: BCD digits stop at 1001); 0 = a number",
+          "check": {
+            "text_any": [
+              "Invalid",
+              "not valid",
+              "Invalid BCD",
+              "not a valid BCD number",
+              "none",
+              "N/A",
+              "invalid (not BCD)"
+            ],
+            "normalize": "case"
+          }
+        },
+        {
+          "id": "b",
+          "prompt": "2. An unsigned binary number?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "161"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "161"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "c",
+          "prompt": "3. A signed-2’s-complement binary number?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "−95"
+          },
+          "rubric": "1 = correct value with sign",
+          "check": {
+            "text_any": [
+              "−95"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "d",
+          "prompt": "4. A signed-magnitude binary number?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "−33"
+          },
+          "rubric": "1 = correct value with sign",
+          "check": {
+            "text_any": [
+              "−33"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "e",
+          "prompt": "5. Suppose an 8-bit register is being used to represent a signed 2’s complement binary number. Fill in the register below such that the contents equal −(62)₁₀.",
+          "points": 1,
+          "answer_kind": "bits",
+          "config": {
+            "registers": [
+              {
+                "label": "−62",
+                "width": 8
+              }
+            ],
+            "labels": true
+          },
+          "answer": {
+            "registers": [
+              "11000010"
+            ]
+          },
+          "check": {
+            "registers": [
+              "11000010"
+            ]
+          },
+          "rubric": "1 = all 8 bits correct; 0 = otherwise"
+        }
+      ],
+      "answer": "1. BCD: 1010 | 0001 → **invalid** (a 4-bit group above 1001 is not a BCD digit).\n\n2. Unsigned: 161.\n\n3. 2’s complement: MSB 1 → negative; 2’s complement of 10100001 is 01011111 = 95 → **−95**.\n\n4. Signed-magnitude: sign bit 1, magnitude 0100001 = 33 → **−33**.\n\n5. −62: +62 = 00111110 (pad to 8 bits first) → flip 11000001 → +1 → **11000010**.",
+      "rubric": [
+        "1 point per box (5 total)",
+        "signed answers need the sign",
+        "register: all 8 bits, 2’s complement (not signed-magnitude)"
+      ]
+    },
+    {
+      "id": "codes-002",
+      "type": "codes",
+      "points": 5,
+      "difficulty": 1,
+      "source": "quiz2",
+      "tags": [
+        "register",
+        "bcd",
+        "signed-decode",
+        "encode-negative"
+      ],
+      "prompt": "For each question below, write your answer in the box.\n\nThe state of an 8-bit register is **11000011**. What is its content if it represents…",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "1. Two decimal digits in BCD?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "Invalid"
+          },
+          "rubric": "1 = says the pattern is not valid BCD (1100 is not a decimal digit: BCD digits stop at 1001); 0 = a number",
+          "check": {
+            "text_any": [
+              "Invalid",
+              "not valid",
+              "Invalid BCD",
+              "not a valid BCD number",
+              "none",
+              "N/A",
+              "invalid (not BCD)"
+            ],
+            "normalize": "case"
+          }
+        },
+        {
+          "id": "b",
+          "prompt": "2. An unsigned binary number?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "195"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "195"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "c",
+          "prompt": "3. A signed-2’s-complement binary number?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "−61"
+          },
+          "rubric": "1 = correct value with sign",
+          "check": {
+            "text_any": [
+              "−61"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "d",
+          "prompt": "4. A signed-magnitude binary number?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "−67"
+          },
+          "rubric": "1 = correct value with sign",
+          "check": {
+            "text_any": [
+              "−67"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "e",
+          "prompt": "5. Suppose an 8-bit register is being used to represent a signed 2’s complement binary number. Fill in the register below such that the contents equal −(58)₁₀.",
+          "points": 1,
+          "answer_kind": "bits",
+          "config": {
+            "registers": [
+              {
+                "label": "−58",
+                "width": 8
+              }
+            ],
+            "labels": true
+          },
+          "answer": {
+            "registers": [
+              "11000110"
+            ]
+          },
+          "check": {
+            "registers": [
+              "11000110"
+            ]
+          },
+          "rubric": "1 = all 8 bits correct; 0 = otherwise"
+        }
+      ],
+      "answer": "1. BCD: 1100 | 0011 → **invalid** (a 4-bit group above 1001 is not a BCD digit).\n\n2. Unsigned: 195.\n\n3. 2’s complement: MSB 1 → negative; 2’s complement of 11000011 is 00111101 = 61 → **−61**.\n\n4. Signed-magnitude: sign bit 1, magnitude 1000011 = 67 → **−67**.\n\n5. −58: +58 = 00111010 (pad to 8 bits first) → flip 11000101 → +1 → **11000110**.",
+      "rubric": [
+        "1 point per box (5 total)",
+        "signed answers need the sign",
+        "register: all 8 bits, 2’s complement (not signed-magnitude)"
+      ]
+    },
+    {
+      "id": "codes-003",
+      "type": "codes",
+      "points": 5,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "register",
+        "bcd",
+        "signed-decode",
+        "encode-negative"
+      ],
+      "prompt": "For each question below, write your answer in the box.\n\nThe state of an 8-bit register is **10010110**. What is its content if it represents…",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "1. Two decimal digits in BCD?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "96"
+          },
+          "rubric": "1 = correct digits (each 4-bit group is one digit)",
+          "check": {
+            "text_any": [
+              "96"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "b",
+          "prompt": "2. An unsigned binary number?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "150"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "150"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "c",
+          "prompt": "3. A signed-2’s-complement binary number?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "−106"
+          },
+          "rubric": "1 = correct value with sign",
+          "check": {
+            "text_any": [
+              "−106"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "d",
+          "prompt": "4. A signed-magnitude binary number?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "−22"
+          },
+          "rubric": "1 = correct value with sign",
+          "check": {
+            "text_any": [
+              "−22"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "e",
+          "prompt": "5. Suppose an 8-bit register is being used to represent a signed 2’s complement binary number. Fill in the register below such that the contents equal −(73)₁₀.",
+          "points": 1,
+          "answer_kind": "bits",
+          "config": {
+            "registers": [
+              {
+                "label": "−73",
+                "width": 8
+              }
+            ],
+            "labels": true
+          },
+          "answer": {
+            "registers": [
+              "10110111"
+            ]
+          },
+          "check": {
+            "registers": [
+              "10110111"
+            ]
+          },
+          "rubric": "1 = all 8 bits correct; 0 = otherwise"
+        }
+      ],
+      "answer": "1. BCD: 1001 | 0110 → 96.\n\n2. Unsigned: 150.\n\n3. 2’s complement: MSB 1 → negative; 2’s complement of 10010110 is 01101010 = 106 → **−106**.\n\n4. Signed-magnitude: sign bit 1, magnitude 0010110 = 22 → **−22**.\n\n5. −73: +73 = 01001001 (pad to 8 bits first) → flip 10110110 → +1 → **10110111**.",
+      "rubric": [
+        "1 point per box (5 total)",
+        "signed answers need the sign",
+        "register: all 8 bits, 2’s complement (not signed-magnitude)"
+      ]
+    },
+    {
+      "id": "codes-004",
+      "type": "codes",
+      "points": 5,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "register",
+        "bcd",
+        "signed-decode",
+        "encode-negative"
+      ],
+      "prompt": "For each question below, write your answer in the box.\n\nThe state of an 8-bit register is **01110011**. What is its content if it represents…",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "1. Two decimal digits in BCD?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "73"
+          },
+          "rubric": "1 = correct digits (each 4-bit group is one digit)",
+          "check": {
+            "text_any": [
+              "73"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "b",
+          "prompt": "2. An unsigned binary number?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "115"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "115"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "c",
+          "prompt": "3. A signed-2’s-complement binary number?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "+115"
+          },
+          "rubric": "1 = correct value with sign",
+          "check": {
+            "text_any": [
+              "+115",
+              "115"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "d",
+          "prompt": "4. A signed-magnitude binary number?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "+115"
+          },
+          "rubric": "1 = correct value with sign",
+          "check": {
+            "text_any": [
+              "+115",
+              "115"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "e",
+          "prompt": "5. Suppose an 8-bit register is being used to represent a signed 2’s complement binary number. Fill in the register below such that the contents equal −(90)₁₀.",
+          "points": 1,
+          "answer_kind": "bits",
+          "config": {
+            "registers": [
+              {
+                "label": "−90",
+                "width": 8
+              }
+            ],
+            "labels": true
+          },
+          "answer": {
+            "registers": [
+              "10100110"
+            ]
+          },
+          "check": {
+            "registers": [
+              "10100110"
+            ]
+          },
+          "rubric": "1 = all 8 bits correct; 0 = otherwise"
+        }
+      ],
+      "answer": "1. BCD: 0111 | 0011 → 73.\n\n2. Unsigned: 115.\n\n3. 2’s complement: MSB 0 → positive, **+115**.\n\n4. Signed-magnitude: sign bit 0 → **+115**.\n\n5. −90: +90 = 01011010 (pad to 8 bits first) → flip 10100101 → +1 → **10100110**.",
+      "rubric": [
+        "1 point per box (5 total)",
+        "signed answers need the sign",
+        "register: all 8 bits, 2’s complement (not signed-magnitude)"
+      ]
+    },
+    {
+      "id": "codes-005",
+      "type": "codes",
+      "points": 5,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "register",
+        "bcd",
+        "signed-decode",
+        "encode-negative"
+      ],
+      "prompt": "For each question below, write your answer in the box.\n\nThe state of an 8-bit register is **10001001**. What is its content if it represents…",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "1. Two decimal digits in BCD?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "89"
+          },
+          "rubric": "1 = correct digits (each 4-bit group is one digit)",
+          "check": {
+            "text_any": [
+              "89"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "b",
+          "prompt": "2. An unsigned binary number?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "137"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "137"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "c",
+          "prompt": "3. A signed-2’s-complement binary number?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "−119"
+          },
+          "rubric": "1 = correct value with sign",
+          "check": {
+            "text_any": [
+              "−119"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "d",
+          "prompt": "4. A signed-magnitude binary number?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "−9"
+          },
+          "rubric": "1 = correct value with sign",
+          "check": {
+            "text_any": [
+              "−9"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "e",
+          "prompt": "5. Suppose an 8-bit register is being used to represent a signed 2’s complement binary number. Fill in the register below such that the contents equal −(25)₁₀.",
+          "points": 1,
+          "answer_kind": "bits",
+          "config": {
+            "registers": [
+              {
+                "label": "−25",
+                "width": 8
+              }
+            ],
+            "labels": true
+          },
+          "answer": {
+            "registers": [
+              "11100111"
+            ]
+          },
+          "check": {
+            "registers": [
+              "11100111"
+            ]
+          },
+          "rubric": "1 = all 8 bits correct; 0 = otherwise"
+        }
+      ],
+      "answer": "1. BCD: 1000 | 1001 → 89.\n\n2. Unsigned: 137.\n\n3. 2’s complement: MSB 1 → negative; 2’s complement of 10001001 is 01110111 = 119 → **−119**.\n\n4. Signed-magnitude: sign bit 1, magnitude 0001001 = 9 → **−9**.\n\n5. −25: +25 = 00011001 (pad to 8 bits first) → flip 11100110 → +1 → **11100111**.",
+      "rubric": [
+        "1 point per box (5 total)",
+        "signed answers need the sign",
+        "register: all 8 bits, 2’s complement (not signed-magnitude)"
+      ]
+    },
+    {
+      "id": "codes-006",
+      "type": "codes",
+      "points": 5,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "register",
+        "bcd",
+        "signed-decode",
+        "encode-negative"
+      ],
+      "prompt": "For each question below, write your answer in the box.\n\nThe state of an 8-bit register is **11111000**. What is its content if it represents…",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "1. Two decimal digits in BCD?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "Invalid"
+          },
+          "rubric": "1 = says the pattern is not valid BCD (1111 is not a decimal digit: BCD digits stop at 1001); 0 = a number",
+          "check": {
+            "text_any": [
+              "Invalid",
+              "not valid",
+              "Invalid BCD",
+              "not a valid BCD number",
+              "none",
+              "N/A",
+              "invalid (not BCD)"
+            ],
+            "normalize": "case"
+          }
+        },
+        {
+          "id": "b",
+          "prompt": "2. An unsigned binary number?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "248"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "248"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "c",
+          "prompt": "3. A signed-2’s-complement binary number?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "−8"
+          },
+          "rubric": "1 = correct value with sign",
+          "check": {
+            "text_any": [
+              "−8"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "d",
+          "prompt": "4. A signed-magnitude binary number?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "−120"
+          },
+          "rubric": "1 = correct value with sign",
+          "check": {
+            "text_any": [
+              "−120"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "e",
+          "prompt": "5. Suppose an 8-bit register is being used to represent a signed 2’s complement binary number. Fill in the register below such that the contents equal −(110)₁₀.",
+          "points": 1,
+          "answer_kind": "bits",
+          "config": {
+            "registers": [
+              {
+                "label": "−110",
+                "width": 8
+              }
+            ],
+            "labels": true
+          },
+          "answer": {
+            "registers": [
+              "10010010"
+            ]
+          },
+          "check": {
+            "registers": [
+              "10010010"
+            ]
+          },
+          "rubric": "1 = all 8 bits correct; 0 = otherwise"
+        }
+      ],
+      "answer": "1. BCD: 1111 | 1000 → **invalid** (a 4-bit group above 1001 is not a BCD digit).\n\n2. Unsigned: 248.\n\n3. 2’s complement: MSB 1 → negative; 2’s complement of 11111000 is 00001000 = 8 → **−8**.\n\n4. Signed-magnitude: sign bit 1, magnitude 1111000 = 120 → **−120**.\n\n5. −110: +110 = 01101110 (pad to 8 bits first) → flip 10010001 → +1 → **10010010**.",
+      "rubric": [
+        "1 point per box (5 total)",
+        "signed answers need the sign",
+        "register: all 8 bits, 2’s complement (not signed-magnitude)"
+      ]
+    },
+    {
+      "id": "codes-007",
+      "type": "codes",
+      "points": 5,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "register",
+        "bcd",
+        "signed-decode",
+        "encode-negative"
+      ],
+      "prompt": "For each question below, write your answer in the box.\n\nThe state of an 8-bit register is **00100101**. What is its content if it represents…",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "1. Two decimal digits in BCD?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "25"
+          },
+          "rubric": "1 = correct digits (each 4-bit group is one digit)",
+          "check": {
+            "text_any": [
+              "25"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "b",
+          "prompt": "2. An unsigned binary number?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "37"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "37"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "c",
+          "prompt": "3. A signed-2’s-complement binary number?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "+37"
+          },
+          "rubric": "1 = correct value with sign",
+          "check": {
+            "text_any": [
+              "+37",
+              "37"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "d",
+          "prompt": "4. A signed-magnitude binary number?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "+37"
+          },
+          "rubric": "1 = correct value with sign",
+          "check": {
+            "text_any": [
+              "+37",
+              "37"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "e",
+          "prompt": "5. Suppose an 8-bit register is being used to represent a signed 2’s complement binary number. Fill in the register below such that the contents equal −(3)₁₀.",
+          "points": 1,
+          "answer_kind": "bits",
+          "config": {
+            "registers": [
+              {
+                "label": "−3",
+                "width": 8
+              }
+            ],
+            "labels": true
+          },
+          "answer": {
+            "registers": [
+              "11111101"
+            ]
+          },
+          "check": {
+            "registers": [
+              "11111101"
+            ]
+          },
+          "rubric": "1 = all 8 bits correct; 0 = otherwise"
+        }
+      ],
+      "answer": "1. BCD: 0010 | 0101 → 25.\n\n2. Unsigned: 37.\n\n3. 2’s complement: MSB 0 → positive, **+37**.\n\n4. Signed-magnitude: sign bit 0 → **+37**.\n\n5. −3: +3 = 00000011 (pad to 8 bits first) → flip 11111100 → +1 → **11111101**.",
+      "rubric": [
+        "1 point per box (5 total)",
+        "signed answers need the sign",
+        "register: all 8 bits, 2’s complement (not signed-magnitude)"
+      ]
+    },
+    {
+      "id": "codes-008",
+      "type": "codes",
+      "points": 5,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "register",
+        "bcd",
+        "signed-decode",
+        "encode-negative"
+      ],
+      "prompt": "For each question below, write your answer in the box.\n\nThe state of an 8-bit register is **10011001**. What is its content if it represents…",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "1. Two decimal digits in BCD?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "99"
+          },
+          "rubric": "1 = correct digits (each 4-bit group is one digit)",
+          "check": {
+            "text_any": [
+              "99"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "b",
+          "prompt": "2. An unsigned binary number?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "153"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "153"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "c",
+          "prompt": "3. A signed-2’s-complement binary number?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "−103"
+          },
+          "rubric": "1 = correct value with sign",
+          "check": {
+            "text_any": [
+              "−103"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "d",
+          "prompt": "4. A signed-magnitude binary number?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "−25"
+          },
+          "rubric": "1 = correct value with sign",
+          "check": {
+            "text_any": [
+              "−25"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "e",
+          "prompt": "5. Suppose an 8-bit register is being used to represent a signed 2’s complement binary number. Fill in the register below such that the contents equal −(64)₁₀.",
+          "points": 1,
+          "answer_kind": "bits",
+          "config": {
+            "registers": [
+              {
+                "label": "−64",
+                "width": 8
+              }
+            ],
+            "labels": true
+          },
+          "answer": {
+            "registers": [
+              "11000000"
+            ]
+          },
+          "check": {
+            "registers": [
+              "11000000"
+            ]
+          },
+          "rubric": "1 = all 8 bits correct; 0 = otherwise"
+        }
+      ],
+      "answer": "1. BCD: 1001 | 1001 → 99.\n\n2. Unsigned: 153.\n\n3. 2’s complement: MSB 1 → negative; 2’s complement of 10011001 is 01100111 = 103 → **−103**.\n\n4. Signed-magnitude: sign bit 1, magnitude 0011001 = 25 → **−25**.\n\n5. −64: +64 = 01000000 (pad to 8 bits first) → flip 10111111 → +1 → **11000000**.",
+      "rubric": [
+        "1 point per box (5 total)",
+        "signed answers need the sign",
+        "register: all 8 bits, 2’s complement (not signed-magnitude)"
+      ]
+    },
+    {
+      "id": "codes-009",
+      "type": "codes",
+      "points": 5,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "register",
+        "bcd",
+        "signed-decode",
+        "encode-negative"
+      ],
+      "prompt": "For each question below, write your answer in the box.\n\nThe state of an 8-bit register is **01011000**. What is its content if it represents…",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "1. Two decimal digits in BCD?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "58"
+          },
+          "rubric": "1 = correct digits (each 4-bit group is one digit)",
+          "check": {
+            "text_any": [
+              "58"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "b",
+          "prompt": "2. An unsigned binary number?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "88"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "88"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "c",
+          "prompt": "3. A signed-2’s-complement binary number?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "+88"
+          },
+          "rubric": "1 = correct value with sign",
+          "check": {
+            "text_any": [
+              "+88",
+              "88"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "d",
+          "prompt": "4. A signed-magnitude binary number?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "+88"
+          },
+          "rubric": "1 = correct value with sign",
+          "check": {
+            "text_any": [
+              "+88",
+              "88"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "e",
+          "prompt": "5. Suppose an 8-bit register is being used to represent a signed 2’s complement binary number. Fill in the register below such that the contents equal −(99)₁₀.",
+          "points": 1,
+          "answer_kind": "bits",
+          "config": {
+            "registers": [
+              {
+                "label": "−99",
+                "width": 8
+              }
+            ],
+            "labels": true
+          },
+          "answer": {
+            "registers": [
+              "10011101"
+            ]
+          },
+          "check": {
+            "registers": [
+              "10011101"
+            ]
+          },
+          "rubric": "1 = all 8 bits correct; 0 = otherwise"
+        }
+      ],
+      "answer": "1. BCD: 0101 | 1000 → 58.\n\n2. Unsigned: 88.\n\n3. 2’s complement: MSB 0 → positive, **+88**.\n\n4. Signed-magnitude: sign bit 0 → **+88**.\n\n5. −99: +99 = 01100011 (pad to 8 bits first) → flip 10011100 → +1 → **10011101**.",
+      "rubric": [
+        "1 point per box (5 total)",
+        "signed answers need the sign",
+        "register: all 8 bits, 2’s complement (not signed-magnitude)"
+      ]
+    },
+    {
+      "id": "codes-010",
+      "type": "codes",
+      "points": 5,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "register",
+        "bcd",
+        "signed-decode",
+        "encode-negative"
+      ],
+      "prompt": "For each question below, write your answer in the box.\n\nThe state of an 8-bit register is **11000000**. What is its content if it represents…",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "1. Two decimal digits in BCD?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "Invalid"
+          },
+          "rubric": "1 = says the pattern is not valid BCD (1100 is not a decimal digit: BCD digits stop at 1001); 0 = a number",
+          "check": {
+            "text_any": [
+              "Invalid",
+              "not valid",
+              "Invalid BCD",
+              "not a valid BCD number",
+              "none",
+              "N/A",
+              "invalid (not BCD)"
+            ],
+            "normalize": "case"
+          }
+        },
+        {
+          "id": "b",
+          "prompt": "2. An unsigned binary number?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "192"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "192"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "c",
+          "prompt": "3. A signed-2’s-complement binary number?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "−64"
+          },
+          "rubric": "1 = correct value with sign",
+          "check": {
+            "text_any": [
+              "−64"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "d",
+          "prompt": "4. A signed-magnitude binary number?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "−64"
+          },
+          "rubric": "1 = correct value with sign",
+          "check": {
+            "text_any": [
+              "−64"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "e",
+          "prompt": "5. Suppose an 8-bit register is being used to represent a signed 2’s complement binary number. Fill in the register below such that the contents equal −(51)₁₀.",
+          "points": 1,
+          "answer_kind": "bits",
+          "config": {
+            "registers": [
+              {
+                "label": "−51",
+                "width": 8
+              }
+            ],
+            "labels": true
+          },
+          "answer": {
+            "registers": [
+              "11001101"
+            ]
+          },
+          "check": {
+            "registers": [
+              "11001101"
+            ]
+          },
+          "rubric": "1 = all 8 bits correct; 0 = otherwise"
+        }
+      ],
+      "answer": "1. BCD: 1100 | 0000 → **invalid** (a 4-bit group above 1001 is not a BCD digit).\n\n2. Unsigned: 192.\n\n3. 2’s complement: MSB 1 → negative; 2’s complement of 11000000 is 01000000 = 64 → **−64**.\n\n4. Signed-magnitude: sign bit 1, magnitude 1000000 = 64 → **−64**.\n\n5. −51: +51 = 00110011 (pad to 8 bits first) → flip 11001100 → +1 → **11001101**.",
+      "rubric": [
+        "1 point per box (5 total)",
+        "signed answers need the sign",
+        "register: all 8 bits, 2’s complement (not signed-magnitude)"
+      ]
+    },
+    {
+      "id": "codes-011",
+      "type": "codes",
+      "points": 5,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "register",
+        "bcd",
+        "signed-decode",
+        "encode-negative"
+      ],
+      "prompt": "For each question below, write your answer in the box.\n\nThe state of an 8-bit register is **10000101**. What is its content if it represents…",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "1. Two decimal digits in BCD?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "85"
+          },
+          "rubric": "1 = correct digits (each 4-bit group is one digit)",
+          "check": {
+            "text_any": [
+              "85"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "b",
+          "prompt": "2. An unsigned binary number?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "133"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "133"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "c",
+          "prompt": "3. A signed-2’s-complement binary number?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "−123"
+          },
+          "rubric": "1 = correct value with sign",
+          "check": {
+            "text_any": [
+              "−123"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "d",
+          "prompt": "4. A signed-magnitude binary number?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "−5"
+          },
+          "rubric": "1 = correct value with sign",
+          "check": {
+            "text_any": [
+              "−5"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "e",
+          "prompt": "5. Suppose an 8-bit register is being used to represent a signed 2’s complement binary number. Fill in the register below such that the contents equal −(120)₁₀.",
+          "points": 1,
+          "answer_kind": "bits",
+          "config": {
+            "registers": [
+              {
+                "label": "−120",
+                "width": 8
+              }
+            ],
+            "labels": true
+          },
+          "answer": {
+            "registers": [
+              "10001000"
+            ]
+          },
+          "check": {
+            "registers": [
+              "10001000"
+            ]
+          },
+          "rubric": "1 = all 8 bits correct; 0 = otherwise"
+        }
+      ],
+      "answer": "1. BCD: 1000 | 0101 → 85.\n\n2. Unsigned: 133.\n\n3. 2’s complement: MSB 1 → negative; 2’s complement of 10000101 is 01111011 = 123 → **−123**.\n\n4. Signed-magnitude: sign bit 1, magnitude 0000101 = 5 → **−5**.\n\n5. −120: +120 = 01111000 (pad to 8 bits first) → flip 10000111 → +1 → **10001000**.",
+      "rubric": [
+        "1 point per box (5 total)",
+        "signed answers need the sign",
+        "register: all 8 bits, 2’s complement (not signed-magnitude)"
+      ]
+    },
+    {
+      "id": "codes-012",
+      "type": "codes",
+      "points": 5,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "register",
+        "bcd",
+        "signed-decode",
+        "encode-negative"
+      ],
+      "prompt": "For each question below, write your answer in the box.\n\nThe state of an 8-bit register is **01101001**. What is its content if it represents…",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "1. Two decimal digits in BCD?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "69"
+          },
+          "rubric": "1 = correct digits (each 4-bit group is one digit)",
+          "check": {
+            "text_any": [
+              "69"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "b",
+          "prompt": "2. An unsigned binary number?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "105"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "105"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "c",
+          "prompt": "3. A signed-2’s-complement binary number?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "+105"
+          },
+          "rubric": "1 = correct value with sign",
+          "check": {
+            "text_any": [
+              "+105",
+              "105"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "d",
+          "prompt": "4. A signed-magnitude binary number?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "+105"
+          },
+          "rubric": "1 = correct value with sign",
+          "check": {
+            "text_any": [
+              "+105",
+              "105"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "e",
+          "prompt": "5. Suppose an 8-bit register is being used to represent a signed 2’s complement binary number. Fill in the register below such that the contents equal −(8)₁₀.",
+          "points": 1,
+          "answer_kind": "bits",
+          "config": {
+            "registers": [
+              {
+                "label": "−8",
+                "width": 8
+              }
+            ],
+            "labels": true
+          },
+          "answer": {
+            "registers": [
+              "11111000"
+            ]
+          },
+          "check": {
+            "registers": [
+              "11111000"
+            ]
+          },
+          "rubric": "1 = all 8 bits correct; 0 = otherwise"
+        }
+      ],
+      "answer": "1. BCD: 0110 | 1001 → 69.\n\n2. Unsigned: 105.\n\n3. 2’s complement: MSB 0 → positive, **+105**.\n\n4. Signed-magnitude: sign bit 0 → **+105**.\n\n5. −8: +8 = 00001000 (pad to 8 bits first) → flip 11110111 → +1 → **11111000**.",
+      "rubric": [
+        "1 point per box (5 total)",
+        "signed answers need the sign",
+        "register: all 8 bits, 2’s complement (not signed-magnitude)"
+      ]
+    },
+    {
+      "id": "codes-013",
+      "type": "codes",
+      "points": 2,
+      "difficulty": 1,
+      "source": "quiz3",
+      "tags": [
+        "ascii",
+        "parity",
+        "register"
+      ],
+      "prompt": "Suppose we want to use four 8-bit registers to store the string: **BITS**\n\nWrite the string using an 8-bit ASCII code with the MSB as the parity bit.\n\n**B=66; I=73; T=84; S=83;**",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "1. Using even parity:",
+          "points": 1,
+          "answer_kind": "bits",
+          "config": {
+            "registers": [
+              {
+                "label": "B",
+                "width": 8
+              },
+              {
+                "label": "I",
+                "width": 8
+              },
+              {
+                "label": "T",
+                "width": 8
+              },
+              {
+                "label": "S",
+                "width": 8
+              }
+            ],
+            "labels": true
+          },
+          "answer": {
+            "registers": [
+              "01000010",
+              "11001001",
+              "11010100",
+              "01010011"
+            ]
+          },
+          "check": {
+            "registers": [
+              "01000010",
+              "11001001",
+              "11010100",
+              "01010011"
+            ]
+          },
+          "rubric": "1 = all four registers correct (7-bit code + correct parity bit in the MSB); 0 = otherwise"
+        },
+        {
+          "id": "b",
+          "prompt": "2. Using odd parity:",
+          "points": 1,
+          "answer_kind": "bits",
+          "config": {
+            "registers": [
+              {
+                "label": "B",
+                "width": 8
+              },
+              {
+                "label": "I",
+                "width": 8
+              },
+              {
+                "label": "T",
+                "width": 8
+              },
+              {
+                "label": "S",
+                "width": 8
+              }
+            ],
+            "labels": true
+          },
+          "answer": {
+            "registers": [
+              "11000010",
+              "01001001",
+              "01010100",
+              "11010011"
+            ]
+          },
+          "check": {
+            "registers": [
+              "11000010",
+              "01001001",
+              "01010100",
+              "11010011"
+            ]
+          },
+          "rubric": "1 = all four registers correct; 0 = otherwise"
+        }
+      ],
+      "answer": "Convert each decimal code to 7 bits, count the 1s, and put the parity bit in front (even parity: make the total number of 1s even; odd: make it odd).\n\n- B = 66 = 1000010 has 2 ones → even parity bit 0 → **01000010**; odd parity bit 1 → **11000010**\n- I = 73 = 1001001 has 3 ones → even parity bit 1 → **11001001**; odd parity bit 0 → **01001001**\n- T = 84 = 1010100 has 3 ones → even parity bit 1 → **11010100**; odd parity bit 0 → **01010100**\n- S = 83 = 1010011 has 4 ones → even parity bit 0 → **01010011**; odd parity bit 1 → **11010011**",
+      "rubric": [
+        "1 point per row of four registers",
+        "parity bit goes in the MSB (leftmost); the other 7 bits are the ASCII code"
+      ]
+    },
+    {
+      "id": "codes-014",
+      "type": "codes",
+      "points": 2,
+      "difficulty": 1,
+      "source": "quiz3",
+      "tags": [
+        "ascii",
+        "parity",
+        "register"
+      ],
+      "prompt": "Suppose we want to use four 8-bit registers to store the string: **BYTE**\n\nWrite the string using an 8-bit ASCII code with the MSB as the parity bit.\n\n**B=66; Y=89; T=84; E=69;**",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "1. Using even parity:",
+          "points": 1,
+          "answer_kind": "bits",
+          "config": {
+            "registers": [
+              {
+                "label": "B",
+                "width": 8
+              },
+              {
+                "label": "Y",
+                "width": 8
+              },
+              {
+                "label": "T",
+                "width": 8
+              },
+              {
+                "label": "E",
+                "width": 8
+              }
+            ],
+            "labels": true
+          },
+          "answer": {
+            "registers": [
+              "01000010",
+              "01011001",
+              "11010100",
+              "11000101"
+            ]
+          },
+          "check": {
+            "registers": [
+              "01000010",
+              "01011001",
+              "11010100",
+              "11000101"
+            ]
+          },
+          "rubric": "1 = all four registers correct (7-bit code + correct parity bit in the MSB); 0 = otherwise"
+        },
+        {
+          "id": "b",
+          "prompt": "2. Using odd parity:",
+          "points": 1,
+          "answer_kind": "bits",
+          "config": {
+            "registers": [
+              {
+                "label": "B",
+                "width": 8
+              },
+              {
+                "label": "Y",
+                "width": 8
+              },
+              {
+                "label": "T",
+                "width": 8
+              },
+              {
+                "label": "E",
+                "width": 8
+              }
+            ],
+            "labels": true
+          },
+          "answer": {
+            "registers": [
+              "11000010",
+              "11011001",
+              "01010100",
+              "01000101"
+            ]
+          },
+          "check": {
+            "registers": [
+              "11000010",
+              "11011001",
+              "01010100",
+              "01000101"
+            ]
+          },
+          "rubric": "1 = all four registers correct; 0 = otherwise"
+        }
+      ],
+      "answer": "Convert each decimal code to 7 bits, count the 1s, and put the parity bit in front (even parity: make the total number of 1s even; odd: make it odd).\n\n- B = 66 = 1000010 has 2 ones → even parity bit 0 → **01000010**; odd parity bit 1 → **11000010**\n- Y = 89 = 1011001 has 4 ones → even parity bit 0 → **01011001**; odd parity bit 1 → **11011001**\n- T = 84 = 1010100 has 3 ones → even parity bit 1 → **11010100**; odd parity bit 0 → **01010100**\n- E = 69 = 1000101 has 3 ones → even parity bit 1 → **11000101**; odd parity bit 0 → **01000101**",
+      "rubric": [
+        "1 point per row of four registers",
+        "parity bit goes in the MSB (leftmost); the other 7 bits are the ASCII code"
+      ]
+    },
+    {
+      "id": "codes-015",
+      "type": "codes",
+      "points": 2,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "ascii",
+        "parity",
+        "register"
+      ],
+      "prompt": "Suppose we want to use four 8-bit registers to store the string: **CODE**\n\nWrite the string using an 8-bit ASCII code with the MSB as the parity bit.\n\n**C=67; O=79; D=68; E=69;**",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "1. Using even parity:",
+          "points": 1,
+          "answer_kind": "bits",
+          "config": {
+            "registers": [
+              {
+                "label": "C",
+                "width": 8
+              },
+              {
+                "label": "O",
+                "width": 8
+              },
+              {
+                "label": "D",
+                "width": 8
+              },
+              {
+                "label": "E",
+                "width": 8
+              }
+            ],
+            "labels": true
+          },
+          "answer": {
+            "registers": [
+              "11000011",
+              "11001111",
+              "01000100",
+              "11000101"
+            ]
+          },
+          "check": {
+            "registers": [
+              "11000011",
+              "11001111",
+              "01000100",
+              "11000101"
+            ]
+          },
+          "rubric": "1 = all four registers correct (7-bit code + correct parity bit in the MSB); 0 = otherwise"
+        },
+        {
+          "id": "b",
+          "prompt": "2. Using odd parity:",
+          "points": 1,
+          "answer_kind": "bits",
+          "config": {
+            "registers": [
+              {
+                "label": "C",
+                "width": 8
+              },
+              {
+                "label": "O",
+                "width": 8
+              },
+              {
+                "label": "D",
+                "width": 8
+              },
+              {
+                "label": "E",
+                "width": 8
+              }
+            ],
+            "labels": true
+          },
+          "answer": {
+            "registers": [
+              "01000011",
+              "01001111",
+              "11000100",
+              "01000101"
+            ]
+          },
+          "check": {
+            "registers": [
+              "01000011",
+              "01001111",
+              "11000100",
+              "01000101"
+            ]
+          },
+          "rubric": "1 = all four registers correct; 0 = otherwise"
+        }
+      ],
+      "answer": "Convert each decimal code to 7 bits, count the 1s, and put the parity bit in front (even parity: make the total number of 1s even; odd: make it odd).\n\n- C = 67 = 1000011 has 3 ones → even parity bit 1 → **11000011**; odd parity bit 0 → **01000011**\n- O = 79 = 1001111 has 5 ones → even parity bit 1 → **11001111**; odd parity bit 0 → **01001111**\n- D = 68 = 1000100 has 2 ones → even parity bit 0 → **01000100**; odd parity bit 1 → **11000100**\n- E = 69 = 1000101 has 3 ones → even parity bit 1 → **11000101**; odd parity bit 0 → **01000101**",
+      "rubric": [
+        "1 point per row of four registers",
+        "parity bit goes in the MSB (leftmost); the other 7 bits are the ASCII code"
+      ]
+    },
+    {
+      "id": "codes-016",
+      "type": "codes",
+      "points": 2,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "ascii",
+        "parity",
+        "register"
+      ],
+      "prompt": "Suppose we want to use four 8-bit registers to store the string: **GATE**\n\nWrite the string using an 8-bit ASCII code with the MSB as the parity bit.\n\n**G=71; A=65; T=84; E=69;**",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "1. Using even parity:",
+          "points": 1,
+          "answer_kind": "bits",
+          "config": {
+            "registers": [
+              {
+                "label": "G",
+                "width": 8
+              },
+              {
+                "label": "A",
+                "width": 8
+              },
+              {
+                "label": "T",
+                "width": 8
+              },
+              {
+                "label": "E",
+                "width": 8
+              }
+            ],
+            "labels": true
+          },
+          "answer": {
+            "registers": [
+              "01000111",
+              "01000001",
+              "11010100",
+              "11000101"
+            ]
+          },
+          "check": {
+            "registers": [
+              "01000111",
+              "01000001",
+              "11010100",
+              "11000101"
+            ]
+          },
+          "rubric": "1 = all four registers correct (7-bit code + correct parity bit in the MSB); 0 = otherwise"
+        },
+        {
+          "id": "b",
+          "prompt": "2. Using odd parity:",
+          "points": 1,
+          "answer_kind": "bits",
+          "config": {
+            "registers": [
+              {
+                "label": "G",
+                "width": 8
+              },
+              {
+                "label": "A",
+                "width": 8
+              },
+              {
+                "label": "T",
+                "width": 8
+              },
+              {
+                "label": "E",
+                "width": 8
+              }
+            ],
+            "labels": true
+          },
+          "answer": {
+            "registers": [
+              "11000111",
+              "11000001",
+              "01010100",
+              "01000101"
+            ]
+          },
+          "check": {
+            "registers": [
+              "11000111",
+              "11000001",
+              "01010100",
+              "01000101"
+            ]
+          },
+          "rubric": "1 = all four registers correct; 0 = otherwise"
+        }
+      ],
+      "answer": "Convert each decimal code to 7 bits, count the 1s, and put the parity bit in front (even parity: make the total number of 1s even; odd: make it odd).\n\n- G = 71 = 1000111 has 4 ones → even parity bit 0 → **01000111**; odd parity bit 1 → **11000111**\n- A = 65 = 1000001 has 2 ones → even parity bit 0 → **01000001**; odd parity bit 1 → **11000001**\n- T = 84 = 1010100 has 3 ones → even parity bit 1 → **11010100**; odd parity bit 0 → **01010100**\n- E = 69 = 1000101 has 3 ones → even parity bit 1 → **11000101**; odd parity bit 0 → **01000101**",
+      "rubric": [
+        "1 point per row of four registers",
+        "parity bit goes in the MSB (leftmost); the other 7 bits are the ASCII code"
+      ]
+    },
+    {
+      "id": "codes-017",
+      "type": "codes",
+      "points": 2,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "ascii",
+        "parity",
+        "register"
+      ],
+      "prompt": "Suppose we want to use four 8-bit registers to store the string: **HUNT**\n\nWrite the string using an 8-bit ASCII code with the MSB as the parity bit.\n\n**H=72; U=85; N=78; T=84;**",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "1. Using even parity:",
+          "points": 1,
+          "answer_kind": "bits",
+          "config": {
+            "registers": [
+              {
+                "label": "H",
+                "width": 8
+              },
+              {
+                "label": "U",
+                "width": 8
+              },
+              {
+                "label": "N",
+                "width": 8
+              },
+              {
+                "label": "T",
+                "width": 8
+              }
+            ],
+            "labels": true
+          },
+          "answer": {
+            "registers": [
+              "01001000",
+              "01010101",
+              "01001110",
+              "11010100"
+            ]
+          },
+          "check": {
+            "registers": [
+              "01001000",
+              "01010101",
+              "01001110",
+              "11010100"
+            ]
+          },
+          "rubric": "1 = all four registers correct (7-bit code + correct parity bit in the MSB); 0 = otherwise"
+        },
+        {
+          "id": "b",
+          "prompt": "2. Using odd parity:",
+          "points": 1,
+          "answer_kind": "bits",
+          "config": {
+            "registers": [
+              {
+                "label": "H",
+                "width": 8
+              },
+              {
+                "label": "U",
+                "width": 8
+              },
+              {
+                "label": "N",
+                "width": 8
+              },
+              {
+                "label": "T",
+                "width": 8
+              }
+            ],
+            "labels": true
+          },
+          "answer": {
+            "registers": [
+              "11001000",
+              "11010101",
+              "11001110",
+              "01010100"
+            ]
+          },
+          "check": {
+            "registers": [
+              "11001000",
+              "11010101",
+              "11001110",
+              "01010100"
+            ]
+          },
+          "rubric": "1 = all four registers correct; 0 = otherwise"
+        }
+      ],
+      "answer": "Convert each decimal code to 7 bits, count the 1s, and put the parity bit in front (even parity: make the total number of 1s even; odd: make it odd).\n\n- H = 72 = 1001000 has 2 ones → even parity bit 0 → **01001000**; odd parity bit 1 → **11001000**\n- U = 85 = 1010101 has 4 ones → even parity bit 0 → **01010101**; odd parity bit 1 → **11010101**\n- N = 78 = 1001110 has 4 ones → even parity bit 0 → **01001110**; odd parity bit 1 → **11001110**\n- T = 84 = 1010100 has 3 ones → even parity bit 1 → **11010100**; odd parity bit 0 → **01010100**",
+      "rubric": [
+        "1 point per row of four registers",
+        "parity bit goes in the MSB (leftmost); the other 7 bits are the ASCII code"
+      ]
+    },
+    {
+      "id": "codes-018",
+      "type": "codes",
+      "points": 2,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "ascii",
+        "parity",
+        "register"
+      ],
+      "prompt": "Suppose we want to use four 8-bit registers to store the string: **MANO**\n\nWrite the string using an 8-bit ASCII code with the MSB as the parity bit.\n\n**M=77; A=65; N=78; O=79;**",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "1. Using even parity:",
+          "points": 1,
+          "answer_kind": "bits",
+          "config": {
+            "registers": [
+              {
+                "label": "M",
+                "width": 8
+              },
+              {
+                "label": "A",
+                "width": 8
+              },
+              {
+                "label": "N",
+                "width": 8
+              },
+              {
+                "label": "O",
+                "width": 8
+              }
+            ],
+            "labels": true
+          },
+          "answer": {
+            "registers": [
+              "01001101",
+              "01000001",
+              "01001110",
+              "11001111"
+            ]
+          },
+          "check": {
+            "registers": [
+              "01001101",
+              "01000001",
+              "01001110",
+              "11001111"
+            ]
+          },
+          "rubric": "1 = all four registers correct (7-bit code + correct parity bit in the MSB); 0 = otherwise"
+        },
+        {
+          "id": "b",
+          "prompt": "2. Using odd parity:",
+          "points": 1,
+          "answer_kind": "bits",
+          "config": {
+            "registers": [
+              {
+                "label": "M",
+                "width": 8
+              },
+              {
+                "label": "A",
+                "width": 8
+              },
+              {
+                "label": "N",
+                "width": 8
+              },
+              {
+                "label": "O",
+                "width": 8
+              }
+            ],
+            "labels": true
+          },
+          "answer": {
+            "registers": [
+              "11001101",
+              "11000001",
+              "11001110",
+              "01001111"
+            ]
+          },
+          "check": {
+            "registers": [
+              "11001101",
+              "11000001",
+              "11001110",
+              "01001111"
+            ]
+          },
+          "rubric": "1 = all four registers correct; 0 = otherwise"
+        }
+      ],
+      "answer": "Convert each decimal code to 7 bits, count the 1s, and put the parity bit in front (even parity: make the total number of 1s even; odd: make it odd).\n\n- M = 77 = 1001101 has 4 ones → even parity bit 0 → **01001101**; odd parity bit 1 → **11001101**\n- A = 65 = 1000001 has 2 ones → even parity bit 0 → **01000001**; odd parity bit 1 → **11000001**\n- N = 78 = 1001110 has 4 ones → even parity bit 0 → **01001110**; odd parity bit 1 → **11001110**\n- O = 79 = 1001111 has 5 ones → even parity bit 1 → **11001111**; odd parity bit 0 → **01001111**",
+      "rubric": [
+        "1 point per row of four registers",
+        "parity bit goes in the MSB (leftmost); the other 7 bits are the ASCII code"
+      ]
+    },
+    {
+      "id": "codes-019",
+      "type": "codes",
+      "points": 2,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "ascii",
+        "parity",
+        "register"
+      ],
+      "prompt": "Suppose we want to use four 8-bit registers to store the string: **BOOL**\n\nWrite the string using an 8-bit ASCII code with the MSB as the parity bit.\n\n**B=66; O=79; O=79; L=76;**",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "1. Using even parity:",
+          "points": 1,
+          "answer_kind": "bits",
+          "config": {
+            "registers": [
+              {
+                "label": "B",
+                "width": 8
+              },
+              {
+                "label": "O",
+                "width": 8
+              },
+              {
+                "label": "O",
+                "width": 8
+              },
+              {
+                "label": "L",
+                "width": 8
+              }
+            ],
+            "labels": true
+          },
+          "answer": {
+            "registers": [
+              "01000010",
+              "11001111",
+              "11001111",
+              "11001100"
+            ]
+          },
+          "check": {
+            "registers": [
+              "01000010",
+              "11001111",
+              "11001111",
+              "11001100"
+            ]
+          },
+          "rubric": "1 = all four registers correct (7-bit code + correct parity bit in the MSB); 0 = otherwise"
+        },
+        {
+          "id": "b",
+          "prompt": "2. Using odd parity:",
+          "points": 1,
+          "answer_kind": "bits",
+          "config": {
+            "registers": [
+              {
+                "label": "B",
+                "width": 8
+              },
+              {
+                "label": "O",
+                "width": 8
+              },
+              {
+                "label": "O",
+                "width": 8
+              },
+              {
+                "label": "L",
+                "width": 8
+              }
+            ],
+            "labels": true
+          },
+          "answer": {
+            "registers": [
+              "11000010",
+              "01001111",
+              "01001111",
+              "01001100"
+            ]
+          },
+          "check": {
+            "registers": [
+              "11000010",
+              "01001111",
+              "01001111",
+              "01001100"
+            ]
+          },
+          "rubric": "1 = all four registers correct; 0 = otherwise"
+        }
+      ],
+      "answer": "Convert each decimal code to 7 bits, count the 1s, and put the parity bit in front (even parity: make the total number of 1s even; odd: make it odd).\n\n- B = 66 = 1000010 has 2 ones → even parity bit 0 → **01000010**; odd parity bit 1 → **11000010**\n- O = 79 = 1001111 has 5 ones → even parity bit 1 → **11001111**; odd parity bit 0 → **01001111**\n- O = 79 = 1001111 has 5 ones → even parity bit 1 → **11001111**; odd parity bit 0 → **01001111**\n- L = 76 = 1001100 has 3 ones → even parity bit 1 → **11001100**; odd parity bit 0 → **01001100**",
+      "rubric": [
+        "1 point per row of four registers",
+        "parity bit goes in the MSB (leftmost); the other 7 bits are the ASCII code"
+      ]
+    },
+    {
+      "id": "codes-020",
+      "type": "codes",
+      "points": 2,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "ascii",
+        "parity",
+        "register"
+      ],
+      "prompt": "Suppose we want to use four 8-bit registers to store the string: **DATA**\n\nWrite the string using an 8-bit ASCII code with the MSB as the parity bit.\n\n**D=68; A=65; T=84; A=65;**",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "1. Using even parity:",
+          "points": 1,
+          "answer_kind": "bits",
+          "config": {
+            "registers": [
+              {
+                "label": "D",
+                "width": 8
+              },
+              {
+                "label": "A",
+                "width": 8
+              },
+              {
+                "label": "T",
+                "width": 8
+              },
+              {
+                "label": "A",
+                "width": 8
+              }
+            ],
+            "labels": true
+          },
+          "answer": {
+            "registers": [
+              "01000100",
+              "01000001",
+              "11010100",
+              "01000001"
+            ]
+          },
+          "check": {
+            "registers": [
+              "01000100",
+              "01000001",
+              "11010100",
+              "01000001"
+            ]
+          },
+          "rubric": "1 = all four registers correct (7-bit code + correct parity bit in the MSB); 0 = otherwise"
+        },
+        {
+          "id": "b",
+          "prompt": "2. Using odd parity:",
+          "points": 1,
+          "answer_kind": "bits",
+          "config": {
+            "registers": [
+              {
+                "label": "D",
+                "width": 8
+              },
+              {
+                "label": "A",
+                "width": 8
+              },
+              {
+                "label": "T",
+                "width": 8
+              },
+              {
+                "label": "A",
+                "width": 8
+              }
+            ],
+            "labels": true
+          },
+          "answer": {
+            "registers": [
+              "11000100",
+              "11000001",
+              "01010100",
+              "11000001"
+            ]
+          },
+          "check": {
+            "registers": [
+              "11000100",
+              "11000001",
+              "01010100",
+              "11000001"
+            ]
+          },
+          "rubric": "1 = all four registers correct; 0 = otherwise"
+        }
+      ],
+      "answer": "Convert each decimal code to 7 bits, count the 1s, and put the parity bit in front (even parity: make the total number of 1s even; odd: make it odd).\n\n- D = 68 = 1000100 has 2 ones → even parity bit 0 → **01000100**; odd parity bit 1 → **11000100**\n- A = 65 = 1000001 has 2 ones → even parity bit 0 → **01000001**; odd parity bit 1 → **11000001**\n- T = 84 = 1010100 has 3 ones → even parity bit 1 → **11010100**; odd parity bit 0 → **01010100**\n- A = 65 = 1000001 has 2 ones → even parity bit 0 → **01000001**; odd parity bit 1 → **11000001**",
+      "rubric": [
+        "1 point per row of four registers",
+        "parity bit goes in the MSB (leftmost); the other 7 bits are the ASCII code"
+      ]
+    },
+    {
+      "id": "codes-021",
+      "type": "codes",
+      "points": 2,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "ascii",
+        "parity",
+        "register"
+      ],
+      "prompt": "Suppose we want to use four 8-bit registers to store the string: **FLIP**\n\nWrite the string using an 8-bit ASCII code with the MSB as the parity bit.\n\n**F=70; L=76; I=73; P=80;**",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "1. Using even parity:",
+          "points": 1,
+          "answer_kind": "bits",
+          "config": {
+            "registers": [
+              {
+                "label": "F",
+                "width": 8
+              },
+              {
+                "label": "L",
+                "width": 8
+              },
+              {
+                "label": "I",
+                "width": 8
+              },
+              {
+                "label": "P",
+                "width": 8
+              }
+            ],
+            "labels": true
+          },
+          "answer": {
+            "registers": [
+              "11000110",
+              "11001100",
+              "11001001",
+              "01010000"
+            ]
+          },
+          "check": {
+            "registers": [
+              "11000110",
+              "11001100",
+              "11001001",
+              "01010000"
+            ]
+          },
+          "rubric": "1 = all four registers correct (7-bit code + correct parity bit in the MSB); 0 = otherwise"
+        },
+        {
+          "id": "b",
+          "prompt": "2. Using odd parity:",
+          "points": 1,
+          "answer_kind": "bits",
+          "config": {
+            "registers": [
+              {
+                "label": "F",
+                "width": 8
+              },
+              {
+                "label": "L",
+                "width": 8
+              },
+              {
+                "label": "I",
+                "width": 8
+              },
+              {
+                "label": "P",
+                "width": 8
+              }
+            ],
+            "labels": true
+          },
+          "answer": {
+            "registers": [
+              "01000110",
+              "01001100",
+              "01001001",
+              "11010000"
+            ]
+          },
+          "check": {
+            "registers": [
+              "01000110",
+              "01001100",
+              "01001001",
+              "11010000"
+            ]
+          },
+          "rubric": "1 = all four registers correct; 0 = otherwise"
+        }
+      ],
+      "answer": "Convert each decimal code to 7 bits, count the 1s, and put the parity bit in front (even parity: make the total number of 1s even; odd: make it odd).\n\n- F = 70 = 1000110 has 3 ones → even parity bit 1 → **11000110**; odd parity bit 0 → **01000110**\n- L = 76 = 1001100 has 3 ones → even parity bit 1 → **11001100**; odd parity bit 0 → **01001100**\n- I = 73 = 1001001 has 3 ones → even parity bit 1 → **11001001**; odd parity bit 0 → **01001001**\n- P = 80 = 1010000 has 2 ones → even parity bit 0 → **01010000**; odd parity bit 1 → **11010000**",
+      "rubric": [
+        "1 point per row of four registers",
+        "parity bit goes in the MSB (leftmost); the other 7 bits are the ASCII code"
+      ]
+    },
+    {
+      "id": "codes-022",
+      "type": "codes",
+      "points": 2,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "ascii",
+        "parity",
+        "register"
+      ],
+      "prompt": "Suppose we want to use four 8-bit registers to store the string: **WIRE**\n\nWrite the string using an 8-bit ASCII code with the MSB as the parity bit.\n\n**W=87; I=73; R=82; E=69;**",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "1. Using even parity:",
+          "points": 1,
+          "answer_kind": "bits",
+          "config": {
+            "registers": [
+              {
+                "label": "W",
+                "width": 8
+              },
+              {
+                "label": "I",
+                "width": 8
+              },
+              {
+                "label": "R",
+                "width": 8
+              },
+              {
+                "label": "E",
+                "width": 8
+              }
+            ],
+            "labels": true
+          },
+          "answer": {
+            "registers": [
+              "11010111",
+              "11001001",
+              "11010010",
+              "11000101"
+            ]
+          },
+          "check": {
+            "registers": [
+              "11010111",
+              "11001001",
+              "11010010",
+              "11000101"
+            ]
+          },
+          "rubric": "1 = all four registers correct (7-bit code + correct parity bit in the MSB); 0 = otherwise"
+        },
+        {
+          "id": "b",
+          "prompt": "2. Using odd parity:",
+          "points": 1,
+          "answer_kind": "bits",
+          "config": {
+            "registers": [
+              {
+                "label": "W",
+                "width": 8
+              },
+              {
+                "label": "I",
+                "width": 8
+              },
+              {
+                "label": "R",
+                "width": 8
+              },
+              {
+                "label": "E",
+                "width": 8
+              }
+            ],
+            "labels": true
+          },
+          "answer": {
+            "registers": [
+              "01010111",
+              "01001001",
+              "01010010",
+              "01000101"
+            ]
+          },
+          "check": {
+            "registers": [
+              "01010111",
+              "01001001",
+              "01010010",
+              "01000101"
+            ]
+          },
+          "rubric": "1 = all four registers correct; 0 = otherwise"
+        }
+      ],
+      "answer": "Convert each decimal code to 7 bits, count the 1s, and put the parity bit in front (even parity: make the total number of 1s even; odd: make it odd).\n\n- W = 87 = 1010111 has 5 ones → even parity bit 1 → **11010111**; odd parity bit 0 → **01010111**\n- I = 73 = 1001001 has 3 ones → even parity bit 1 → **11001001**; odd parity bit 0 → **01001001**\n- R = 82 = 1010010 has 3 ones → even parity bit 1 → **11010010**; odd parity bit 0 → **01010010**\n- E = 69 = 1000101 has 3 ones → even parity bit 1 → **11000101**; odd parity bit 0 → **01000101**",
+      "rubric": [
+        "1 point per row of four registers",
+        "parity bit goes in the MSB (leftmost); the other 7 bits are the ASCII code"
+      ]
+    },
+    {
+      "id": "codes-023",
+      "type": "codes",
+      "points": 1,
+      "difficulty": 1,
+      "source": "quiz3",
+      "tags": [
+        "min-bits",
+        "codes"
+      ],
+      "prompt": "What is the minimum number of bits for a binary code representing the four seasons: Fall, Winter, Spring, Summer?",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Minimum number of bits",
+          "points": 1,
+          "answer_kind": "number",
+          "config": {
+            "label": "",
+            "unit": ""
+          },
+          "answer": {
+            "text": "2"
+          },
+          "rubric": "1 = 2; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "2"
+            ],
+            "normalize": "spaces"
+          }
+        }
+      ],
+      "answer": "n bits give 2ⁿ distinct codes, so we need the smallest n with 2ⁿ ≥ 4: 2^2 = 4 ≥ 4 but 2^1 = 2 < 4 → **2 bits**.",
+      "rubric": [
+        "1 = correct"
+      ]
+    },
+    {
+      "id": "codes-024",
+      "type": "codes",
+      "points": 1,
+      "difficulty": 1,
+      "source": "quiz3",
+      "tags": [
+        "min-bits",
+        "codes"
+      ],
+      "prompt": "What is the minimum number of bits for a binary code representing the twelve months of the year: January, February, … , December?",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Minimum number of bits",
+          "points": 1,
+          "answer_kind": "number",
+          "config": {
+            "label": "",
+            "unit": ""
+          },
+          "answer": {
+            "text": "4"
+          },
+          "rubric": "1 = 4; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "4"
+            ],
+            "normalize": "spaces"
+          }
+        }
+      ],
+      "answer": "n bits give 2ⁿ distinct codes, so we need the smallest n with 2ⁿ ≥ 12: 2^4 = 16 ≥ 12 but 2^3 = 8 < 12 → **4 bits**.",
+      "rubric": [
+        "1 = correct"
+      ]
+    },
+    {
+      "id": "codes-025",
+      "type": "codes",
+      "points": 3,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "min-bits",
+        "codes"
+      ],
+      "prompt": "What is the minimum number of bits for a binary code representing each set?",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Minimum number of bits to represent the seven days of the week",
+          "points": 1,
+          "answer_kind": "number",
+          "config": {
+            "label": "",
+            "unit": ""
+          },
+          "answer": {
+            "text": "3"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "3"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "b",
+          "prompt": "Minimum number of bits to represent the 26 letters of the alphabet",
+          "points": 1,
+          "answer_kind": "number",
+          "config": {
+            "label": "",
+            "unit": ""
+          },
+          "answer": {
+            "text": "5"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "5"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "c",
+          "prompt": "Minimum number of bits to represent the ten decimal digits",
+          "points": 1,
+          "answer_kind": "number",
+          "config": {
+            "label": "",
+            "unit": ""
+          },
+          "answer": {
+            "text": "4"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "4"
+            ],
+            "normalize": "spaces"
+          }
+        }
+      ],
+      "answer": "Smallest n with 2ⁿ ≥ k: 7 items → 3 bits (2^3 = 8); 26 items → 5 bits (2^5 = 32); 10 items → 4 bits (2^4 = 16).",
+      "rubric": [
+        "1 point each"
+      ]
+    },
+    {
+      "id": "codes-026",
+      "type": "codes",
+      "points": 3,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "min-bits",
+        "codes"
+      ],
+      "prompt": "What is the minimum number of bits for a binary code representing each set?",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Minimum number of bits to represent the 52 playing cards",
+          "points": 1,
+          "answer_kind": "number",
+          "config": {
+            "label": "",
+            "unit": ""
+          },
+          "answer": {
+            "text": "6"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "6"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "b",
+          "prompt": "Minimum number of bits to represent 100 students",
+          "points": 1,
+          "answer_kind": "number",
+          "config": {
+            "label": "",
+            "unit": ""
+          },
+          "answer": {
+            "text": "7"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "7"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "c",
+          "prompt": "Minimum number of bits to represent 33 chess-club members",
+          "points": 1,
+          "answer_kind": "number",
+          "config": {
+            "label": "",
+            "unit": ""
+          },
+          "answer": {
+            "text": "6"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "6"
+            ],
+            "normalize": "spaces"
+          }
+        }
+      ],
+      "answer": "Smallest n with 2ⁿ ≥ k: 52 items → 6 bits (2^6 = 64); 100 items → 7 bits (2^7 = 128); 33 items → 6 bits (2^6 = 64).",
+      "rubric": [
+        "1 point each"
+      ]
+    },
+    {
+      "id": "codes-027",
+      "type": "codes",
+      "points": 3,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "min-bits",
+        "codes"
+      ],
+      "prompt": "What is the minimum number of bits for a binary code representing each set?",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Minimum number of bits to represent on/off",
+          "points": 1,
+          "answer_kind": "number",
+          "config": {
+            "label": "",
+            "unit": ""
+          },
+          "answer": {
+            "text": "1"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "1"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "b",
+          "prompt": "Minimum number of bits to represent 1000 distinct values",
+          "points": 1,
+          "answer_kind": "number",
+          "config": {
+            "label": "",
+            "unit": ""
+          },
+          "answer": {
+            "text": "10"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "10"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "c",
+          "prompt": "Minimum number of bits to represent 64 squares of a chessboard",
+          "points": 1,
+          "answer_kind": "number",
+          "config": {
+            "label": "",
+            "unit": ""
+          },
+          "answer": {
+            "text": "6"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "6"
+            ],
+            "normalize": "spaces"
+          }
+        }
+      ],
+      "answer": "Smallest n with 2ⁿ ≥ k: 2 items → 1 bits (2^1 = 2); 1000 items → 10 bits (2^10 = 1024); 64 items → 6 bits (2^6 = 64).",
+      "rubric": [
+        "1 point each"
+      ]
+    },
+    {
+      "id": "codes-028",
+      "type": "codes",
+      "points": 2,
+      "difficulty": 1,
+      "source": "textbook-1.22",
+      "tags": [
+        "bcd",
+        "ascii",
+        "parity",
+        "1.22"
+      ],
+      "prompt": "(Mano 1.22) Convert decimal 6,514 to both BCD and ASCII codes. For ASCII, an even parity bit is to be appended at the left.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "6514 in BCD",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "0110 0101 0001 0100"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "0110 0101 0001 0100"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "b",
+          "prompt": "6514 in ASCII (one 8-bit register per digit, even parity in the MSB)",
+          "points": 1,
+          "answer_kind": "bits",
+          "config": {
+            "registers": [
+              {
+                "label": "6",
+                "width": 8
+              },
+              {
+                "label": "5",
+                "width": 8
+              },
+              {
+                "label": "1",
+                "width": 8
+              },
+              {
+                "label": "4",
+                "width": 8
+              }
+            ],
+            "labels": true
+          },
+          "answer": {
+            "registers": [
+              "00110110",
+              "00110101",
+              "10110001",
+              "10110100"
+            ]
+          },
+          "check": {
+            "registers": [
+              "00110110",
+              "00110101",
+              "10110001",
+              "10110100"
+            ]
+          },
+          "rubric": "1 = every bit correct; 0 = any bit wrong"
+        }
+      ],
+      "answer": "BCD: each digit in 4 bits: 6 = 0110, 5 = 0101, 1 = 0001, 4 = 0100.\n\nASCII digits are 011 followed by the BCD of the digit: '6' = 0110110 (four 1s → parity 0) → 00110110; '5' = 0110101 (four 1s) → 00110101; '1' = 0110001 (three 1s → parity 1) → 10110001; '4' = 0110100 (three 1s) → 10110100.",
+      "rubric": [
+        "1 point each"
+      ]
+    },
+    {
+      "id": "codes-029",
+      "type": "codes",
+      "points": 2,
+      "difficulty": 1,
+      "source": "textbook-1.25",
+      "tags": [
+        "bcd",
+        "excess-3",
+        "1.25"
+      ],
+      "prompt": "(Mano 1.25) Represent the decimal number 6,248 in (a) BCD, (b) excess-3 code.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "BCD",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "0110 0010 0100 1000"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "0110 0010 0100 1000"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "b",
+          "prompt": "excess-3",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "1001 0101 0111 1011"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "1001 0101 0111 1011"
+            ],
+            "normalize": "spaces"
+          }
+        }
+      ],
+      "answer": "BCD: 6 = 0110, 2 = 0010, 4 = 0100, 8 = 1000. Excess-3: add 3 to each digit first: 9, 5, 7, 11 → 1001 0101 0111 1011.",
+      "rubric": [
+        "1 point each"
+      ]
+    },
+    {
+      "id": "codes-030",
+      "type": "codes",
+      "points": 3,
+      "difficulty": 1,
+      "source": "textbook-1.33",
+      "tags": [
+        "bcd",
+        "excess-3",
+        "register",
+        "1.33"
+      ],
+      "prompt": "(Mano 1.33) The state of a 12-bit register is 100010010111. What is its content if it represents…",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "three decimal digits in BCD?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "897"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "897"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "b",
+          "prompt": "three decimal digits in the excess-3 code?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "564"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "564"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "c",
+          "prompt": "a binary number?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "2199"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "2199"
+            ],
+            "normalize": "spaces"
+          }
+        }
+      ],
+      "answer": "Split into 4-bit groups: 1000 1001 0111. BCD: 8 9 7 → 897. Excess-3: subtract 3 from each group: 5 6 4 → 564. Binary: 2048 + 128 + 16 + 4 + 2 + 1 = 2199.",
+      "rubric": [
+        "1 point each"
+      ]
+    },
+    {
+      "id": "codes-031",
+      "type": "codes",
+      "points": 4,
+      "difficulty": 2,
+      "source": "generated",
+      "tags": [
+        "gray"
+      ],
+      "prompt": "Convert each 4-bit binary number to its Gray code (Mano Table 1.6).",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Gray code for binary 0110",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "0101"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "0101"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "b",
+          "prompt": "Gray code for binary 1011",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "1110"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "1110"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "c",
+          "prompt": "Gray code for binary 1111",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "1000"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "1000"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "d",
+          "prompt": "Gray code for binary 0100",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "0110"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "0110"
+            ],
+            "normalize": "spaces"
+          }
+        }
+      ],
+      "answer": "Gray bit gᵢ = bᵢ ⊕ bᵢ₊₁ (keep the MSB, then XOR each pair of neighbours): 0110 → 0101, 1011 → 1110, 1111 → 1000, 0100 → 0110.",
+      "rubric": [
+        "1 point each"
+      ]
+    },
+    {
+      "id": "codes-032",
+      "type": "codes",
+      "points": 1,
+      "difficulty": 2,
+      "source": "textbook-1.29",
+      "tags": [
+        "ascii",
+        "1.29"
+      ],
+      "prompt": "(Mano 1.29) Decode the following ASCII code: 1010011 1110100 1100101 1110110 1100101 0100000 1001010 1101111 1100010 1110011.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Decoded text",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "Steve Jobs"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "Steve Jobs",
+              "steve jobs"
+            ],
+            "normalize": "spaces"
+          }
+        }
+      ],
+      "answer": "1010011 = 83 = S, 1110100 = 116 = t, 1100101 = e, 1110110 = v, 1100101 = e, 0100000 = space, 1001010 = J, 1101111 = o, 1100010 = b, 1110011 = s → \"Steve Jobs\".",
+      "rubric": [
+        "1 = exact text"
+      ]
+    },
+    {
+      "id": "codes-033",
+      "type": "knowledge",
+      "points": 1,
+      "difficulty": 1,
+      "source": "textbook-1.32",
+      "tags": [
+        "ascii",
+        "1.32"
+      ],
+      "prompt": "(Mano 1.32) What bit must be complemented to change an ASCII letter from capital to lowercase and vice versa? Give an example.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Answer",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 4
+          },
+          "answer": {
+            "text": "The bit with weight 32 (bit b₆ when the 7 bits are numbered b₇…b₁ from the left; 0100000). Example: A = 1000001 (65), a = 1100001 (97) — they differ only in that bit (97 − 65 = 32)."
+          },
+          "rubric": "1 = identifies the 32-weight bit (b₆ / the second bit of the 7-bit code) with an example; 0 = otherwise"
+        }
+      ],
+      "answer": "The 2⁵ = 32 bit: A = 1000001, a = 1100001.",
+      "rubric": [
+        "1 = correct bit + example"
+      ]
+    },
+    {
+      "id": "codes-034",
+      "type": "codes",
+      "points": 5,
+      "difficulty": 3,
+      "source": "final-f25",
+      "tags": [
+        "stretch",
+        "bcd",
+        "excess-3",
+        "signed-decode"
+      ],
+      "prompt": "(Fall 2025 final, Part IV.4) Consider an 8-bit register containing the bit sequence **01000101**.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "(a) What decimal number does that represent in BCD?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "45"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "45"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "b",
+          "prompt": "(b) What decimal number does that represent in excess-3 code?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "12"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "12"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "c",
+          "prompt": "(c) Write the answer in signed-magnitude representation (the register read as a signed-magnitude number).",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "+69"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "+69",
+              "69",
+              "00101101"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "d",
+          "prompt": "(d) … in signed-one’s-complement representation.",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "+69"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "+69",
+              "69",
+              "00101101"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "e",
+          "prompt": "(e) … in signed-two’s-complement representation.",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "+69"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "+69",
+              "69",
+              "00101101"
+            ],
+            "normalize": "spaces"
+          }
+        }
+      ],
+      "answer": "BCD: 0100 0101 → 45. Excess-3: 0100 − 3 = 1, 0101 − 3 = 2 → 12. As a signed number the MSB is 0, so it is positive in all three representations: 01000101 = 64 + 4 + 1 = +69. (If (c)–(e) are read as \"write 45 in each representation\": +45 = 00101101 in all three, again because it is positive.)",
+      "rubric": [
+        "1 point per box",
+        "(c)–(e): a positive number looks the same in all three signed representations"
+      ]
+    },
+    {
+      "id": "codes-035",
+      "type": "codes",
+      "points": 5,
+      "difficulty": 3,
+      "source": "final-old",
+      "tags": [
+        "stretch",
+        "bcd",
+        "excess-3",
+        "signed-decode"
+      ],
+      "prompt": "(Old final) Consider an 8-bit register containing the bit sequence **10000111**.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "(a) What decimal number does that represent in BCD?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "87"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "87"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "b",
+          "prompt": "(b) What decimal number does that represent in excess-3 code?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "54"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "54"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "c",
+          "prompt": "(c) … if the bits are interpreted as a signed-magnitude binary number?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "−7"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "−7"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "d",
+          "prompt": "(d) … as a signed-one’s-complement binary number?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "−120"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "−120"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "e",
+          "prompt": "(e) … as a signed-two’s-complement binary number?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "−121"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "−121"
+            ],
+            "normalize": "spaces"
+          }
+        }
+      ],
+      "answer": "BCD: 1000 0111 → 87. Excess-3: 1000 − 3 = 5, 0111 − 3 = 4 → 54. Signed-magnitude: sign 1, magnitude 0000111 = 7 → −7. 1’s complement: flip → 01111000 = 120 → −120. 2’s complement: 135 − 256 = −121 (flip + 1 = 01111001 = 121).",
+      "rubric": [
+        "1 point per box"
+      ]
+    }
+  ]
+}

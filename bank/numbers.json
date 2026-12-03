@@ -1,0 +1,3627 @@
+{
+  "topic": "numbers",
+  "title": "Number systems, base conversion, complements (Mano 1.1–1.5)",
+  "questions": [
+    {
+      "id": "numbers-001",
+      "type": "numbers",
+      "points": 5,
+      "difficulty": 1,
+      "source": "quiz1",
+      "tags": [
+        "complements",
+        "powers-of-2",
+        "signed-decode"
+      ],
+      "prompt": "For each question below, write your answer in the box. (Quiz 1)",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "What is the one’s complement of (00110011)₂?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "11001100"
+          },
+          "rubric": "1 = all 8 bits correct (every bit flipped); 0 = otherwise",
+          "check": {
+            "text_any": [
+              "11001100"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "b",
+          "prompt": "What is the two’s complement of (00110011)₂?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "11001101"
+          },
+          "rubric": "1 = all bits correct (1’s complement + 1, or copy up to the first 1 from the right then flip); 0 = otherwise",
+          "check": {
+            "text_any": [
+              "11001101"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "c",
+          "prompt": "What is 2^9?",
+          "points": 1,
+          "answer_kind": "number",
+          "config": {
+            "label": "",
+            "unit": ""
+          },
+          "answer": {
+            "text": "512"
+          },
+          "rubric": "1 = exact value; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "512"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "d",
+          "prompt": "Assume **1101** is a signed one’s complement binary number. How do we write it as a signed-magnitude decimal number?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "−2"
+          },
+          "rubric": "1 = correct sign and magnitude (negative: flip all bits to get the magnitude); 0 = otherwise",
+          "check": {
+            "text_any": [
+              "−2",
+              "−(2)"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "e",
+          "prompt": "Assume **1010** is a signed two’s complement binary number. How do we write it as a signed-magnitude decimal number?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "−6"
+          },
+          "rubric": "1 = correct sign and magnitude (negative: take the 2’s complement to get the magnitude); 0 = otherwise",
+          "check": {
+            "text_any": [
+              "−6",
+              "−(6)"
+            ],
+            "normalize": "spaces"
+          }
+        }
+      ],
+      "answer": "**a.** 11001100 (flip every bit).\n\n**b.** 11001101 (1’s complement 11001100, plus 1).\n\n**c.** 2^9 = 512.\n\n**d.** 1101 starts with 1, so it is negative; flip every bit: 0010 = 2, so it is −2. Answer: −2\n\n**e.** 1010 starts with 1, so it is negative; its 2’s complement is 0110 = 6, so it is −6. Answer: −6",
+      "rubric": [
+        "1 point per box (5 total), all or nothing per box",
+        "1’s complement: every bit flipped; 2’s complement: 1’s complement + 1",
+        "signed values: the sign must be shown (−); a magnitude without the sign earns 0"
+      ]
+    },
+    {
+      "id": "numbers-002",
+      "type": "numbers",
+      "points": 1,
+      "difficulty": 1,
+      "source": "quiz1",
+      "tags": [
+        "binary-counting",
+        "extra-credit"
+      ],
+      "prompt": "Extra credit (Quiz 1): write the numbers 0 to 15 (in order) as unsigned binary numbers that are 4 bits long.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Fill one 4-bit register per number, 0 at the top.",
+          "points": 1,
+          "answer_kind": "bits",
+          "config": {
+            "registers": [
+              {
+                "label": "0",
+                "width": 4
+              },
+              {
+                "label": "1",
+                "width": 4
+              },
+              {
+                "label": "2",
+                "width": 4
+              },
+              {
+                "label": "3",
+                "width": 4
+              },
+              {
+                "label": "4",
+                "width": 4
+              },
+              {
+                "label": "5",
+                "width": 4
+              },
+              {
+                "label": "6",
+                "width": 4
+              },
+              {
+                "label": "7",
+                "width": 4
+              },
+              {
+                "label": "8",
+                "width": 4
+              },
+              {
+                "label": "9",
+                "width": 4
+              },
+              {
+                "label": "10",
+                "width": 4
+              },
+              {
+                "label": "11",
+                "width": 4
+              },
+              {
+                "label": "12",
+                "width": 4
+              },
+              {
+                "label": "13",
+                "width": 4
+              },
+              {
+                "label": "14",
+                "width": 4
+              },
+              {
+                "label": "15",
+                "width": 4
+              }
+            ],
+            "labels": true
+          },
+          "answer": {
+            "registers": [
+              "0000",
+              "0001",
+              "0010",
+              "0011",
+              "0100",
+              "0101",
+              "0110",
+              "0111",
+              "1000",
+              "1001",
+              "1010",
+              "1011",
+              "1100",
+              "1101",
+              "1110",
+              "1111"
+            ]
+          },
+          "check": {
+            "registers": [
+              "0000",
+              "0001",
+              "0010",
+              "0011",
+              "0100",
+              "0101",
+              "0110",
+              "0111",
+              "1000",
+              "1001",
+              "1010",
+              "1011",
+              "1100",
+              "1101",
+              "1110",
+              "1111"
+            ]
+          },
+          "rubric": "1 = all 16 patterns correct and in order; 0 = any wrong"
+        }
+      ],
+      "answer": "0000, 0001, 0010, 0011, 0100, 0101, 0110, 0111, 1000, 1001, 1010, 1011, 1100, 1101, 1110, 1111. (The last bit alternates 0,1; the second-to-last bit alternates every 2; the next every 4; the MSB every 8.)",
+      "rubric": [
+        "1 = all sixteen correct, in order, each exactly 4 bits"
+      ]
+    },
+    {
+      "id": "numbers-003",
+      "type": "numbers",
+      "points": 5,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "complements",
+        "powers-of-2",
+        "signed-decode"
+      ],
+      "prompt": "For each question below, write your answer in the box.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "What is the one’s complement of (01011100)₂?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "10100011"
+          },
+          "rubric": "1 = all 8 bits correct (every bit flipped); 0 = otherwise",
+          "check": {
+            "text_any": [
+              "10100011"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "b",
+          "prompt": "What is the two’s complement of (01011100)₂?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "10100100"
+          },
+          "rubric": "1 = all bits correct (1’s complement + 1, or copy up to the first 1 from the right then flip); 0 = otherwise",
+          "check": {
+            "text_any": [
+              "10100100"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "c",
+          "prompt": "What is 2^7?",
+          "points": 1,
+          "answer_kind": "number",
+          "config": {
+            "label": "",
+            "unit": ""
+          },
+          "answer": {
+            "text": "128"
+          },
+          "rubric": "1 = exact value; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "128"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "d",
+          "prompt": "Assume **1001** is a signed one’s complement binary number. How do we write it as a signed-magnitude decimal number?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "−6"
+          },
+          "rubric": "1 = correct sign and magnitude (negative: flip all bits to get the magnitude); 0 = otherwise",
+          "check": {
+            "text_any": [
+              "−6",
+              "−(6)"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "e",
+          "prompt": "Assume **1100** is a signed two’s complement binary number. How do we write it as a signed-magnitude decimal number?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "−4"
+          },
+          "rubric": "1 = correct sign and magnitude (negative: take the 2’s complement to get the magnitude); 0 = otherwise",
+          "check": {
+            "text_any": [
+              "−4",
+              "−(4)"
+            ],
+            "normalize": "spaces"
+          }
+        }
+      ],
+      "answer": "**a.** 10100011 (flip every bit).\n\n**b.** 10100100 (1’s complement 10100011, plus 1).\n\n**c.** 2^7 = 128.\n\n**d.** 1001 starts with 1, so it is negative; flip every bit: 0110 = 6, so it is −6. Answer: −6\n\n**e.** 1100 starts with 1, so it is negative; its 2’s complement is 0100 = 4, so it is −4. Answer: −4",
+      "rubric": [
+        "1 point per box (5 total), all or nothing per box",
+        "1’s complement: every bit flipped; 2’s complement: 1’s complement + 1",
+        "signed values: the sign must be shown (−); a magnitude without the sign earns 0"
+      ]
+    },
+    {
+      "id": "numbers-004",
+      "type": "numbers",
+      "points": 5,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "complements",
+        "powers-of-2",
+        "signed-decode"
+      ],
+      "prompt": "For each question below, write your answer in the box.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "What is the one’s complement of (10010110)₂?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "01101001"
+          },
+          "rubric": "1 = all 8 bits correct (every bit flipped); 0 = otherwise",
+          "check": {
+            "text_any": [
+              "01101001"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "b",
+          "prompt": "What is the two’s complement of (10010110)₂?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "01101010"
+          },
+          "rubric": "1 = all bits correct (1’s complement + 1, or copy up to the first 1 from the right then flip); 0 = otherwise",
+          "check": {
+            "text_any": [
+              "01101010"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "c",
+          "prompt": "What is 2^11?",
+          "points": 1,
+          "answer_kind": "number",
+          "config": {
+            "label": "",
+            "unit": ""
+          },
+          "answer": {
+            "text": "2048"
+          },
+          "rubric": "1 = exact value; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "2048"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "d",
+          "prompt": "Assume **1110** is a signed one’s complement binary number. How do we write it as a signed-magnitude decimal number?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "−1"
+          },
+          "rubric": "1 = correct sign and magnitude (negative: flip all bits to get the magnitude); 0 = otherwise",
+          "check": {
+            "text_any": [
+              "−1",
+              "−(1)"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "e",
+          "prompt": "Assume **1001** is a signed two’s complement binary number. How do we write it as a signed-magnitude decimal number?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "−7"
+          },
+          "rubric": "1 = correct sign and magnitude (negative: take the 2’s complement to get the magnitude); 0 = otherwise",
+          "check": {
+            "text_any": [
+              "−7",
+              "−(7)"
+            ],
+            "normalize": "spaces"
+          }
+        }
+      ],
+      "answer": "**a.** 01101001 (flip every bit).\n\n**b.** 01101010 (1’s complement 01101001, plus 1).\n\n**c.** 2^11 = 2048.\n\n**d.** 1110 starts with 1, so it is negative; flip every bit: 0001 = 1, so it is −1. Answer: −1\n\n**e.** 1001 starts with 1, so it is negative; its 2’s complement is 0111 = 7, so it is −7. Answer: −7",
+      "rubric": [
+        "1 point per box (5 total), all or nothing per box",
+        "1’s complement: every bit flipped; 2’s complement: 1’s complement + 1",
+        "signed values: the sign must be shown (−); a magnitude without the sign earns 0"
+      ]
+    },
+    {
+      "id": "numbers-005",
+      "type": "numbers",
+      "points": 5,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "complements",
+        "powers-of-2",
+        "signed-decode"
+      ],
+      "prompt": "For each question below, write your answer in the box.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "What is the one’s complement of (00101011)₂?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "11010100"
+          },
+          "rubric": "1 = all 8 bits correct (every bit flipped); 0 = otherwise",
+          "check": {
+            "text_any": [
+              "11010100"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "b",
+          "prompt": "What is the two’s complement of (00101011)₂?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "11010101"
+          },
+          "rubric": "1 = all bits correct (1’s complement + 1, or copy up to the first 1 from the right then flip); 0 = otherwise",
+          "check": {
+            "text_any": [
+              "11010101"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "c",
+          "prompt": "What is 2^6?",
+          "points": 1,
+          "answer_kind": "number",
+          "config": {
+            "label": "",
+            "unit": ""
+          },
+          "answer": {
+            "text": "64"
+          },
+          "rubric": "1 = exact value; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "64"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "d",
+          "prompt": "Assume **1011** is a signed one’s complement binary number. How do we write it as a signed-magnitude decimal number?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "−4"
+          },
+          "rubric": "1 = correct sign and magnitude (negative: flip all bits to get the magnitude); 0 = otherwise",
+          "check": {
+            "text_any": [
+              "−4",
+              "−(4)"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "e",
+          "prompt": "Assume **1111** is a signed two’s complement binary number. How do we write it as a signed-magnitude decimal number?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "−1"
+          },
+          "rubric": "1 = correct sign and magnitude (negative: take the 2’s complement to get the magnitude); 0 = otherwise",
+          "check": {
+            "text_any": [
+              "−1",
+              "−(1)"
+            ],
+            "normalize": "spaces"
+          }
+        }
+      ],
+      "answer": "**a.** 11010100 (flip every bit).\n\n**b.** 11010101 (1’s complement 11010100, plus 1).\n\n**c.** 2^6 = 64.\n\n**d.** 1011 starts with 1, so it is negative; flip every bit: 0100 = 4, so it is −4. Answer: −4\n\n**e.** 1111 starts with 1, so it is negative; its 2’s complement is 0001 = 1, so it is −1. Answer: −1",
+      "rubric": [
+        "1 point per box (5 total), all or nothing per box",
+        "1’s complement: every bit flipped; 2’s complement: 1’s complement + 1",
+        "signed values: the sign must be shown (−); a magnitude without the sign earns 0"
+      ]
+    },
+    {
+      "id": "numbers-006",
+      "type": "numbers",
+      "points": 5,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "complements",
+        "powers-of-2",
+        "signed-decode"
+      ],
+      "prompt": "For each question below, write your answer in the box.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "What is the one’s complement of (11100100)₂?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "00011011"
+          },
+          "rubric": "1 = all 8 bits correct (every bit flipped); 0 = otherwise",
+          "check": {
+            "text_any": [
+              "00011011"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "b",
+          "prompt": "What is the two’s complement of (11100100)₂?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "00011100"
+          },
+          "rubric": "1 = all bits correct (1’s complement + 1, or copy up to the first 1 from the right then flip); 0 = otherwise",
+          "check": {
+            "text_any": [
+              "00011100"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "c",
+          "prompt": "What is 2^10?",
+          "points": 1,
+          "answer_kind": "number",
+          "config": {
+            "label": "",
+            "unit": ""
+          },
+          "answer": {
+            "text": "1024"
+          },
+          "rubric": "1 = exact value; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "1024"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "d",
+          "prompt": "Assume **1000** is a signed one’s complement binary number. How do we write it as a signed-magnitude decimal number?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "−7"
+          },
+          "rubric": "1 = correct sign and magnitude (negative: flip all bits to get the magnitude); 0 = otherwise",
+          "check": {
+            "text_any": [
+              "−7",
+              "−(7)"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "e",
+          "prompt": "Assume **1000** is a signed two’s complement binary number. How do we write it as a signed-magnitude decimal number?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "−8"
+          },
+          "rubric": "1 = correct sign and magnitude (negative: take the 2’s complement to get the magnitude); 0 = otherwise",
+          "check": {
+            "text_any": [
+              "−8",
+              "−(8)"
+            ],
+            "normalize": "spaces"
+          }
+        }
+      ],
+      "answer": "**a.** 00011011 (flip every bit).\n\n**b.** 00011100 (1’s complement 00011011, plus 1).\n\n**c.** 2^10 = 1024.\n\n**d.** 1000 starts with 1, so it is negative; flip every bit: 0111 = 7, so it is −7. Answer: −7\n\n**e.** 1000 starts with 1, so it is negative; its 2’s complement is 1000 = 8, so it is −8. Answer: −8",
+      "rubric": [
+        "1 point per box (5 total), all or nothing per box",
+        "1’s complement: every bit flipped; 2’s complement: 1’s complement + 1",
+        "signed values: the sign must be shown (−); a magnitude without the sign earns 0"
+      ]
+    },
+    {
+      "id": "numbers-007",
+      "type": "numbers",
+      "points": 5,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "complements",
+        "powers-of-2",
+        "signed-decode"
+      ],
+      "prompt": "For each question below, write your answer in the box.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "What is the one’s complement of (01110001)₂?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "10001110"
+          },
+          "rubric": "1 = all 8 bits correct (every bit flipped); 0 = otherwise",
+          "check": {
+            "text_any": [
+              "10001110"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "b",
+          "prompt": "What is the two’s complement of (01110001)₂?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "10001111"
+          },
+          "rubric": "1 = all bits correct (1’s complement + 1, or copy up to the first 1 from the right then flip); 0 = otherwise",
+          "check": {
+            "text_any": [
+              "10001111"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "c",
+          "prompt": "What is 2^12?",
+          "points": 1,
+          "answer_kind": "number",
+          "config": {
+            "label": "",
+            "unit": ""
+          },
+          "answer": {
+            "text": "4096"
+          },
+          "rubric": "1 = exact value; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "4096"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "d",
+          "prompt": "Assume **0110** is a signed one’s complement binary number. How do we write it as a signed-magnitude decimal number?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "+6"
+          },
+          "rubric": "1 = correct sign and magnitude (negative: flip all bits to get the magnitude); 0 = otherwise",
+          "check": {
+            "text_any": [
+              "+6",
+              "6"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "e",
+          "prompt": "Assume **0101** is a signed two’s complement binary number. How do we write it as a signed-magnitude decimal number?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "+5"
+          },
+          "rubric": "1 = correct sign and magnitude (negative: take the 2’s complement to get the magnitude); 0 = otherwise",
+          "check": {
+            "text_any": [
+              "+5",
+              "5"
+            ],
+            "normalize": "spaces"
+          }
+        }
+      ],
+      "answer": "**a.** 10001110 (flip every bit).\n\n**b.** 10001111 (1’s complement 10001110, plus 1).\n\n**c.** 2^12 = 4096.\n\n**d.** 0110 starts with 0, so it is positive: 0110 = 6. Answer: +6\n\n**e.** 0101 starts with 0, so it is positive: 5. Answer: +5",
+      "rubric": [
+        "1 point per box (5 total), all or nothing per box",
+        "1’s complement: every bit flipped; 2’s complement: 1’s complement + 1",
+        "signed values: the sign must be shown (−); a magnitude without the sign earns 0"
+      ]
+    },
+    {
+      "id": "numbers-008",
+      "type": "numbers",
+      "points": 5,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "complements",
+        "powers-of-2",
+        "signed-decode"
+      ],
+      "prompt": "For each question below, write your answer in the box.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "What is the one’s complement of (10101010)₂?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "01010101"
+          },
+          "rubric": "1 = all 8 bits correct (every bit flipped); 0 = otherwise",
+          "check": {
+            "text_any": [
+              "01010101"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "b",
+          "prompt": "What is the two’s complement of (10101010)₂?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "01010110"
+          },
+          "rubric": "1 = all bits correct (1’s complement + 1, or copy up to the first 1 from the right then flip); 0 = otherwise",
+          "check": {
+            "text_any": [
+              "01010110"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "c",
+          "prompt": "What is 2^8?",
+          "points": 1,
+          "answer_kind": "number",
+          "config": {
+            "label": "",
+            "unit": ""
+          },
+          "answer": {
+            "text": "256"
+          },
+          "rubric": "1 = exact value; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "256"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "d",
+          "prompt": "Assume **1010** is a signed one’s complement binary number. How do we write it as a signed-magnitude decimal number?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "−5"
+          },
+          "rubric": "1 = correct sign and magnitude (negative: flip all bits to get the magnitude); 0 = otherwise",
+          "check": {
+            "text_any": [
+              "−5",
+              "−(5)"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "e",
+          "prompt": "Assume **1110** is a signed two’s complement binary number. How do we write it as a signed-magnitude decimal number?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "−2"
+          },
+          "rubric": "1 = correct sign and magnitude (negative: take the 2’s complement to get the magnitude); 0 = otherwise",
+          "check": {
+            "text_any": [
+              "−2",
+              "−(2)"
+            ],
+            "normalize": "spaces"
+          }
+        }
+      ],
+      "answer": "**a.** 01010101 (flip every bit).\n\n**b.** 01010110 (1’s complement 01010101, plus 1).\n\n**c.** 2^8 = 256.\n\n**d.** 1010 starts with 1, so it is negative; flip every bit: 0101 = 5, so it is −5. Answer: −5\n\n**e.** 1110 starts with 1, so it is negative; its 2’s complement is 0010 = 2, so it is −2. Answer: −2",
+      "rubric": [
+        "1 point per box (5 total), all or nothing per box",
+        "1’s complement: every bit flipped; 2’s complement: 1’s complement + 1",
+        "signed values: the sign must be shown (−); a magnitude without the sign earns 0"
+      ]
+    },
+    {
+      "id": "numbers-009",
+      "type": "numbers",
+      "points": 5,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "complements",
+        "powers-of-2",
+        "signed-decode"
+      ],
+      "prompt": "For each question below, write your answer in the box.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "What is the one’s complement of (00011000)₂?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "11100111"
+          },
+          "rubric": "1 = all 8 bits correct (every bit flipped); 0 = otherwise",
+          "check": {
+            "text_any": [
+              "11100111"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "b",
+          "prompt": "What is the two’s complement of (00011000)₂?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "11101000"
+          },
+          "rubric": "1 = all bits correct (1’s complement + 1, or copy up to the first 1 from the right then flip); 0 = otherwise",
+          "check": {
+            "text_any": [
+              "11101000"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "c",
+          "prompt": "What is 2^13?",
+          "points": 1,
+          "answer_kind": "number",
+          "config": {
+            "label": "",
+            "unit": ""
+          },
+          "answer": {
+            "text": "8192"
+          },
+          "rubric": "1 = exact value; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "8192"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "d",
+          "prompt": "Assume **11110** is a signed one’s complement binary number. How do we write it as a signed-magnitude decimal number?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "−1"
+          },
+          "rubric": "1 = correct sign and magnitude (negative: flip all bits to get the magnitude); 0 = otherwise",
+          "check": {
+            "text_any": [
+              "−1",
+              "−(1)"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "e",
+          "prompt": "Assume **10011** is a signed two’s complement binary number. How do we write it as a signed-magnitude decimal number?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "−13"
+          },
+          "rubric": "1 = correct sign and magnitude (negative: take the 2’s complement to get the magnitude); 0 = otherwise",
+          "check": {
+            "text_any": [
+              "−13",
+              "−(13)"
+            ],
+            "normalize": "spaces"
+          }
+        }
+      ],
+      "answer": "**a.** 11100111 (flip every bit).\n\n**b.** 11101000 (1’s complement 11100111, plus 1).\n\n**c.** 2^13 = 8192.\n\n**d.** 11110 starts with 1, so it is negative; flip every bit: 00001 = 1, so it is −1. Answer: −1\n\n**e.** 10011 starts with 1, so it is negative; its 2’s complement is 01101 = 13, so it is −13. Answer: −13",
+      "rubric": [
+        "1 point per box (5 total), all or nothing per box",
+        "1’s complement: every bit flipped; 2’s complement: 1’s complement + 1",
+        "signed values: the sign must be shown (−); a magnitude without the sign earns 0"
+      ]
+    },
+    {
+      "id": "numbers-010",
+      "type": "numbers",
+      "points": 5,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "complements",
+        "powers-of-2",
+        "signed-decode"
+      ],
+      "prompt": "For each question below, write your answer in the box.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "What is the one’s complement of (01001111)₂?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "10110000"
+          },
+          "rubric": "1 = all 8 bits correct (every bit flipped); 0 = otherwise",
+          "check": {
+            "text_any": [
+              "10110000"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "b",
+          "prompt": "What is the two’s complement of (01001111)₂?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "10110001"
+          },
+          "rubric": "1 = all bits correct (1’s complement + 1, or copy up to the first 1 from the right then flip); 0 = otherwise",
+          "check": {
+            "text_any": [
+              "10110001"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "c",
+          "prompt": "What is 2^5?",
+          "points": 1,
+          "answer_kind": "number",
+          "config": {
+            "label": "",
+            "unit": ""
+          },
+          "answer": {
+            "text": "32"
+          },
+          "rubric": "1 = exact value; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "32"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "d",
+          "prompt": "Assume **1100** is a signed one’s complement binary number. How do we write it as a signed-magnitude decimal number?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "−3"
+          },
+          "rubric": "1 = correct sign and magnitude (negative: flip all bits to get the magnitude); 0 = otherwise",
+          "check": {
+            "text_any": [
+              "−3",
+              "−(3)"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "e",
+          "prompt": "Assume **1011** is a signed two’s complement binary number. How do we write it as a signed-magnitude decimal number?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "−5"
+          },
+          "rubric": "1 = correct sign and magnitude (negative: take the 2’s complement to get the magnitude); 0 = otherwise",
+          "check": {
+            "text_any": [
+              "−5",
+              "−(5)"
+            ],
+            "normalize": "spaces"
+          }
+        }
+      ],
+      "answer": "**a.** 10110000 (flip every bit).\n\n**b.** 10110001 (1’s complement 10110000, plus 1).\n\n**c.** 2^5 = 32.\n\n**d.** 1100 starts with 1, so it is negative; flip every bit: 0011 = 3, so it is −3. Answer: −3\n\n**e.** 1011 starts with 1, so it is negative; its 2’s complement is 0101 = 5, so it is −5. Answer: −5",
+      "rubric": [
+        "1 point per box (5 total), all or nothing per box",
+        "1’s complement: every bit flipped; 2’s complement: 1’s complement + 1",
+        "signed values: the sign must be shown (−); a magnitude without the sign earns 0"
+      ]
+    },
+    {
+      "id": "numbers-011",
+      "type": "numbers",
+      "points": 5,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "complements",
+        "powers-of-2",
+        "signed-decode"
+      ],
+      "prompt": "For each question below, write your answer in the box.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "What is the one’s complement of (11010000)₂?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "00101111"
+          },
+          "rubric": "1 = all 8 bits correct (every bit flipped); 0 = otherwise",
+          "check": {
+            "text_any": [
+              "00101111"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "b",
+          "prompt": "What is the two’s complement of (11010000)₂?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "00110000"
+          },
+          "rubric": "1 = all bits correct (1’s complement + 1, or copy up to the first 1 from the right then flip); 0 = otherwise",
+          "check": {
+            "text_any": [
+              "00110000"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "c",
+          "prompt": "What is 2^15?",
+          "points": 1,
+          "answer_kind": "number",
+          "config": {
+            "label": "",
+            "unit": ""
+          },
+          "answer": {
+            "text": "32768"
+          },
+          "rubric": "1 = exact value; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "32768"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "d",
+          "prompt": "Assume **10101** is a signed one’s complement binary number. How do we write it as a signed-magnitude decimal number?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "−10"
+          },
+          "rubric": "1 = correct sign and magnitude (negative: flip all bits to get the magnitude); 0 = otherwise",
+          "check": {
+            "text_any": [
+              "−10",
+              "−(10)"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "e",
+          "prompt": "Assume **11010** is a signed two’s complement binary number. How do we write it as a signed-magnitude decimal number?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "−6"
+          },
+          "rubric": "1 = correct sign and magnitude (negative: take the 2’s complement to get the magnitude); 0 = otherwise",
+          "check": {
+            "text_any": [
+              "−6",
+              "−(6)"
+            ],
+            "normalize": "spaces"
+          }
+        }
+      ],
+      "answer": "**a.** 00101111 (flip every bit).\n\n**b.** 00110000 (1’s complement 00101111, plus 1).\n\n**c.** 2^15 = 32768.\n\n**d.** 10101 starts with 1, so it is negative; flip every bit: 01010 = 10, so it is −10. Answer: −10\n\n**e.** 11010 starts with 1, so it is negative; its 2’s complement is 00110 = 6, so it is −6. Answer: −6",
+      "rubric": [
+        "1 point per box (5 total), all or nothing per box",
+        "1’s complement: every bit flipped; 2’s complement: 1’s complement + 1",
+        "signed values: the sign must be shown (−); a magnitude without the sign earns 0"
+      ]
+    },
+    {
+      "id": "numbers-012",
+      "type": "numbers",
+      "points": 5,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "complements",
+        "powers-of-2",
+        "signed-decode"
+      ],
+      "prompt": "For each question below, write your answer in the box.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "What is the one’s complement of (00000001)₂?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "11111110"
+          },
+          "rubric": "1 = all 8 bits correct (every bit flipped); 0 = otherwise",
+          "check": {
+            "text_any": [
+              "11111110"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "b",
+          "prompt": "What is the two’s complement of (00000001)₂?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "11111111"
+          },
+          "rubric": "1 = all bits correct (1’s complement + 1, or copy up to the first 1 from the right then flip); 0 = otherwise",
+          "check": {
+            "text_any": [
+              "11111111"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "c",
+          "prompt": "What is 2^16?",
+          "points": 1,
+          "answer_kind": "number",
+          "config": {
+            "label": "",
+            "unit": ""
+          },
+          "answer": {
+            "text": "65536"
+          },
+          "rubric": "1 = exact value; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "65536"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "d",
+          "prompt": "Assume **0111** is a signed one’s complement binary number. How do we write it as a signed-magnitude decimal number?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "+7"
+          },
+          "rubric": "1 = correct sign and magnitude (negative: flip all bits to get the magnitude); 0 = otherwise",
+          "check": {
+            "text_any": [
+              "+7",
+              "7"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "e",
+          "prompt": "Assume **1101** is a signed two’s complement binary number. How do we write it as a signed-magnitude decimal number?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "−3"
+          },
+          "rubric": "1 = correct sign and magnitude (negative: take the 2’s complement to get the magnitude); 0 = otherwise",
+          "check": {
+            "text_any": [
+              "−3",
+              "−(3)"
+            ],
+            "normalize": "spaces"
+          }
+        }
+      ],
+      "answer": "**a.** 11111110 (flip every bit).\n\n**b.** 11111111 (1’s complement 11111110, plus 1).\n\n**c.** 2^16 = 65536.\n\n**d.** 0111 starts with 0, so it is positive: 0111 = 7. Answer: +7\n\n**e.** 1101 starts with 1, so it is negative; its 2’s complement is 0011 = 3, so it is −3. Answer: −3",
+      "rubric": [
+        "1 point per box (5 total), all or nothing per box",
+        "1’s complement: every bit flipped; 2’s complement: 1’s complement + 1",
+        "signed values: the sign must be shown (−); a magnitude without the sign earns 0"
+      ]
+    },
+    {
+      "id": "numbers-013",
+      "type": "numbers",
+      "points": 5,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "complements",
+        "powers-of-2",
+        "signed-decode"
+      ],
+      "prompt": "For each question below, write your answer in the box.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "What is the one’s complement of (01100110)₂?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "10011001"
+          },
+          "rubric": "1 = all 8 bits correct (every bit flipped); 0 = otherwise",
+          "check": {
+            "text_any": [
+              "10011001"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "b",
+          "prompt": "What is the two’s complement of (01100110)₂?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "10011010"
+          },
+          "rubric": "1 = all bits correct (1’s complement + 1, or copy up to the first 1 from the right then flip); 0 = otherwise",
+          "check": {
+            "text_any": [
+              "10011010"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "c",
+          "prompt": "What is 2^4?",
+          "points": 1,
+          "answer_kind": "number",
+          "config": {
+            "label": "",
+            "unit": ""
+          },
+          "answer": {
+            "text": "16"
+          },
+          "rubric": "1 = exact value; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "16"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "d",
+          "prompt": "Assume **1110** is a signed one’s complement binary number. How do we write it as a signed-magnitude decimal number?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "−1"
+          },
+          "rubric": "1 = correct sign and magnitude (negative: flip all bits to get the magnitude); 0 = otherwise",
+          "check": {
+            "text_any": [
+              "−1",
+              "−(1)"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "e",
+          "prompt": "Assume **1000** is a signed two’s complement binary number. How do we write it as a signed-magnitude decimal number?",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "−8"
+          },
+          "rubric": "1 = correct sign and magnitude (negative: take the 2’s complement to get the magnitude); 0 = otherwise",
+          "check": {
+            "text_any": [
+              "−8",
+              "−(8)"
+            ],
+            "normalize": "spaces"
+          }
+        }
+      ],
+      "answer": "**a.** 10011001 (flip every bit).\n\n**b.** 10011010 (1’s complement 10011001, plus 1).\n\n**c.** 2^4 = 16.\n\n**d.** 1110 starts with 1, so it is negative; flip every bit: 0001 = 1, so it is −1. Answer: −1\n\n**e.** 1000 starts with 1, so it is negative; its 2’s complement is 1000 = 8, so it is −8. Answer: −8",
+      "rubric": [
+        "1 point per box (5 total), all or nothing per box",
+        "1’s complement: every bit flipped; 2’s complement: 1’s complement + 1",
+        "signed values: the sign must be shown (−); a magnitude without the sign earns 0"
+      ]
+    },
+    {
+      "id": "numbers-014",
+      "type": "numbers",
+      "points": 1,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "binary-counting"
+      ],
+      "prompt": "Write the numbers 16 to 23 (in order) as unsigned binary numbers that are 5 bits long.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "One 5-bit register per number, 16 first.",
+          "points": 1,
+          "answer_kind": "bits",
+          "config": {
+            "registers": [
+              {
+                "label": "16",
+                "width": 5
+              },
+              {
+                "label": "17",
+                "width": 5
+              },
+              {
+                "label": "18",
+                "width": 5
+              },
+              {
+                "label": "19",
+                "width": 5
+              },
+              {
+                "label": "20",
+                "width": 5
+              },
+              {
+                "label": "21",
+                "width": 5
+              },
+              {
+                "label": "22",
+                "width": 5
+              },
+              {
+                "label": "23",
+                "width": 5
+              }
+            ],
+            "labels": true
+          },
+          "answer": {
+            "registers": [
+              "10000",
+              "10001",
+              "10010",
+              "10011",
+              "10100",
+              "10101",
+              "10110",
+              "10111"
+            ]
+          },
+          "check": {
+            "registers": [
+              "10000",
+              "10001",
+              "10010",
+              "10011",
+              "10100",
+              "10101",
+              "10110",
+              "10111"
+            ]
+          },
+          "rubric": "1 = all eight correct and in order"
+        }
+      ],
+      "answer": "10000, 10001, 10010, 10011, 10100, 10101, 10110, 10111 (16 = 10000; then count up in the low 4 bits).",
+      "rubric": [
+        "1 = all correct, 5 bits each"
+      ]
+    },
+    {
+      "id": "numbers-015",
+      "type": "numbers",
+      "points": 3,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "base-conversion"
+      ],
+      "prompt": "Convert (156)₁₀ to binary, octal, and hexadecimal.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "(156)₁₀ in binary",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "10011100"
+          },
+          "rubric": "1 = exact bits",
+          "check": {
+            "text_any": [
+              "10011100",
+              "10011100₂",
+              "(10011100)2"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "b",
+          "prompt": "(156)₁₀ in octal",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "234"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "234",
+              "234₈",
+              "(234)8"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "c",
+          "prompt": "(156)₁₀ in hexadecimal",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "9C"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "9C",
+              "9C₁₆",
+              "0x9C"
+            ],
+            "normalize": "case"
+          }
+        }
+      ],
+      "answer": "Repeated division by 2 (remainders read bottom-up) gives (156)₁₀ = (10011100)₂. Group the bits in threes from the right: 010 011 100 → (234)₈. Group in fours: 1001 1100 → (9C)₁₆.",
+      "rubric": [
+        "1 point per base, exact digits",
+        "octal/hex may be done directly or by grouping the binary bits (3 / 4 from the binary point)"
+      ]
+    },
+    {
+      "id": "numbers-016",
+      "type": "numbers",
+      "points": 3,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "base-conversion"
+      ],
+      "prompt": "Convert (245)₁₀ to binary, octal, and hexadecimal.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "(245)₁₀ in binary",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "11110101"
+          },
+          "rubric": "1 = exact bits",
+          "check": {
+            "text_any": [
+              "11110101",
+              "11110101₂",
+              "(11110101)2"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "b",
+          "prompt": "(245)₁₀ in octal",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "365"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "365",
+              "365₈",
+              "(365)8"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "c",
+          "prompt": "(245)₁₀ in hexadecimal",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "F5"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "F5",
+              "F5₁₆",
+              "0xF5"
+            ],
+            "normalize": "case"
+          }
+        }
+      ],
+      "answer": "Repeated division by 2 (remainders read bottom-up) gives (245)₁₀ = (11110101)₂. Group the bits in threes from the right: 011 110 101 → (365)₈. Group in fours: 1111 0101 → (F5)₁₆.",
+      "rubric": [
+        "1 point per base, exact digits",
+        "octal/hex may be done directly or by grouping the binary bits (3 / 4 from the binary point)"
+      ]
+    },
+    {
+      "id": "numbers-017",
+      "type": "numbers",
+      "points": 3,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "base-conversion"
+      ],
+      "prompt": "Convert (99)₁₀ to binary, octal, and hexadecimal.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "(99)₁₀ in binary",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "1100011"
+          },
+          "rubric": "1 = exact bits",
+          "check": {
+            "text_any": [
+              "1100011",
+              "1100011₂",
+              "(1100011)2"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "b",
+          "prompt": "(99)₁₀ in octal",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "143"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "143",
+              "143₈",
+              "(143)8"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "c",
+          "prompt": "(99)₁₀ in hexadecimal",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "63"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "63",
+              "63₁₆",
+              "0x63"
+            ],
+            "normalize": "case"
+          }
+        }
+      ],
+      "answer": "Repeated division by 2 (remainders read bottom-up) gives (99)₁₀ = (1100011)₂. Group the bits in threes from the right: 001 100 011 → (143)₈. Group in fours: 0110 0011 → (63)₁₆.",
+      "rubric": [
+        "1 point per base, exact digits",
+        "octal/hex may be done directly or by grouping the binary bits (3 / 4 from the binary point)"
+      ]
+    },
+    {
+      "id": "numbers-018",
+      "type": "numbers",
+      "points": 3,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "base-conversion"
+      ],
+      "prompt": "Convert (1000)₁₀ to binary, octal, and hexadecimal.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "(1000)₁₀ in binary",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "1111101000"
+          },
+          "rubric": "1 = exact bits",
+          "check": {
+            "text_any": [
+              "1111101000",
+              "1111101000₂",
+              "(1111101000)2"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "b",
+          "prompt": "(1000)₁₀ in octal",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "1750"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "1750",
+              "1750₈",
+              "(1750)8"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "c",
+          "prompt": "(1000)₁₀ in hexadecimal",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "3E8"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "3E8",
+              "3E8₁₆",
+              "0x3E8"
+            ],
+            "normalize": "case"
+          }
+        }
+      ],
+      "answer": "Repeated division by 2 (remainders read bottom-up) gives (1000)₁₀ = (1111101000)₂. Group the bits in threes from the right: 001 111 101 000 → (1750)₈. Group in fours: 0011 1110 1000 → (3E8)₁₆.",
+      "rubric": [
+        "1 point per base, exact digits",
+        "octal/hex may be done directly or by grouping the binary bits (3 / 4 from the binary point)"
+      ]
+    },
+    {
+      "id": "numbers-019",
+      "type": "numbers",
+      "points": 3,
+      "difficulty": 1,
+      "source": "textbook-1.8",
+      "tags": [
+        "base-conversion",
+        "1.8"
+      ],
+      "prompt": "Convert (431)₁₀ to binary, octal, and hexadecimal.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "(431)₁₀ in binary",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "110101111"
+          },
+          "rubric": "1 = exact bits",
+          "check": {
+            "text_any": [
+              "110101111",
+              "110101111₂",
+              "(110101111)2"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "b",
+          "prompt": "(431)₁₀ in octal",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "657"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "657",
+              "657₈",
+              "(657)8"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "c",
+          "prompt": "(431)₁₀ in hexadecimal",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "1AF"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "1AF",
+              "1AF₁₆",
+              "0x1AF"
+            ],
+            "normalize": "case"
+          }
+        }
+      ],
+      "answer": "Repeated division by 2 (remainders read bottom-up) gives (431)₁₀ = (110101111)₂. Group the bits in threes from the right: 110 101 111 → (657)₈. Group in fours: 0001 1010 1111 → (1AF)₁₆.",
+      "rubric": [
+        "1 point per base, exact digits",
+        "octal/hex may be done directly or by grouping the binary bits (3 / 4 from the binary point)"
+      ]
+    },
+    {
+      "id": "numbers-020",
+      "type": "numbers",
+      "points": 4,
+      "difficulty": 1,
+      "source": "textbook-1.3",
+      "tags": [
+        "to-decimal",
+        "base-conversion"
+      ],
+      "prompt": "Convert each number to decimal.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "(4310)₅",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "580"
+          },
+          "rubric": "1 = exact decimal value",
+          "check": {
+            "text_any": [
+              "580"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "b",
+          "prompt": "(198)₁₂",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "260"
+          },
+          "rubric": "1 = exact decimal value",
+          "check": {
+            "text_any": [
+              "260"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "c",
+          "prompt": "(435)₈",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "285"
+          },
+          "rubric": "1 = exact decimal value",
+          "check": {
+            "text_any": [
+              "285"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "d",
+          "prompt": "(345)₆",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "137"
+          },
+          "rubric": "1 = exact decimal value",
+          "check": {
+            "text_any": [
+              "137"
+            ],
+            "normalize": "spaces"
+          }
+        }
+      ],
+      "answer": "(4310)₅ = 4×5^3 + 3×5^2 + 1×5^1 = 580\n\n(198)₁₂ = 1×12^2 + 9×12^1 + 8×12^0 = 260\n\n(435)₈ = 4×8^2 + 3×8^1 + 5×8^0 = 285\n\n(345)₆ = 3×6^2 + 4×6^1 + 5×6^0 = 137",
+      "rubric": [
+        "1 point per number, exact value (fractions as exact decimals)"
+      ]
+    },
+    {
+      "id": "numbers-021",
+      "type": "numbers",
+      "points": 4,
+      "difficulty": 1,
+      "source": "textbook-1.9",
+      "tags": [
+        "to-decimal",
+        "base-conversion"
+      ],
+      "prompt": "Convert each number to decimal.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "(10110.0101)₂",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "22.3125"
+          },
+          "rubric": "1 = exact decimal value",
+          "check": {
+            "text_any": [
+              "22.3125"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "b",
+          "prompt": "(16.5)₁₆",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "22.3125"
+          },
+          "rubric": "1 = exact decimal value",
+          "check": {
+            "text_any": [
+              "22.3125"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "c",
+          "prompt": "(26.24)₈",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "22.3125"
+          },
+          "rubric": "1 = exact decimal value",
+          "check": {
+            "text_any": [
+              "22.3125"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "d",
+          "prompt": "(1010.1101)₂",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "10.8125"
+          },
+          "rubric": "1 = exact decimal value",
+          "check": {
+            "text_any": [
+              "10.8125"
+            ],
+            "normalize": "spaces"
+          }
+        }
+      ],
+      "answer": "(10110.0101)₂ = 1×2^4 + 1×2^2 + 1×2^1 + 1×2^−2 + 1×2^−4 = 22.3125\n\n(16.5)₁₆ = 1×16^1 + 6×16^0 + 5×16^−1 = 22.3125\n\n(26.24)₈ = 2×8^1 + 6×8^0 + 2×8^−1 + 4×8^−2 = 22.3125\n\n(1010.1101)₂ = 1×2^3 + 1×2^1 + 1×2^−1 + 1×2^−2 + 1×2^−4 = 10.8125",
+      "rubric": [
+        "1 point per number, exact value (fractions as exact decimals)"
+      ]
+    },
+    {
+      "id": "numbers-022",
+      "type": "numbers",
+      "points": 4,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "to-decimal",
+        "base-conversion"
+      ],
+      "prompt": "Convert each number to decimal.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "(11011011)₂",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "219"
+          },
+          "rubric": "1 = exact decimal value",
+          "check": {
+            "text_any": [
+              "219"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "b",
+          "prompt": "(3F)₁₆",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "63"
+          },
+          "rubric": "1 = exact decimal value",
+          "check": {
+            "text_any": [
+              "63"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "c",
+          "prompt": "(777)₈",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "511"
+          },
+          "rubric": "1 = exact decimal value",
+          "check": {
+            "text_any": [
+              "511"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "d",
+          "prompt": "(101.11)₂",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "5.75"
+          },
+          "rubric": "1 = exact decimal value",
+          "check": {
+            "text_any": [
+              "5.75"
+            ],
+            "normalize": "spaces"
+          }
+        }
+      ],
+      "answer": "(11011011)₂ = 1×2^7 + 1×2^6 + 1×2^4 + 1×2^3 + 1×2^1 + 1×2^0 = 219\n\n(3F)₁₆ = 3×16^1 + 15×16^0 = 63\n\n(777)₈ = 7×8^2 + 7×8^1 + 7×8^0 = 511\n\n(101.11)₂ = 1×2^2 + 1×2^0 + 1×2^−1 + 1×2^−2 = 5.75",
+      "rubric": [
+        "1 point per number, exact value (fractions as exact decimals)"
+      ]
+    },
+    {
+      "id": "numbers-023",
+      "type": "numbers",
+      "points": 2,
+      "difficulty": 1,
+      "source": "textbook-1.7",
+      "tags": [
+        "hex",
+        "octal",
+        "1.7"
+      ],
+      "prompt": "Convert the hexadecimal number 64CD to binary, and then convert it from binary to octal.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "(64CD)₁₆ in binary",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "110010011001101"
+          },
+          "rubric": "1 = exact bits (leading 0 optional)",
+          "check": {
+            "text_any": [
+              "110010011001101",
+              "0110010011001101"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "b",
+          "prompt": "the same number in octal",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "62315"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "62315",
+              "062315"
+            ],
+            "normalize": "spaces"
+          }
+        }
+      ],
+      "answer": "Each hex digit → 4 bits: 6 = 0110, 4 = 0100, C = 1100, D = 1101 → 0110 0100 1100 1101. Regroup in threes from the right: 110 010 011 001 101 → (62315)₈.",
+      "rubric": [
+        "1 point each"
+      ]
+    },
+    {
+      "id": "numbers-024",
+      "type": "numbers",
+      "points": 3,
+      "difficulty": 1,
+      "source": "textbook-1.4",
+      "tags": [
+        "range",
+        "1.4"
+      ],
+      "prompt": "What is the largest binary number that can be expressed with 16 bits? What are the equivalent decimal and hexadecimal numbers?",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Largest 16-bit binary number",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "1111111111111111"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "1111111111111111"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "b",
+          "prompt": "Decimal",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "65535"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "65535",
+              "65,535",
+              "2^16-1"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "c",
+          "prompt": "Hexadecimal",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "FFFF"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "FFFF",
+              "0xFFFF"
+            ],
+            "normalize": "case"
+          }
+        }
+      ],
+      "answer": "All ones: 1111 1111 1111 1111 = 2¹⁶ − 1 = 65,535 = (FFFF)₁₆.",
+      "rubric": [
+        "1 point each"
+      ]
+    },
+    {
+      "id": "numbers-025",
+      "type": "numbers",
+      "points": 12,
+      "difficulty": 1,
+      "source": "textbook-1.14",
+      "tags": [
+        "complements",
+        "1.14"
+      ],
+      "prompt": "Obtain the 1’s and 2’s complements of the following 8-bit binary numbers.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "1’s complement of 00010000",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "11101111"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "11101111"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "b",
+          "prompt": "2’s complement of 00010000",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "11110000"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "11110000"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "c",
+          "prompt": "1’s complement of 00000000",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "11111111"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "11111111"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "d",
+          "prompt": "2’s complement of 00000000",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "00000000"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "00000000"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "e",
+          "prompt": "1’s complement of 11011010",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "00100101"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "00100101"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "f",
+          "prompt": "2’s complement of 11011010",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "00100110"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "00100110"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "g",
+          "prompt": "1’s complement of 10101010",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "01010101"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "01010101"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "h",
+          "prompt": "2’s complement of 10101010",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "01010110"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "01010110"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "i",
+          "prompt": "1’s complement of 10000101",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "01111010"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "01111010"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "j",
+          "prompt": "2’s complement of 10000101",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "01111011"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "01111011"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "k",
+          "prompt": "1’s complement of 11111111",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "00000000"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "00000000"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "l",
+          "prompt": "2’s complement of 11111111",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "00000001"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "00000001"
+            ],
+            "normalize": "spaces"
+          }
+        }
+      ],
+      "answer": "00010000: 1’s = 11101111, 2’s = 11110000\n\n00000000: 1’s = 11111111, 2’s = 00000000\n\n11011010: 1’s = 00100101, 2’s = 00100110\n\n10101010: 1’s = 01010101, 2’s = 01010110\n\n10000101: 1’s = 01111010, 2’s = 01111011\n\n11111111: 1’s = 00000000, 2’s = 00000001\n\nNote 00000000: the 2’s complement is 00000000 (the carry out of 11111111 + 1 is discarded).",
+      "rubric": [
+        "1 point per box; all 8 bits must be correct"
+      ]
+    },
+    {
+      "id": "numbers-026",
+      "type": "numbers",
+      "points": 4,
+      "difficulty": 2,
+      "source": "textbook-1.16",
+      "tags": [
+        "complements",
+        "hex",
+        "1.16"
+      ],
+      "prompt": "(a) Find the 16’s complement of C3DF. (b) Convert C3DF to binary. (c) Find the 2’s complement of the result in (b). (d) Convert the answer in (c) to hexadecimal and compare with (a).",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "16’s complement of (C3DF)₁₆",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "3C21"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "3C21"
+            ],
+            "normalize": "case"
+          }
+        },
+        {
+          "id": "b",
+          "prompt": "(C3DF)₁₆ in binary",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "1100001111011111"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "1100001111011111"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "c",
+          "prompt": "2’s complement of (b)",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "0011110000100001"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "0011110000100001"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "d",
+          "prompt": "(c) in hexadecimal",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "3C21"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "3C21"
+            ],
+            "normalize": "case"
+          }
+        }
+      ],
+      "answer": "15’s complement of C3DF = 3C20 (each digit from F); +1 → 3C21. C3DF = 1100 0011 1101 1111; its 2’s complement = 0011 1100 0010 0001 = (3C21)₁₆, the same as (a).",
+      "rubric": [
+        "1 point each"
+      ]
+    },
+    {
+      "id": "numbers-027",
+      "type": "numbers",
+      "points": 8,
+      "difficulty": 1,
+      "source": "textbook-1.15",
+      "tags": [
+        "complements",
+        "decimal",
+        "1.15"
+      ],
+      "prompt": "Find the 9’s and the 10’s complement of the following 8-digit decimal numbers.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "9’s complement of 25478036",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "74521963"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "74521963"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "b",
+          "prompt": "10’s complement of 25478036",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "74521964"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "74521964"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "c",
+          "prompt": "9’s complement of 63325600",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "36674399"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "36674399"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "d",
+          "prompt": "10’s complement of 63325600",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "36674400"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "36674400"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "e",
+          "prompt": "9’s complement of 25000000",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "74999999"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "74999999"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "f",
+          "prompt": "10’s complement of 25000000",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "75000000"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "75000000"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "g",
+          "prompt": "9’s complement of 00000000",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "99999999"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "99999999"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "h",
+          "prompt": "10’s complement of 00000000",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "00000000"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "00000000"
+            ],
+            "normalize": "spaces"
+          }
+        }
+      ],
+      "answer": "9’s complement: subtract each digit from 9. 10’s complement: 9’s complement + 1 (or 10⁸ − N).\n\n- 25478036: 9’s = 74521963, 10’s = 74521964\n- 63325600: 9’s = 36674399, 10’s = 36674400\n- 25000000: 9’s = 74999999, 10’s = 75000000\n- 00000000: 9’s = 99999999, 10’s = 00000000",
+      "rubric": [
+        "1 point per box"
+      ]
+    },
+    {
+      "id": "numbers-028",
+      "type": "numbers",
+      "points": 4,
+      "difficulty": 2,
+      "source": "textbook-1.18",
+      "tags": [
+        "complements",
+        "subtraction",
+        "1.18"
+      ],
+      "prompt": "Perform subtraction on the given **unsigned** binary numbers using the 2’s complement of the subtrahend. Where the result should be negative, find its 2’s complement and affix a minus sign.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "10011 − 10010",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "1"
+          },
+          "rubric": "1 = correct result (negative results as −magnitude)",
+          "check": {
+            "text_any": [
+              "1",
+              "00001"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "b",
+          "prompt": "100010 − 100110",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "−100"
+          },
+          "rubric": "1 = correct result (negative results as −magnitude)",
+          "check": {
+            "text_any": [
+              "−100",
+              "-000100"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "c",
+          "prompt": "1001 − 110101",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "−101100"
+          },
+          "rubric": "1 = correct result (negative results as −magnitude)",
+          "check": {
+            "text_any": [
+              "−101100"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "d",
+          "prompt": "101000 − 10101",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "10011"
+          },
+          "rubric": "1 = correct result (negative results as −magnitude)",
+          "check": {
+            "text_any": [
+              "10011",
+              "010011"
+            ],
+            "normalize": "spaces"
+          }
+        }
+      ],
+      "answer": "**a.** 10011 + 01110 (2’s complement of 10010) = 100001; the end carry is discarded → 1.\n\n**b.** 100010 + 011010 = 111100; no end carry, so the result is negative: take the 2’s complement → −100.\n\n**c.** 001001 + 001011 = 010100; no end carry, so the result is negative: take the 2’s complement → −101100.\n\n**d.** 101000 + 101011 (2’s complement of 010101) = 1010011; the end carry is discarded → 10011.",
+      "rubric": [
+        "1 point per subtraction; must use the 2’s-complement method (shown work)",
+        "end carry → positive result; no end carry → negative, re-complement"
+      ]
+    },
+    {
+      "id": "numbers-029",
+      "type": "numbers",
+      "points": 4,
+      "difficulty": 2,
+      "source": "textbook-1.12",
+      "tags": [
+        "arithmetic",
+        "1.12"
+      ],
+      "prompt": "Add and multiply the following numbers without converting them to decimal: (a) binary 1011 and 101; (b) hexadecimal 2E and 34.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "1011 + 101 (binary)",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "10000"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "10000"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "b",
+          "prompt": "1011 × 101 (binary)",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "110111"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "110111"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "c",
+          "prompt": "2E + 34 (hex)",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "62"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "62"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "d",
+          "prompt": "2E × 34 (hex)",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "958"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "958"
+            ],
+            "normalize": "spaces"
+          }
+        }
+      ],
+      "answer": "(a) 1011 + 101 = 10000 (11 + 5 = 16); 1011 × 101 = 1011 + 101100 = 110111 (55).\n\n(b) 2E + 34: E + 4 = 18 = 12₁₆ → write 2 carry 1; 2 + 3 + 1 = 6 → 62₁₆. 2E × 34 = 2E×4 = B8, 2E×30 = 8A0; B8 + 8A0 = 958₁₆ (46 × 52 = 2392).",
+      "rubric": [
+        "1 point each"
+      ]
+    },
+    {
+      "id": "numbers-030",
+      "type": "numbers",
+      "points": 3,
+      "difficulty": 2,
+      "source": "generated",
+      "tags": [
+        "fractions",
+        "base-conversion"
+      ],
+      "prompt": "Convert (41.6875)₁₀ to binary, octal, and hexadecimal.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "binary",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "101001.1011"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "101001.1011"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "b",
+          "prompt": "octal",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "51.54"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "51.54"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "c",
+          "prompt": "hexadecimal",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "29.B"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "29.B"
+            ],
+            "normalize": "case"
+          }
+        }
+      ],
+      "answer": "Integer part: 41 = 101001. Fraction: 0.6875×2 = 1.375 → 1; 0.375×2 = 0.75 → 0; 0.75×2 = 1.5 → 1; 0.5×2 = 1.0 → 1 → .1011. So 101001.1011₂. Octal: 101 001 . 101 100 → 51.54₈. Hex: 0010 1001 . 1011 → 29.B₁₆.",
+      "rubric": [
+        "1 point per base; integer and fraction parts both required"
+      ]
+    },
+    {
+      "id": "numbers-031",
+      "type": "numbers",
+      "points": 2,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "fractions"
+      ],
+      "prompt": "Convert (0.8125)₁₀ and (12.375)₁₀ to binary.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "(0.8125)₁₀",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "0.1101"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "0.1101",
+              ".1101"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "b",
+          "prompt": "(12.375)₁₀",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "1100.011"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "1100.011"
+            ],
+            "normalize": "spaces"
+          }
+        }
+      ],
+      "answer": "Multiply the fraction by 2 and keep the integer parts: 0.8125 → 1 (0.625) → 1 (0.25) → 0 (0.5) → 1 → 0.1101. 12 = 1100 and 0.375 → 0 (0.75) → 1 (0.5) → 1 → .011, so 1100.011.",
+      "rubric": [
+        "1 point each"
+      ]
+    },
+    {
+      "id": "numbers-032",
+      "type": "numbers",
+      "points": 3,
+      "difficulty": 2,
+      "source": "textbook-1.5",
+      "tags": [
+        "bases",
+        "1.5"
+      ],
+      "prompt": "Determine the base of the numbers in each case for the following operations to be correct: (a) 14/2 = 5, (b) 54/4 = 13, (c) 24 + 17 = 40.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "14/2 = 5: base",
+          "points": 1,
+          "answer_kind": "number",
+          "config": {
+            "label": "",
+            "unit": ""
+          },
+          "answer": {
+            "text": "6"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "6"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "b",
+          "prompt": "54/4 = 13: base",
+          "points": 1,
+          "answer_kind": "number",
+          "config": {
+            "label": "",
+            "unit": ""
+          },
+          "answer": {
+            "text": "8"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "8"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "c",
+          "prompt": "24 + 17 = 40: base",
+          "points": 1,
+          "answer_kind": "number",
+          "config": {
+            "label": "",
+            "unit": ""
+          },
+          "answer": {
+            "text": "11"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "11"
+            ],
+            "normalize": "spaces"
+          }
+        }
+      ],
+      "answer": "(a) (b + 4)/2 = 5 → b = 6. (b) (5b + 4)/4 = b + 3 → b = 8. (c) (2b + 4) + (b + 7) = 4b → b = 11.",
+      "rubric": [
+        "1 point each, with the equation shown"
+      ]
+    },
+    {
+      "id": "numbers-033",
+      "type": "numbers",
+      "points": 3,
+      "difficulty": 1,
+      "source": "textbook-1.2",
+      "tags": [
+        "powers-of-2",
+        "1.2"
+      ],
+      "prompt": "What is the exact number of bytes in a system that contains (a) 32K bytes, (b) 64M bytes? (c) What is 2¹⁶?",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "32K bytes =",
+          "points": 1,
+          "answer_kind": "number",
+          "config": {
+            "label": "",
+            "unit": ""
+          },
+          "answer": {
+            "text": "32768"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "32768",
+              "32,768",
+              "2^15"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "b",
+          "prompt": "64M bytes =",
+          "points": 1,
+          "answer_kind": "number",
+          "config": {
+            "label": "",
+            "unit": ""
+          },
+          "answer": {
+            "text": "67108864"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "67108864",
+              "67,108,864",
+              "2^26"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "c",
+          "prompt": "2^16 =",
+          "points": 1,
+          "answer_kind": "number",
+          "config": {
+            "label": "",
+            "unit": ""
+          },
+          "answer": {
+            "text": "65536"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "65536",
+              "65,536"
+            ],
+            "normalize": "spaces"
+          }
+        }
+      ],
+      "answer": "K = 2¹⁰ = 1024 and M = 2²⁰. (a) 32K = 2⁵·2¹⁰ = 2¹⁵ = 32,768. (b) 64M = 2⁶·2²⁰ = 2²⁶ = 67,108,864. (c) 2¹⁶ = 65,536.",
+      "rubric": [
+        "1 point each"
+      ]
+    },
+    {
+      "id": "numbers-034",
+      "type": "numbers",
+      "points": 3,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "complements",
+        "powers-of-2"
+      ],
+      "prompt": "Quiz 1 style, quick fire.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "One’s complement of (1101100)₂",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "0010011"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "0010011"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "b",
+          "prompt": "Two’s complement of (1101100)₂",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "0010100"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "0010100"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "c",
+          "prompt": "2^7 =",
+          "points": 1,
+          "answer_kind": "number",
+          "config": {
+            "label": "",
+            "unit": ""
+          },
+          "answer": {
+            "text": "128"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "128"
+            ],
+            "normalize": "spaces"
+          }
+        }
+      ],
+      "answer": "a: 0010011; b: 0010100 (1’s complement + 1); c: 128.",
+      "rubric": [
+        "1 point each"
+      ]
+    },
+    {
+      "id": "numbers-035",
+      "type": "numbers",
+      "points": 3,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "complements",
+        "powers-of-2"
+      ],
+      "prompt": "Quiz 1 style, quick fire.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "One’s complement of (10000000)₂",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "01111111"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "01111111"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "b",
+          "prompt": "Two’s complement of (10000000)₂",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "10000000"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "10000000"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "c",
+          "prompt": "2^11 =",
+          "points": 1,
+          "answer_kind": "number",
+          "config": {
+            "label": "",
+            "unit": ""
+          },
+          "answer": {
+            "text": "2048"
+          },
+          "rubric": "1 = correct; 0 = otherwise",
+          "check": {
+            "text_any": [
+              "2048"
+            ],
+            "normalize": "spaces"
+          }
+        }
+      ],
+      "answer": "a: 01111111; b: 10000000 (1’s complement + 1); c: 2048.",
+      "rubric": [
+        "1 point each"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+ "kind": "circuit",
+ "caption": "Mano Fig. 4.27: F(x,y,z) = Σ(1,2,6,7) with a 4x1 MUX",
+ "components": [
+  {
+   "id": "x",
+   "type": "IN",
+   "name": "x",
+   "x": 40,
+   "y": 40
+  },
+  {
+   "id": "y",
+   "type": "IN",
+   "name": "y",
+   "x": 40,
+   "y": 120
+  },
+  {
+   "id": "z",
+   "type": "IN",
+   "name": "z",
+   "x": 40,
+   "y": 200
+  },
+  {
+   "id": "mux",
+   "type": "MUX",
+   "size": 4,
+   "x": 320,
+   "y": 40
+  },
+  {
+   "id": "g1",
+   "type": "NOT",
+   "x": 180,
+   "y": 40
+  },
+  {
+   "id": "k0",
+   "type": "CONST",
+   "value": 0,
+   "x": 40,
+   "y": 280
+  },
+  {
+   "id": "k1",
+   "type": "CONST",
+   "value": 1,
+   "x": 40,
+   "y": 360
+  },
+  {
+   "id": "o_F",
+   "type": "OUT",
+   "name": "F",
+   "x": 600,
+   "y": 40
+  }
+ ],
+ "wires": [
+  {
+   "from": "y.out",
+   "to": "mux.s0"
+  },
+  {
+   "from": "x.out",
+   "to": "mux.s1"
+  },
+  {
+   "from": "z.out",
+   "to": "mux.i0"
+  },
+  {
+   "from": "z.out",
+   "to": "g1.in"
+  },
+  {
+   "from": "g1.out",
+   "to": "mux.i1"
+  },
+  {
+   "from": "k0.out",
+   "to": "mux.i2"
+  },
+  {
+   "from": "k1.out",
+   "to": "mux.i3"
+  },
+  {
+   "from": "mux.y",
+   "to": "o_F.in"
+  }
+ ],
+ "meta": {
+  "source": "Mano 5e Fig. 4.27 (p.161)",
+  "answer": {
+   "data": [
+    "z",
+    "z'",
+    "0",
+    "1"
+   ]
+  }
+ }
+}

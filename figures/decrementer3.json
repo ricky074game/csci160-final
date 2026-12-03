@@ -1,0 +1,337 @@
+{
+ "kind": "circuit",
+ "caption": "3-bit decrementer from half adders and inverters",
+ "components": [
+  {
+   "id": "A2",
+   "type": "IN",
+   "name": "A2",
+   "orient": "down",
+   "x": 80,
+   "y": 30
+  },
+  {
+   "id": "A1",
+   "type": "IN",
+   "name": "A1",
+   "orient": "down",
+   "x": 280,
+   "y": 30
+  },
+  {
+   "id": "A0",
+   "type": "IN",
+   "name": "A0",
+   "orient": "down",
+   "x": 480,
+   "y": 30
+  },
+  {
+   "id": "k1",
+   "type": "CONST",
+   "value": 1,
+   "x": 550,
+   "y": 140
+  },
+  {
+   "id": "na0",
+   "type": "NOT",
+   "x": 510,
+   "y": 90
+  },
+  {
+   "id": "ha0",
+   "type": "HA",
+   "orient": "down",
+   "x": 560,
+   "y": 180
+  },
+  {
+   "id": "nd0",
+   "type": "NOT",
+   "x": 580,
+   "y": 290
+  },
+  {
+   "id": "o_D0",
+   "type": "OUT",
+   "name": "D0",
+   "orient": "down",
+   "x": 640,
+   "y": 330
+  },
+  {
+   "id": "na1",
+   "type": "NOT",
+   "x": 310,
+   "y": 90
+  },
+  {
+   "id": "ha1",
+   "type": "HA",
+   "orient": "down",
+   "x": 360,
+   "y": 180
+  },
+  {
+   "id": "nd1",
+   "type": "NOT",
+   "x": 380,
+   "y": 290
+  },
+  {
+   "id": "o_D1",
+   "type": "OUT",
+   "name": "D1",
+   "orient": "down",
+   "x": 440,
+   "y": 330
+  },
+  {
+   "id": "na2",
+   "type": "NOT",
+   "x": 110,
+   "y": 90
+  },
+  {
+   "id": "ha2",
+   "type": "HA",
+   "orient": "down",
+   "x": 160,
+   "y": 180
+  },
+  {
+   "id": "nd2",
+   "type": "NOT",
+   "x": 180,
+   "y": 290
+  },
+  {
+   "id": "o_D2",
+   "type": "OUT",
+   "name": "D2",
+   "orient": "down",
+   "x": 240,
+   "y": 330
+  },
+  {
+   "id": "o_B3",
+   "type": "OUT",
+   "name": "B3",
+   "orient": "down",
+   "x": 110,
+   "y": 330
+  }
+ ],
+ "wires": [
+  {
+   "from": "A0.out",
+   "to": "na0.in",
+   "points": [
+    [
+     490,
+     100
+    ]
+   ]
+  },
+  {
+   "from": "na0.out",
+   "to": "ha0.a",
+   "points": [
+    [
+     610,
+     100
+    ]
+   ]
+  },
+  {
+   "from": "k1.out",
+   "to": "ha0.b",
+   "points": [
+    [
+     590,
+     150
+    ]
+   ]
+  },
+  {
+   "from": "ha0.s",
+   "to": "nd0.in",
+   "points": [
+    [
+     600,
+     280
+    ],
+    [
+     570,
+     280
+    ],
+    [
+     570,
+     300
+    ]
+   ]
+  },
+  {
+   "from": "nd0.out",
+   "to": "o_D0.in",
+   "points": [
+    [
+     650,
+     300
+    ]
+   ]
+  },
+  {
+   "from": "A1.out",
+   "to": "na1.in",
+   "points": [
+    [
+     290,
+     100
+    ]
+   ]
+  },
+  {
+   "from": "na1.out",
+   "to": "ha1.a",
+   "points": [
+    [
+     410,
+     100
+    ]
+   ]
+  },
+  {
+   "from": "ha0.c",
+   "to": "ha1.b",
+   "points": [
+    [
+     540,
+     220
+    ],
+    [
+     540,
+     150
+    ],
+    [
+     390,
+     150
+    ]
+   ]
+  },
+  {
+   "from": "ha1.s",
+   "to": "nd1.in",
+   "points": [
+    [
+     400,
+     280
+    ],
+    [
+     370,
+     280
+    ],
+    [
+     370,
+     300
+    ]
+   ]
+  },
+  {
+   "from": "nd1.out",
+   "to": "o_D1.in",
+   "points": [
+    [
+     450,
+     300
+    ]
+   ]
+  },
+  {
+   "from": "A2.out",
+   "to": "na2.in",
+   "points": [
+    [
+     90,
+     100
+    ]
+   ]
+  },
+  {
+   "from": "na2.out",
+   "to": "ha2.a",
+   "points": [
+    [
+     210,
+     100
+    ]
+   ]
+  },
+  {
+   "from": "ha1.c",
+   "to": "ha2.b",
+   "points": [
+    [
+     340,
+     220
+    ],
+    [
+     340,
+     150
+    ],
+    [
+     190,
+     150
+    ]
+   ]
+  },
+  {
+   "from": "ha2.s",
+   "to": "nd2.in",
+   "points": [
+    [
+     200,
+     280
+    ],
+    [
+     170,
+     280
+    ],
+    [
+     170,
+     300
+    ]
+   ]
+  },
+  {
+   "from": "nd2.out",
+   "to": "o_D2.in",
+   "points": [
+    [
+     250,
+     300
+    ]
+   ]
+  },
+  {
+   "from": "ha2.c",
+   "to": "o_B3.in",
+   "points": [
+    [
+     120,
+     220
+    ]
+   ]
+  }
+ ],
+ "meta": {
+  "source": "final-s25 Part II Q2; final-f25 Part I Q2",
+  "answer": {
+   "D0": "A0'",
+   "D1": "A1 ⊕ A0'",
+   "D2": "A2 ⊕ A1'A0'",
+   "B3": "A2'A1'A0'"
+  }
+ }
+}

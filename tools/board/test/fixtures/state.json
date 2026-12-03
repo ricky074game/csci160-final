@@ -1,0 +1,1 @@
+{"kind":"statediagram","caption":"Sequence detector","states":[{"id":"S0"},{"id":"S1"},{"id":"S2"}],"transitions":[{"from":"S0","to":"S0","label":"0/0"},{"from":"S0","to":"S1","label":"1/0"},{"from":"S1","to":"S2","label":"1/0"},{"from":"S1","to":"S0","label":"0/0"},{"from":"S2","to":"S2","label":"1/1"},{"from":"S2","to":"S0","label":"0/0"}],"initial":"S0"}

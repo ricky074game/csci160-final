@@ -1,0 +1,27 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python tools/study.py:*)",
+      "Bash(python3 tools/study.py:*)",
+      "Bash(python -I tools/study.py:*)",
+      "Bash(python3 -I tools/study.py:*)",
+      "Bash(python tools/numsys.py:*)",
+      "Bash(python3 tools/numsys.py:*)",
+      "Bash(python tools/boolalg.py:*)",
+      "Bash(python3 tools/boolalg.py:*)",
+      "Bash(python tools/circuits.py:*)",
+      "Bash(python3 tools/circuits.py:*)",
+      "Bash(python tools/seqlogic.py:*)",
+      "Bash(python3 tools/seqlogic.py:*)",
+      "Bash(python tools/grade.py:*)",
+      "Bash(python3 tools/grade.py:*)",
+      "Bash(python tools/board.py:*)",
+      "Bash(python3 tools/board.py:*)",
+      "Read(./**)",
+      "Edit(./bank/**)",
+      "Edit(./progress/**)",
+      "Edit(./scratch/**)",
+      "Write(./scratch/**)"
+    ]
+  }
+}

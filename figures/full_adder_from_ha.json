@@ -1,0 +1,181 @@
+{
+ "kind": "circuit",
+ "caption": "Mano Fig. 4.8: full adder with two half adders and an OR gate",
+ "components": [
+  {
+   "id": "x",
+   "type": "IN",
+   "name": "x",
+   "x": 40,
+   "y": 60
+  },
+  {
+   "id": "y",
+   "type": "IN",
+   "name": "y",
+   "x": 40,
+   "y": 140
+  },
+  {
+   "id": "z",
+   "type": "IN",
+   "name": "z",
+   "x": 40,
+   "y": 220
+  },
+  {
+   "id": "g1",
+   "type": "XOR",
+   "n": 2,
+   "label": "x⊕y",
+   "x": 160,
+   "y": 80
+  },
+  {
+   "id": "g2",
+   "type": "AND",
+   "n": 2,
+   "label": "xy",
+   "x": 160,
+   "y": 180
+  },
+  {
+   "id": "g3",
+   "type": "XOR",
+   "n": 2,
+   "x": 320,
+   "y": 100
+  },
+  {
+   "id": "g4",
+   "type": "AND",
+   "n": 2,
+   "label": "(x⊕y)z",
+   "x": 320,
+   "y": 200
+  },
+  {
+   "id": "g5",
+   "type": "OR",
+   "n": 2,
+   "x": 460,
+   "y": 220
+  },
+  {
+   "id": "o_S",
+   "type": "OUT",
+   "name": "S",
+   "x": 580,
+   "y": 100
+  },
+  {
+   "id": "o_C",
+   "type": "OUT",
+   "name": "C",
+   "x": 580,
+   "y": 220
+  }
+ ],
+ "wires": [
+  {
+   "from": "x.out",
+   "to": "g1.in0"
+  },
+  {
+   "from": "y.out",
+   "to": "g1.in1"
+  },
+  {
+   "from": "x.out",
+   "to": "g2.in0"
+  },
+  {
+   "from": "y.out",
+   "to": "g2.in1"
+  },
+  {
+   "from": "g1.out",
+   "to": "g3.in0"
+  },
+  {
+   "from": "z.out",
+   "to": "g3.in1"
+  },
+  {
+   "from": "g1.out",
+   "to": "g4.in0"
+  },
+  {
+   "from": "z.out",
+   "to": "g4.in1"
+  },
+  {
+   "from": "g4.out",
+   "to": "g5.in0"
+  },
+  {
+   "from": "g2.out",
+   "to": "g5.in1"
+  },
+  {
+   "from": "g3.out",
+   "to": "o_S.in"
+  },
+  {
+   "from": "g5.out",
+   "to": "o_C.in"
+  }
+ ],
+ "meta": {
+  "source": "Mano 5e Fig. 4.8 (p.137); Quiz 7",
+  "answer": {
+   "S": "(x ⊕ y) ⊕ z",
+   "C": "(x ⊕ y)z + xy",
+   "truth_table": {
+    "inputs": [
+     "x",
+     "y",
+     "z"
+    ],
+    "outputs": [
+     "C",
+     "S"
+    ],
+    "rows": [
+     [
+      "0",
+      "0"
+     ],
+     [
+      "0",
+      "1"
+     ],
+     [
+      "0",
+      "1"
+     ],
+     [
+      "1",
+      "0"
+     ],
+     [
+      "0",
+      "1"
+     ],
+     [
+      "1",
+      "0"
+     ],
+     [
+      "1",
+      "0"
+     ],
+     [
+      "1",
+      "1"
+     ]
+    ]
+   }
+  }
+ }
+}

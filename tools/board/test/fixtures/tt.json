@@ -1,0 +1,1 @@
+{"kind":"truthtable","caption":"Full adder","inputs":["x","y","z"],"outputs":["C","S"],"function":{"C":"xy+xz+yz","S":"x^y^z"}}

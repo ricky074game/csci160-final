@@ -1,0 +1,131 @@
+{
+ "kind": "circuit",
+ "caption": "Mano Fig. 4.5(a): half adder S = xy' + x'y, C = xy",
+ "components": [
+  {
+   "id": "x",
+   "type": "IN",
+   "name": "x",
+   "x": 40,
+   "y": 60
+  },
+  {
+   "id": "y",
+   "type": "IN",
+   "name": "y",
+   "x": 40,
+   "y": 140
+  },
+  {
+   "id": "g1",
+   "type": "NOT",
+   "x": 120,
+   "y": 20
+  },
+  {
+   "id": "g2",
+   "type": "NOT",
+   "x": 120,
+   "y": 100
+  },
+  {
+   "id": "g3",
+   "type": "AND",
+   "n": 2,
+   "x": 220,
+   "y": 40
+  },
+  {
+   "id": "g4",
+   "type": "AND",
+   "n": 2,
+   "x": 220,
+   "y": 120
+  },
+  {
+   "id": "g5",
+   "type": "OR",
+   "n": 2,
+   "x": 340,
+   "y": 80
+  },
+  {
+   "id": "g6",
+   "type": "AND",
+   "n": 2,
+   "x": 340,
+   "y": 200
+  },
+  {
+   "id": "o_S",
+   "type": "OUT",
+   "name": "S",
+   "x": 480,
+   "y": 80
+  },
+  {
+   "id": "o_C",
+   "type": "OUT",
+   "name": "C",
+   "x": 480,
+   "y": 200
+  }
+ ],
+ "wires": [
+  {
+   "from": "x.out",
+   "to": "g1.in"
+  },
+  {
+   "from": "y.out",
+   "to": "g2.in"
+  },
+  {
+   "from": "x.out",
+   "to": "g3.in0"
+  },
+  {
+   "from": "g2.out",
+   "to": "g3.in1"
+  },
+  {
+   "from": "g1.out",
+   "to": "g4.in0"
+  },
+  {
+   "from": "y.out",
+   "to": "g4.in1"
+  },
+  {
+   "from": "g3.out",
+   "to": "g5.in0"
+  },
+  {
+   "from": "g4.out",
+   "to": "g5.in1"
+  },
+  {
+   "from": "x.out",
+   "to": "g6.in0"
+  },
+  {
+   "from": "y.out",
+   "to": "g6.in1"
+  },
+  {
+   "from": "g5.out",
+   "to": "o_S.in"
+  },
+  {
+   "from": "g6.out",
+   "to": "o_C.in"
+  }
+ ],
+ "meta": {
+  "source": "Mano 5e Fig. 4.5(a) (p.134); Quiz 7",
+  "answer": {
+   "S": "xy' + x'y",
+   "C": "xy"
+  }
+ }
+}

@@ -1,0 +1,14 @@
+# course downloads (import them with: study setup material <pdfs/zips/folder>)
+*.zip
+# the lecturer's files, Gradescope scans and the textbook are copyrighted: each student imports their own
+material/
+# scratch
+scratch/
+__pycache__/
+*.pyc
+progress/*.tmp
+.claude/settings.local.json
+
+# focus mode / study browser (machine-local)
+.focus/
+.venv/

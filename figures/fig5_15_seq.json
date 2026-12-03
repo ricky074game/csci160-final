@@ -1,0 +1,171 @@
+{
+ "kind": "circuit",
+ "caption": "Mano Fig. 5.15: sequential circuit with D flip-flops (DA = Ax + Bx, DB = A'x, y = (A + B)x')",
+ "components": [
+  {
+   "id": "x",
+   "type": "IN",
+   "name": "x",
+   "x": 40,
+   "y": 80
+  },
+  {
+   "id": "clk",
+   "type": "IN",
+   "name": "clk",
+   "x": 40,
+   "y": 400
+  },
+  {
+   "id": "ga",
+   "type": "AND",
+   "n": 2,
+   "x": 200,
+   "y": 40
+  },
+  {
+   "id": "gb",
+   "type": "AND",
+   "n": 2,
+   "x": 200,
+   "y": 120
+  },
+  {
+   "id": "gda",
+   "type": "OR",
+   "n": 2,
+   "x": 320,
+   "y": 80
+  },
+  {
+   "id": "A",
+   "type": "DFF",
+   "label": "A",
+   "x": 440,
+   "y": 80
+  },
+  {
+   "id": "gdb",
+   "type": "AND",
+   "n": 2,
+   "x": 320,
+   "y": 240
+  },
+  {
+   "id": "B",
+   "type": "DFF",
+   "label": "B",
+   "x": 440,
+   "y": 240
+  },
+  {
+   "id": "nx",
+   "type": "NOT",
+   "x": 200,
+   "y": 360
+  },
+  {
+   "id": "gor",
+   "type": "OR",
+   "n": 2,
+   "x": 560,
+   "y": 320
+  },
+  {
+   "id": "gy",
+   "type": "AND",
+   "n": 2,
+   "x": 660,
+   "y": 340
+  },
+  {
+   "id": "o_y",
+   "type": "OUT",
+   "name": "y",
+   "x": 780,
+   "y": 340
+  }
+ ],
+ "wires": [
+  {
+   "from": "x.out",
+   "to": "ga.in0"
+  },
+  {
+   "from": "A.q",
+   "to": "ga.in1"
+  },
+  {
+   "from": "x.out",
+   "to": "gb.in0"
+  },
+  {
+   "from": "B.q",
+   "to": "gb.in1"
+  },
+  {
+   "from": "ga.out",
+   "to": "gda.in0"
+  },
+  {
+   "from": "gb.out",
+   "to": "gda.in1"
+  },
+  {
+   "from": "gda.out",
+   "to": "A.d"
+  },
+  {
+   "from": "clk.out",
+   "to": "A.clk"
+  },
+  {
+   "from": "A.qn",
+   "to": "gdb.in0"
+  },
+  {
+   "from": "x.out",
+   "to": "gdb.in1"
+  },
+  {
+   "from": "gdb.out",
+   "to": "B.d"
+  },
+  {
+   "from": "clk.out",
+   "to": "B.clk"
+  },
+  {
+   "from": "x.out",
+   "to": "nx.in"
+  },
+  {
+   "from": "A.q",
+   "to": "gor.in0"
+  },
+  {
+   "from": "B.q",
+   "to": "gor.in1"
+  },
+  {
+   "from": "gor.out",
+   "to": "gy.in0"
+  },
+  {
+   "from": "nx.out",
+   "to": "gy.in1"
+  },
+  {
+   "from": "gy.out",
+   "to": "o_y.in"
+  }
+ ],
+ "meta": {
+  "source": "Mano 5e Fig. 5.15 (p.205); its state diagram is Fig. 5.16 = final-s25 extra credit",
+  "answer": {
+   "DA": "Ax + Bx",
+   "DB": "A'x",
+   "y": "(A + B)x'"
+  }
+ }
+}

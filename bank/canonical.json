@@ -1,0 +1,4032 @@
+{
+  "topic": "canonical",
+  "title": "Minterms, maxterms, sum of minterms / product of maxterms (Mano 2.6)",
+  "questions": [
+    {
+      "id": "canonical-001",
+      "type": "expr",
+      "points": 4,
+      "difficulty": 1,
+      "source": "quiz5",
+      "tags": [
+        "canonical",
+        "full-adder"
+      ],
+      "prompt": "Quiz 5, questions 2–5: the truth table below is the full adder (carry C, sum S).",
+      "figures": [
+        {
+          "kind": "truthtable",
+          "inputs": [
+            "x",
+            "y",
+            "z"
+          ],
+          "outputs": [
+            "C",
+            "S"
+          ],
+          "rows": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ],
+            [
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "1"
+            ],
+            [
+              "1",
+              "0"
+            ],
+            [
+              "1",
+              "0"
+            ],
+            [
+              "1",
+              "1"
+            ]
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "1. Express the function C as a product of maxterms.",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "C = Π(0,1,2,4)"
+          },
+          "rubric": "1 = Π of exactly the rows where C = 0; 0 = Σ and Π swapped (Π lists the rows where the output is 1, or Σ lists the 0 rows) — the exact mistake from Quiz 5",
+          "check": {
+            "text_any": [
+              "C = Π(0,1,2,4)",
+              "Π(0,1,2,4)",
+              "ΠM(0,1,2,4)",
+              "prod(0,1,2,4)",
+              "∏(0,1,2,4)",
+              "M(0,1,2,4)",
+              "C=ΠM(0,1,2,4)",
+              "C=prod(0,1,2,4)",
+              "C=∏(0,1,2,4)",
+              "C=M(0,1,2,4)",
+              "C(x,y,z)=Π(0,1,2,4)",
+              "C(x,y,z)=ΠM(0,1,2,4)",
+              "C(x,y,z)=prod(0,1,2,4)",
+              "C(x,y,z)=∏(0,1,2,4)",
+              "C(x,y,z)=M(0,1,2,4)",
+              "(x + y + z)(x + y + z')(x + y' + z)(x' + y + z)"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "b",
+          "prompt": "2. Express the function C as a sum of minterms.",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "C = Σ(3,5,6,7)"
+          },
+          "rubric": "1 = Σ of exactly the rows where C = 1; 0 = Σ and Π swapped (Π lists the rows where the output is 1, or Σ lists the 0 rows) — the exact mistake from Quiz 5",
+          "check": {
+            "text_any": [
+              "C = Σ(3,5,6,7)",
+              "Σ(3,5,6,7)",
+              "Σm(3,5,6,7)",
+              "sum(3,5,6,7)",
+              "m(3,5,6,7)",
+              "C=Σm(3,5,6,7)",
+              "C=sum(3,5,6,7)",
+              "C=m(3,5,6,7)",
+              "C(x,y,z)=Σ(3,5,6,7)",
+              "C(x,y,z)=Σm(3,5,6,7)",
+              "C(x,y,z)=sum(3,5,6,7)",
+              "C(x,y,z)=m(3,5,6,7)",
+              "x'yz + xy'z + xyz' + xyz"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "c",
+          "prompt": "3. Express the function S as a product of maxterms.",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "S = Π(0,3,5,6)"
+          },
+          "rubric": "1 = Π of exactly the rows where S = 0; 0 = Σ and Π swapped (Π lists the rows where the output is 1, or Σ lists the 0 rows) — the exact mistake from Quiz 5",
+          "check": {
+            "text_any": [
+              "S = Π(0,3,5,6)",
+              "Π(0,3,5,6)",
+              "ΠM(0,3,5,6)",
+              "prod(0,3,5,6)",
+              "∏(0,3,5,6)",
+              "M(0,3,5,6)",
+              "S=ΠM(0,3,5,6)",
+              "S=prod(0,3,5,6)",
+              "S=∏(0,3,5,6)",
+              "S=M(0,3,5,6)",
+              "S(x,y,z)=Π(0,3,5,6)",
+              "S(x,y,z)=ΠM(0,3,5,6)",
+              "S(x,y,z)=prod(0,3,5,6)",
+              "S(x,y,z)=∏(0,3,5,6)",
+              "S(x,y,z)=M(0,3,5,6)",
+              "(x + y + z)(x + y' + z')(x' + y + z')(x' + y' + z)"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "d",
+          "prompt": "4. Express the function S as a sum of minterms.",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "S = Σ(1,2,4,7)"
+          },
+          "rubric": "1 = Σ of exactly the rows where S = 1; 0 = Σ and Π swapped (Π lists the rows where the output is 1, or Σ lists the 0 rows) — the exact mistake from Quiz 5",
+          "check": {
+            "text_any": [
+              "S = Σ(1,2,4,7)",
+              "Σ(1,2,4,7)",
+              "Σm(1,2,4,7)",
+              "sum(1,2,4,7)",
+              "m(1,2,4,7)",
+              "S=Σm(1,2,4,7)",
+              "S=sum(1,2,4,7)",
+              "S=m(1,2,4,7)",
+              "S(x,y,z)=Σ(1,2,4,7)",
+              "S(x,y,z)=Σm(1,2,4,7)",
+              "S(x,y,z)=sum(1,2,4,7)",
+              "S(x,y,z)=m(1,2,4,7)",
+              "x'y'z + x'yz' + xy'z' + xyz"
+            ],
+            "normalize": "spaces"
+          }
+        }
+      ],
+      "answer": "Rule: **Σ (sum of minterms) lists the rows where the output is 1**; each minterm primes the variables that are 0 in that row (row 3 = 011 → x'yz). **Π (product of maxterms) lists the rows where the output is 0**; each maxterm is an OR that primes the variables that are 1 (row 4 = 100 → (x' + y + z)). The two lists together contain every row exactly once.\n\nC = 1 on rows 3, 5, 6, 7 → **C = Σ(3,5,6,7)** = x'yz + xy'z + xyz' + xyz.\n\nC = 0 on rows 0, 1, 2, 4 → **C = Π(0,1,2,4)** = (x + y + z)(x + y + z')(x + y' + z)(x' + y + z).\n\nS = 1 on rows 1, 2, 4, 7 → **S = Σ(1,2,4,7)** = x'y'z + x'yz' + xy'z' + xyz.\n\nS = 0 on rows 0, 3, 5, 6 → **S = Π(0,3,5,6)** = (x + y + z)(x + y' + z')(x' + y + z')(x' + y' + z).",
+      "rubric": [
+        "1 point per box",
+        "Σ = rows with output 1; Π = rows with output 0 (swapping them earns 0)",
+        "either index notation or the written-out terms; written-out maxterms must be OR sums"
+      ]
+    },
+    {
+      "id": "canonical-002",
+      "type": "expr",
+      "points": 4,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "canonical",
+        "weak-spot"
+      ],
+      "prompt": "Use the truth table to answer each question.",
+      "figures": [
+        {
+          "kind": "truthtable",
+          "inputs": [
+            "x",
+            "y",
+            "z"
+          ],
+          "outputs": [
+            "B",
+            "D"
+          ],
+          "rows": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "1"
+            ],
+            [
+              "1",
+              "1"
+            ],
+            [
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "1"
+            ]
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "1. Express the function B as a product of maxterms.",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "B = Π(0,4,5,6)"
+          },
+          "rubric": "1 = Π of exactly the rows where B = 0; 0 = Σ and Π swapped (Π lists the rows where the output is 1, or Σ lists the 0 rows) — the exact mistake from Quiz 5",
+          "check": {
+            "text_any": [
+              "B = Π(0,4,5,6)",
+              "Π(0,4,5,6)",
+              "ΠM(0,4,5,6)",
+              "prod(0,4,5,6)",
+              "∏(0,4,5,6)",
+              "M(0,4,5,6)",
+              "B=ΠM(0,4,5,6)",
+              "B=prod(0,4,5,6)",
+              "B=∏(0,4,5,6)",
+              "B=M(0,4,5,6)",
+              "B(x,y,z)=Π(0,4,5,6)",
+              "B(x,y,z)=ΠM(0,4,5,6)",
+              "B(x,y,z)=prod(0,4,5,6)",
+              "B(x,y,z)=∏(0,4,5,6)",
+              "B(x,y,z)=M(0,4,5,6)",
+              "(x + y + z)(x' + y + z)(x' + y + z')(x' + y' + z)"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "b",
+          "prompt": "2. Express the function B as a sum of minterms.",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "B = Σ(1,2,3,7)"
+          },
+          "rubric": "1 = Σ of exactly the rows where B = 1; 0 = Σ and Π swapped (Π lists the rows where the output is 1, or Σ lists the 0 rows) — the exact mistake from Quiz 5",
+          "check": {
+            "text_any": [
+              "B = Σ(1,2,3,7)",
+              "Σ(1,2,3,7)",
+              "Σm(1,2,3,7)",
+              "sum(1,2,3,7)",
+              "m(1,2,3,7)",
+              "B=Σm(1,2,3,7)",
+              "B=sum(1,2,3,7)",
+              "B=m(1,2,3,7)",
+              "B(x,y,z)=Σ(1,2,3,7)",
+              "B(x,y,z)=Σm(1,2,3,7)",
+              "B(x,y,z)=sum(1,2,3,7)",
+              "B(x,y,z)=m(1,2,3,7)",
+              "x'y'z + x'yz' + x'yz + xyz"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "c",
+          "prompt": "3. Express the function D as a product of maxterms.",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "D = Π(0,3,5,6)"
+          },
+          "rubric": "1 = Π of exactly the rows where D = 0; 0 = Σ and Π swapped (Π lists the rows where the output is 1, or Σ lists the 0 rows) — the exact mistake from Quiz 5",
+          "check": {
+            "text_any": [
+              "D = Π(0,3,5,6)",
+              "Π(0,3,5,6)",
+              "ΠM(0,3,5,6)",
+              "prod(0,3,5,6)",
+              "∏(0,3,5,6)",
+              "M(0,3,5,6)",
+              "D=ΠM(0,3,5,6)",
+              "D=prod(0,3,5,6)",
+              "D=∏(0,3,5,6)",
+              "D=M(0,3,5,6)",
+              "D(x,y,z)=Π(0,3,5,6)",
+              "D(x,y,z)=ΠM(0,3,5,6)",
+              "D(x,y,z)=prod(0,3,5,6)",
+              "D(x,y,z)=∏(0,3,5,6)",
+              "D(x,y,z)=M(0,3,5,6)",
+              "(x + y + z)(x + y' + z')(x' + y + z')(x' + y' + z)"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "d",
+          "prompt": "4. Express the function D as a sum of minterms.",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "D = Σ(1,2,4,7)"
+          },
+          "rubric": "1 = Σ of exactly the rows where D = 1; 0 = Σ and Π swapped (Π lists the rows where the output is 1, or Σ lists the 0 rows) — the exact mistake from Quiz 5",
+          "check": {
+            "text_any": [
+              "D = Σ(1,2,4,7)",
+              "Σ(1,2,4,7)",
+              "Σm(1,2,4,7)",
+              "sum(1,2,4,7)",
+              "m(1,2,4,7)",
+              "D=Σm(1,2,4,7)",
+              "D=sum(1,2,4,7)",
+              "D=m(1,2,4,7)",
+              "D(x,y,z)=Σ(1,2,4,7)",
+              "D(x,y,z)=Σm(1,2,4,7)",
+              "D(x,y,z)=sum(1,2,4,7)",
+              "D(x,y,z)=m(1,2,4,7)",
+              "x'y'z + x'yz' + xy'z' + xyz"
+            ],
+            "normalize": "spaces"
+          }
+        }
+      ],
+      "answer": "Rule: **Σ (sum of minterms) lists the rows where the output is 1**; each minterm primes the variables that are 0 in that row (row 3 = 011 → x'yz). **Π (product of maxterms) lists the rows where the output is 0**; each maxterm is an OR that primes the variables that are 1 (row 4 = 100 → (x' + y + z)). The two lists together contain every row exactly once.\n\nB = 1 on rows 1, 2, 3, 7 → **B = Σ(1,2,3,7)** = x'y'z + x'yz' + x'yz + xyz.\n\nB = 0 on rows 0, 4, 5, 6 → **B = Π(0,4,5,6)** = (x + y + z)(x' + y + z)(x' + y + z')(x' + y' + z).\n\nD = 1 on rows 1, 2, 4, 7 → **D = Σ(1,2,4,7)** = x'y'z + x'yz' + xy'z' + xyz.\n\nD = 0 on rows 0, 3, 5, 6 → **D = Π(0,3,5,6)** = (x + y + z)(x + y' + z')(x' + y + z')(x' + y' + z).",
+      "rubric": [
+        "1 point per box",
+        "Σ = rows with output 1; Π = rows with output 0 (swapping them earns 0)",
+        "either index notation or the written-out terms; written-out maxterms must be OR sums"
+      ]
+    },
+    {
+      "id": "canonical-003",
+      "type": "expr",
+      "points": 4,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "canonical",
+        "weak-spot"
+      ],
+      "prompt": "Use the truth table to answer each question.",
+      "figures": [
+        {
+          "kind": "truthtable",
+          "inputs": [
+            "x",
+            "y",
+            "z"
+          ],
+          "outputs": [
+            "M",
+            "E"
+          ],
+          "rows": [
+            [
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "1"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "1"
+            ],
+            [
+              "1",
+              "1"
+            ],
+            [
+              "1",
+              "0"
+            ]
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "1. Express the function M as a product of maxterms.",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "M = Π(0,1,2,4)"
+          },
+          "rubric": "1 = Π of exactly the rows where M = 0; 0 = Σ and Π swapped (Π lists the rows where the output is 1, or Σ lists the 0 rows) — the exact mistake from Quiz 5",
+          "check": {
+            "text_any": [
+              "M = Π(0,1,2,4)",
+              "Π(0,1,2,4)",
+              "ΠM(0,1,2,4)",
+              "prod(0,1,2,4)",
+              "∏(0,1,2,4)",
+              "M(0,1,2,4)",
+              "M=ΠM(0,1,2,4)",
+              "M=prod(0,1,2,4)",
+              "M=∏(0,1,2,4)",
+              "M=M(0,1,2,4)",
+              "M(x,y,z)=Π(0,1,2,4)",
+              "M(x,y,z)=ΠM(0,1,2,4)",
+              "M(x,y,z)=prod(0,1,2,4)",
+              "M(x,y,z)=∏(0,1,2,4)",
+              "M(x,y,z)=M(0,1,2,4)",
+              "(x + y + z)(x + y + z')(x + y' + z)(x' + y + z)"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "b",
+          "prompt": "2. Express the function M as a sum of minterms.",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "M = Σ(3,5,6,7)"
+          },
+          "rubric": "1 = Σ of exactly the rows where M = 1; 0 = Σ and Π swapped (Π lists the rows where the output is 1, or Σ lists the 0 rows) — the exact mistake from Quiz 5",
+          "check": {
+            "text_any": [
+              "M = Σ(3,5,6,7)",
+              "Σ(3,5,6,7)",
+              "Σm(3,5,6,7)",
+              "sum(3,5,6,7)",
+              "m(3,5,6,7)",
+              "M=Σm(3,5,6,7)",
+              "M=sum(3,5,6,7)",
+              "M=m(3,5,6,7)",
+              "M(x,y,z)=Σ(3,5,6,7)",
+              "M(x,y,z)=Σm(3,5,6,7)",
+              "M(x,y,z)=sum(3,5,6,7)",
+              "M(x,y,z)=m(3,5,6,7)",
+              "x'yz + xy'z + xyz' + xyz"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "c",
+          "prompt": "3. Express the function E as a product of maxterms.",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "E = Π(1,2,4,7)"
+          },
+          "rubric": "1 = Π of exactly the rows where E = 0; 0 = Σ and Π swapped (Π lists the rows where the output is 1, or Σ lists the 0 rows) — the exact mistake from Quiz 5",
+          "check": {
+            "text_any": [
+              "E = Π(1,2,4,7)",
+              "Π(1,2,4,7)",
+              "ΠM(1,2,4,7)",
+              "prod(1,2,4,7)",
+              "∏(1,2,4,7)",
+              "M(1,2,4,7)",
+              "E=ΠM(1,2,4,7)",
+              "E=prod(1,2,4,7)",
+              "E=∏(1,2,4,7)",
+              "E=M(1,2,4,7)",
+              "E(x,y,z)=Π(1,2,4,7)",
+              "E(x,y,z)=ΠM(1,2,4,7)",
+              "E(x,y,z)=prod(1,2,4,7)",
+              "E(x,y,z)=∏(1,2,4,7)",
+              "E(x,y,z)=M(1,2,4,7)",
+              "(x + y + z')(x + y' + z)(x' + y + z)(x' + y' + z')"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "d",
+          "prompt": "4. Express the function E as a sum of minterms.",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "E = Σ(0,3,5,6)"
+          },
+          "rubric": "1 = Σ of exactly the rows where E = 1; 0 = Σ and Π swapped (Π lists the rows where the output is 1, or Σ lists the 0 rows) — the exact mistake from Quiz 5",
+          "check": {
+            "text_any": [
+              "E = Σ(0,3,5,6)",
+              "Σ(0,3,5,6)",
+              "Σm(0,3,5,6)",
+              "sum(0,3,5,6)",
+              "m(0,3,5,6)",
+              "E=Σm(0,3,5,6)",
+              "E=sum(0,3,5,6)",
+              "E=m(0,3,5,6)",
+              "E(x,y,z)=Σ(0,3,5,6)",
+              "E(x,y,z)=Σm(0,3,5,6)",
+              "E(x,y,z)=sum(0,3,5,6)",
+              "E(x,y,z)=m(0,3,5,6)",
+              "x'y'z' + x'yz + xy'z + xyz'"
+            ],
+            "normalize": "spaces"
+          }
+        }
+      ],
+      "answer": "Rule: **Σ (sum of minterms) lists the rows where the output is 1**; each minterm primes the variables that are 0 in that row (row 3 = 011 → x'yz). **Π (product of maxterms) lists the rows where the output is 0**; each maxterm is an OR that primes the variables that are 1 (row 4 = 100 → (x' + y + z)). The two lists together contain every row exactly once.\n\nM = 1 on rows 3, 5, 6, 7 → **M = Σ(3,5,6,7)** = x'yz + xy'z + xyz' + xyz.\n\nM = 0 on rows 0, 1, 2, 4 → **M = Π(0,1,2,4)** = (x + y + z)(x + y + z')(x + y' + z)(x' + y + z).\n\nE = 1 on rows 0, 3, 5, 6 → **E = Σ(0,3,5,6)** = x'y'z' + x'yz + xy'z + xyz'.\n\nE = 0 on rows 1, 2, 4, 7 → **E = Π(1,2,4,7)** = (x + y + z')(x + y' + z)(x' + y + z)(x' + y' + z').",
+      "rubric": [
+        "1 point per box",
+        "Σ = rows with output 1; Π = rows with output 0 (swapping them earns 0)",
+        "either index notation or the written-out terms; written-out maxterms must be OR sums"
+      ]
+    },
+    {
+      "id": "canonical-004",
+      "type": "expr",
+      "points": 4,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "canonical",
+        "weak-spot"
+      ],
+      "prompt": "Use the truth table to answer each question.",
+      "figures": [
+        {
+          "kind": "truthtable",
+          "inputs": [
+            "x",
+            "y",
+            "z"
+          ],
+          "outputs": [
+            "F",
+            "G"
+          ],
+          "rows": [
+            [
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ],
+            [
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "0"
+            ],
+            [
+              "1",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ]
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "1. Express the function F as a product of maxterms.",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "F = Π(1,2,4,7)"
+          },
+          "rubric": "1 = Π of exactly the rows where F = 0; 0 = Σ and Π swapped (Π lists the rows where the output is 1, or Σ lists the 0 rows) — the exact mistake from Quiz 5",
+          "check": {
+            "text_any": [
+              "F = Π(1,2,4,7)",
+              "Π(1,2,4,7)",
+              "ΠM(1,2,4,7)",
+              "prod(1,2,4,7)",
+              "∏(1,2,4,7)",
+              "M(1,2,4,7)",
+              "F=ΠM(1,2,4,7)",
+              "F=prod(1,2,4,7)",
+              "F=∏(1,2,4,7)",
+              "F=M(1,2,4,7)",
+              "F(x,y,z)=Π(1,2,4,7)",
+              "F(x,y,z)=ΠM(1,2,4,7)",
+              "F(x,y,z)=prod(1,2,4,7)",
+              "F(x,y,z)=∏(1,2,4,7)",
+              "F(x,y,z)=M(1,2,4,7)",
+              "(x + y + z')(x + y' + z)(x' + y + z)(x' + y' + z')"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "b",
+          "prompt": "2. Express the function F as a sum of minterms.",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "F = Σ(0,3,5,6)"
+          },
+          "rubric": "1 = Σ of exactly the rows where F = 1; 0 = Σ and Π swapped (Π lists the rows where the output is 1, or Σ lists the 0 rows) — the exact mistake from Quiz 5",
+          "check": {
+            "text_any": [
+              "F = Σ(0,3,5,6)",
+              "Σ(0,3,5,6)",
+              "Σm(0,3,5,6)",
+              "sum(0,3,5,6)",
+              "m(0,3,5,6)",
+              "F=Σm(0,3,5,6)",
+              "F=sum(0,3,5,6)",
+              "F=m(0,3,5,6)",
+              "F(x,y,z)=Σ(0,3,5,6)",
+              "F(x,y,z)=Σm(0,3,5,6)",
+              "F(x,y,z)=sum(0,3,5,6)",
+              "F(x,y,z)=m(0,3,5,6)",
+              "x'y'z' + x'yz + xy'z + xyz'"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "c",
+          "prompt": "3. Express the function G as a product of maxterms.",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "G = Π(0,3,4,5)"
+          },
+          "rubric": "1 = Π of exactly the rows where G = 0; 0 = Σ and Π swapped (Π lists the rows where the output is 1, or Σ lists the 0 rows) — the exact mistake from Quiz 5",
+          "check": {
+            "text_any": [
+              "G = Π(0,3,4,5)",
+              "Π(0,3,4,5)",
+              "ΠM(0,3,4,5)",
+              "prod(0,3,4,5)",
+              "∏(0,3,4,5)",
+              "M(0,3,4,5)",
+              "G=ΠM(0,3,4,5)",
+              "G=prod(0,3,4,5)",
+              "G=∏(0,3,4,5)",
+              "G=M(0,3,4,5)",
+              "G(x,y,z)=Π(0,3,4,5)",
+              "G(x,y,z)=ΠM(0,3,4,5)",
+              "G(x,y,z)=prod(0,3,4,5)",
+              "G(x,y,z)=∏(0,3,4,5)",
+              "G(x,y,z)=M(0,3,4,5)",
+              "(x + y + z)(x + y' + z')(x' + y + z)(x' + y + z')"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "d",
+          "prompt": "4. Express the function G as a sum of minterms.",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "G = Σ(1,2,6,7)"
+          },
+          "rubric": "1 = Σ of exactly the rows where G = 1; 0 = Σ and Π swapped (Π lists the rows where the output is 1, or Σ lists the 0 rows) — the exact mistake from Quiz 5",
+          "check": {
+            "text_any": [
+              "G = Σ(1,2,6,7)",
+              "Σ(1,2,6,7)",
+              "Σm(1,2,6,7)",
+              "sum(1,2,6,7)",
+              "m(1,2,6,7)",
+              "G=Σm(1,2,6,7)",
+              "G=sum(1,2,6,7)",
+              "G=m(1,2,6,7)",
+              "G(x,y,z)=Σ(1,2,6,7)",
+              "G(x,y,z)=Σm(1,2,6,7)",
+              "G(x,y,z)=sum(1,2,6,7)",
+              "G(x,y,z)=m(1,2,6,7)",
+              "x'y'z + x'yz' + xyz' + xyz"
+            ],
+            "normalize": "spaces"
+          }
+        }
+      ],
+      "answer": "Rule: **Σ (sum of minterms) lists the rows where the output is 1**; each minterm primes the variables that are 0 in that row (row 3 = 011 → x'yz). **Π (product of maxterms) lists the rows where the output is 0**; each maxterm is an OR that primes the variables that are 1 (row 4 = 100 → (x' + y + z)). The two lists together contain every row exactly once.\n\nF = 1 on rows 0, 3, 5, 6 → **F = Σ(0,3,5,6)** = x'y'z' + x'yz + xy'z + xyz'.\n\nF = 0 on rows 1, 2, 4, 7 → **F = Π(1,2,4,7)** = (x + y + z')(x + y' + z)(x' + y + z)(x' + y' + z').\n\nG = 1 on rows 1, 2, 6, 7 → **G = Σ(1,2,6,7)** = x'y'z + x'yz' + xyz' + xyz.\n\nG = 0 on rows 0, 3, 4, 5 → **G = Π(0,3,4,5)** = (x + y + z)(x + y' + z')(x' + y + z)(x' + y + z').",
+      "rubric": [
+        "1 point per box",
+        "Σ = rows with output 1; Π = rows with output 0 (swapping them earns 0)",
+        "either index notation or the written-out terms; written-out maxterms must be OR sums"
+      ]
+    },
+    {
+      "id": "canonical-005",
+      "type": "expr",
+      "points": 4,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "canonical",
+        "weak-spot"
+      ],
+      "prompt": "Use the truth table to answer each question.",
+      "figures": [
+        {
+          "kind": "truthtable",
+          "inputs": [
+            "x",
+            "y",
+            "z"
+          ],
+          "outputs": [
+            "F",
+            "G"
+          ],
+          "rows": [
+            [
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ],
+            [
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "1"
+            ],
+            [
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "0"
+            ]
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "1. Express the function F as a product of maxterms.",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "F = Π(0,1,3,6)"
+          },
+          "rubric": "1 = Π of exactly the rows where F = 0; 0 = Σ and Π swapped (Π lists the rows where the output is 1, or Σ lists the 0 rows) — the exact mistake from Quiz 5",
+          "check": {
+            "text_any": [
+              "F = Π(0,1,3,6)",
+              "Π(0,1,3,6)",
+              "ΠM(0,1,3,6)",
+              "prod(0,1,3,6)",
+              "∏(0,1,3,6)",
+              "M(0,1,3,6)",
+              "F=ΠM(0,1,3,6)",
+              "F=prod(0,1,3,6)",
+              "F=∏(0,1,3,6)",
+              "F=M(0,1,3,6)",
+              "F(x,y,z)=Π(0,1,3,6)",
+              "F(x,y,z)=ΠM(0,1,3,6)",
+              "F(x,y,z)=prod(0,1,3,6)",
+              "F(x,y,z)=∏(0,1,3,6)",
+              "F(x,y,z)=M(0,1,3,6)",
+              "(x + y + z)(x + y + z')(x + y' + z')(x' + y' + z)"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "b",
+          "prompt": "2. Express the function F as a sum of minterms.",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "F = Σ(2,4,5,7)"
+          },
+          "rubric": "1 = Σ of exactly the rows where F = 1; 0 = Σ and Π swapped (Π lists the rows where the output is 1, or Σ lists the 0 rows) — the exact mistake from Quiz 5",
+          "check": {
+            "text_any": [
+              "F = Σ(2,4,5,7)",
+              "Σ(2,4,5,7)",
+              "Σm(2,4,5,7)",
+              "sum(2,4,5,7)",
+              "m(2,4,5,7)",
+              "F=Σm(2,4,5,7)",
+              "F=sum(2,4,5,7)",
+              "F=m(2,4,5,7)",
+              "F(x,y,z)=Σ(2,4,5,7)",
+              "F(x,y,z)=Σm(2,4,5,7)",
+              "F(x,y,z)=sum(2,4,5,7)",
+              "F(x,y,z)=m(2,4,5,7)",
+              "x'yz' + xy'z' + xy'z + xyz"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "c",
+          "prompt": "3. Express the function G as a product of maxterms.",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "G = Π(2,3,5,6,7)"
+          },
+          "rubric": "1 = Π of exactly the rows where G = 0; 0 = Σ and Π swapped (Π lists the rows where the output is 1, or Σ lists the 0 rows) — the exact mistake from Quiz 5",
+          "check": {
+            "text_any": [
+              "G = Π(2,3,5,6,7)",
+              "Π(2,3,5,6,7)",
+              "ΠM(2,3,5,6,7)",
+              "prod(2,3,5,6,7)",
+              "∏(2,3,5,6,7)",
+              "M(2,3,5,6,7)",
+              "G=ΠM(2,3,5,6,7)",
+              "G=prod(2,3,5,6,7)",
+              "G=∏(2,3,5,6,7)",
+              "G=M(2,3,5,6,7)",
+              "G(x,y,z)=Π(2,3,5,6,7)",
+              "G(x,y,z)=ΠM(2,3,5,6,7)",
+              "G(x,y,z)=prod(2,3,5,6,7)",
+              "G(x,y,z)=∏(2,3,5,6,7)",
+              "G(x,y,z)=M(2,3,5,6,7)",
+              "(x + y' + z)(x + y' + z')(x' + y + z')(x' + y' + z)(x' + y' + z')"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "d",
+          "prompt": "4. Express the function G as a sum of minterms.",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "G = Σ(0,1,4)"
+          },
+          "rubric": "1 = Σ of exactly the rows where G = 1; 0 = Σ and Π swapped (Π lists the rows where the output is 1, or Σ lists the 0 rows) — the exact mistake from Quiz 5",
+          "check": {
+            "text_any": [
+              "G = Σ(0,1,4)",
+              "Σ(0,1,4)",
+              "Σm(0,1,4)",
+              "sum(0,1,4)",
+              "m(0,1,4)",
+              "G=Σm(0,1,4)",
+              "G=sum(0,1,4)",
+              "G=m(0,1,4)",
+              "G(x,y,z)=Σ(0,1,4)",
+              "G(x,y,z)=Σm(0,1,4)",
+              "G(x,y,z)=sum(0,1,4)",
+              "G(x,y,z)=m(0,1,4)",
+              "x'y'z' + x'y'z + xy'z'"
+            ],
+            "normalize": "spaces"
+          }
+        }
+      ],
+      "answer": "Rule: **Σ (sum of minterms) lists the rows where the output is 1**; each minterm primes the variables that are 0 in that row (row 3 = 011 → x'yz). **Π (product of maxterms) lists the rows where the output is 0**; each maxterm is an OR that primes the variables that are 1 (row 4 = 100 → (x' + y + z)). The two lists together contain every row exactly once.\n\nF = 1 on rows 2, 4, 5, 7 → **F = Σ(2,4,5,7)** = x'yz' + xy'z' + xy'z + xyz.\n\nF = 0 on rows 0, 1, 3, 6 → **F = Π(0,1,3,6)** = (x + y + z)(x + y + z')(x + y' + z')(x' + y' + z).\n\nG = 1 on rows 0, 1, 4 → **G = Σ(0,1,4)** = x'y'z' + x'y'z + xy'z'.\n\nG = 0 on rows 2, 3, 5, 6, 7 → **G = Π(2,3,5,6,7)** = (x + y' + z)(x + y' + z')(x' + y + z')(x' + y' + z)(x' + y' + z').",
+      "rubric": [
+        "1 point per box",
+        "Σ = rows with output 1; Π = rows with output 0 (swapping them earns 0)",
+        "either index notation or the written-out terms; written-out maxterms must be OR sums"
+      ]
+    },
+    {
+      "id": "canonical-006",
+      "type": "expr",
+      "points": 4,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "canonical",
+        "weak-spot"
+      ],
+      "prompt": "Use the truth table to answer each question.",
+      "figures": [
+        {
+          "kind": "truthtable",
+          "inputs": [
+            "x",
+            "y",
+            "z"
+          ],
+          "outputs": [
+            "F",
+            "G"
+          ],
+          "rows": [
+            [
+              "0",
+              "1"
+            ],
+            [
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ],
+            [
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "1"
+            ]
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "1. Express the function F as a product of maxterms.",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "F = Π(0,2,3,4,5,7)"
+          },
+          "rubric": "1 = Π of exactly the rows where F = 0; 0 = Σ and Π swapped (Π lists the rows where the output is 1, or Σ lists the 0 rows) — the exact mistake from Quiz 5",
+          "check": {
+            "text_any": [
+              "F = Π(0,2,3,4,5,7)",
+              "Π(0,2,3,4,5,7)",
+              "ΠM(0,2,3,4,5,7)",
+              "prod(0,2,3,4,5,7)",
+              "∏(0,2,3,4,5,7)",
+              "M(0,2,3,4,5,7)",
+              "F=ΠM(0,2,3,4,5,7)",
+              "F=prod(0,2,3,4,5,7)",
+              "F=∏(0,2,3,4,5,7)",
+              "F=M(0,2,3,4,5,7)",
+              "F(x,y,z)=Π(0,2,3,4,5,7)",
+              "F(x,y,z)=ΠM(0,2,3,4,5,7)",
+              "F(x,y,z)=prod(0,2,3,4,5,7)",
+              "F(x,y,z)=∏(0,2,3,4,5,7)",
+              "F(x,y,z)=M(0,2,3,4,5,7)",
+              "(x + y + z)(x + y' + z)(x + y' + z')(x' + y + z)(x' + y + z')(x' + y' + z')"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "b",
+          "prompt": "2. Express the function F as a sum of minterms.",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "F = Σ(1,6)"
+          },
+          "rubric": "1 = Σ of exactly the rows where F = 1; 0 = Σ and Π swapped (Π lists the rows where the output is 1, or Σ lists the 0 rows) — the exact mistake from Quiz 5",
+          "check": {
+            "text_any": [
+              "F = Σ(1,6)",
+              "Σ(1,6)",
+              "Σm(1,6)",
+              "sum(1,6)",
+              "m(1,6)",
+              "F=Σm(1,6)",
+              "F=sum(1,6)",
+              "F=m(1,6)",
+              "F(x,y,z)=Σ(1,6)",
+              "F(x,y,z)=Σm(1,6)",
+              "F(x,y,z)=sum(1,6)",
+              "F(x,y,z)=m(1,6)",
+              "x'y'z + xyz'"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "c",
+          "prompt": "3. Express the function G as a product of maxterms.",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "G = Π(1,6)"
+          },
+          "rubric": "1 = Π of exactly the rows where G = 0; 0 = Σ and Π swapped (Π lists the rows where the output is 1, or Σ lists the 0 rows) — the exact mistake from Quiz 5",
+          "check": {
+            "text_any": [
+              "G = Π(1,6)",
+              "Π(1,6)",
+              "ΠM(1,6)",
+              "prod(1,6)",
+              "∏(1,6)",
+              "M(1,6)",
+              "G=ΠM(1,6)",
+              "G=prod(1,6)",
+              "G=∏(1,6)",
+              "G=M(1,6)",
+              "G(x,y,z)=Π(1,6)",
+              "G(x,y,z)=ΠM(1,6)",
+              "G(x,y,z)=prod(1,6)",
+              "G(x,y,z)=∏(1,6)",
+              "G(x,y,z)=M(1,6)",
+              "(x + y + z')(x' + y' + z)"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "d",
+          "prompt": "4. Express the function G as a sum of minterms.",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "G = Σ(0,2,3,4,5,7)"
+          },
+          "rubric": "1 = Σ of exactly the rows where G = 1; 0 = Σ and Π swapped (Π lists the rows where the output is 1, or Σ lists the 0 rows) — the exact mistake from Quiz 5",
+          "check": {
+            "text_any": [
+              "G = Σ(0,2,3,4,5,7)",
+              "Σ(0,2,3,4,5,7)",
+              "Σm(0,2,3,4,5,7)",
+              "sum(0,2,3,4,5,7)",
+              "m(0,2,3,4,5,7)",
+              "G=Σm(0,2,3,4,5,7)",
+              "G=sum(0,2,3,4,5,7)",
+              "G=m(0,2,3,4,5,7)",
+              "G(x,y,z)=Σ(0,2,3,4,5,7)",
+              "G(x,y,z)=Σm(0,2,3,4,5,7)",
+              "G(x,y,z)=sum(0,2,3,4,5,7)",
+              "G(x,y,z)=m(0,2,3,4,5,7)",
+              "x'y'z' + x'yz' + x'yz + xy'z' + xy'z + xyz"
+            ],
+            "normalize": "spaces"
+          }
+        }
+      ],
+      "answer": "Rule: **Σ (sum of minterms) lists the rows where the output is 1**; each minterm primes the variables that are 0 in that row (row 3 = 011 → x'yz). **Π (product of maxterms) lists the rows where the output is 0**; each maxterm is an OR that primes the variables that are 1 (row 4 = 100 → (x' + y + z)). The two lists together contain every row exactly once.\n\nF = 1 on rows 1, 6 → **F = Σ(1,6)** = x'y'z + xyz'.\n\nF = 0 on rows 0, 2, 3, 4, 5, 7 → **F = Π(0,2,3,4,5,7)** = (x + y + z)(x + y' + z)(x + y' + z')(x' + y + z)(x' + y + z')(x' + y' + z').\n\nG = 1 on rows 0, 2, 3, 4, 5, 7 → **G = Σ(0,2,3,4,5,7)** = x'y'z' + x'yz' + x'yz + xy'z' + xy'z + xyz.\n\nG = 0 on rows 1, 6 → **G = Π(1,6)** = (x + y + z')(x' + y' + z).",
+      "rubric": [
+        "1 point per box",
+        "Σ = rows with output 1; Π = rows with output 0 (swapping them earns 0)",
+        "either index notation or the written-out terms; written-out maxterms must be OR sums"
+      ]
+    },
+    {
+      "id": "canonical-007",
+      "type": "expr",
+      "points": 4,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "canonical",
+        "weak-spot"
+      ],
+      "prompt": "Use the truth table to answer each question.",
+      "figures": [
+        {
+          "kind": "truthtable",
+          "inputs": [
+            "A",
+            "B",
+            "C"
+          ],
+          "outputs": [
+            "F",
+            "G"
+          ],
+          "rows": [
+            [
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "0"
+            ],
+            [
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "1"
+            ],
+            [
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "1"
+            ]
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "1. Express the function F as a product of maxterms.",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "F = Π(0,1,2,5,7)"
+          },
+          "rubric": "1 = Π of exactly the rows where F = 0; 0 = Σ and Π swapped (Π lists the rows where the output is 1, or Σ lists the 0 rows) — the exact mistake from Quiz 5",
+          "check": {
+            "text_any": [
+              "F = Π(0,1,2,5,7)",
+              "Π(0,1,2,5,7)",
+              "ΠM(0,1,2,5,7)",
+              "prod(0,1,2,5,7)",
+              "∏(0,1,2,5,7)",
+              "M(0,1,2,5,7)",
+              "F=ΠM(0,1,2,5,7)",
+              "F=prod(0,1,2,5,7)",
+              "F=∏(0,1,2,5,7)",
+              "F=M(0,1,2,5,7)",
+              "F(A,B,C)=Π(0,1,2,5,7)",
+              "F(A,B,C)=ΠM(0,1,2,5,7)",
+              "F(A,B,C)=prod(0,1,2,5,7)",
+              "F(A,B,C)=∏(0,1,2,5,7)",
+              "F(A,B,C)=M(0,1,2,5,7)",
+              "(A + B + C)(A + B + C')(A + B' + C)(A' + B + C')(A' + B' + C')"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "b",
+          "prompt": "2. Express the function F as a sum of minterms.",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "F = Σ(3,4,6)"
+          },
+          "rubric": "1 = Σ of exactly the rows where F = 1; 0 = Σ and Π swapped (Π lists the rows where the output is 1, or Σ lists the 0 rows) — the exact mistake from Quiz 5",
+          "check": {
+            "text_any": [
+              "F = Σ(3,4,6)",
+              "Σ(3,4,6)",
+              "Σm(3,4,6)",
+              "sum(3,4,6)",
+              "m(3,4,6)",
+              "F=Σm(3,4,6)",
+              "F=sum(3,4,6)",
+              "F=m(3,4,6)",
+              "F(A,B,C)=Σ(3,4,6)",
+              "F(A,B,C)=Σm(3,4,6)",
+              "F(A,B,C)=sum(3,4,6)",
+              "F(A,B,C)=m(3,4,6)",
+              "A'BC + AB'C' + ABC'"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "c",
+          "prompt": "3. Express the function G as a product of maxterms.",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "G = Π(1,2,3,4,6)"
+          },
+          "rubric": "1 = Π of exactly the rows where G = 0; 0 = Σ and Π swapped (Π lists the rows where the output is 1, or Σ lists the 0 rows) — the exact mistake from Quiz 5",
+          "check": {
+            "text_any": [
+              "G = Π(1,2,3,4,6)",
+              "Π(1,2,3,4,6)",
+              "ΠM(1,2,3,4,6)",
+              "prod(1,2,3,4,6)",
+              "∏(1,2,3,4,6)",
+              "M(1,2,3,4,6)",
+              "G=ΠM(1,2,3,4,6)",
+              "G=prod(1,2,3,4,6)",
+              "G=∏(1,2,3,4,6)",
+              "G=M(1,2,3,4,6)",
+              "G(A,B,C)=Π(1,2,3,4,6)",
+              "G(A,B,C)=ΠM(1,2,3,4,6)",
+              "G(A,B,C)=prod(1,2,3,4,6)",
+              "G(A,B,C)=∏(1,2,3,4,6)",
+              "G(A,B,C)=M(1,2,3,4,6)",
+              "(A + B + C')(A + B' + C)(A + B' + C')(A' + B + C)(A' + B' + C)"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "d",
+          "prompt": "4. Express the function G as a sum of minterms.",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "G = Σ(0,5,7)"
+          },
+          "rubric": "1 = Σ of exactly the rows where G = 1; 0 = Σ and Π swapped (Π lists the rows where the output is 1, or Σ lists the 0 rows) — the exact mistake from Quiz 5",
+          "check": {
+            "text_any": [
+              "G = Σ(0,5,7)",
+              "Σ(0,5,7)",
+              "Σm(0,5,7)",
+              "sum(0,5,7)",
+              "m(0,5,7)",
+              "G=Σm(0,5,7)",
+              "G=sum(0,5,7)",
+              "G=m(0,5,7)",
+              "G(A,B,C)=Σ(0,5,7)",
+              "G(A,B,C)=Σm(0,5,7)",
+              "G(A,B,C)=sum(0,5,7)",
+              "G(A,B,C)=m(0,5,7)",
+              "A'B'C' + AB'C + ABC"
+            ],
+            "normalize": "spaces"
+          }
+        }
+      ],
+      "answer": "Rule: **Σ (sum of minterms) lists the rows where the output is 1**; each minterm primes the variables that are 0 in that row (row 3 = 011 → A'BC). **Π (product of maxterms) lists the rows where the output is 0**; each maxterm is an OR that primes the variables that are 1 (row 4 = 100 → (A' + B + C)). The two lists together contain every row exactly once.\n\nF = 1 on rows 3, 4, 6 → **F = Σ(3,4,6)** = A'BC + AB'C' + ABC'.\n\nF = 0 on rows 0, 1, 2, 5, 7 → **F = Π(0,1,2,5,7)** = (A + B + C)(A + B + C')(A + B' + C)(A' + B + C')(A' + B' + C').\n\nG = 1 on rows 0, 5, 7 → **G = Σ(0,5,7)** = A'B'C' + AB'C + ABC.\n\nG = 0 on rows 1, 2, 3, 4, 6 → **G = Π(1,2,3,4,6)** = (A + B + C')(A + B' + C)(A + B' + C')(A' + B + C)(A' + B' + C).",
+      "rubric": [
+        "1 point per box",
+        "Σ = rows with output 1; Π = rows with output 0 (swapping them earns 0)",
+        "either index notation or the written-out terms; written-out maxterms must be OR sums"
+      ]
+    },
+    {
+      "id": "canonical-008",
+      "type": "expr",
+      "points": 4,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "canonical",
+        "weak-spot"
+      ],
+      "prompt": "Use the truth table to answer each question.",
+      "figures": [
+        {
+          "kind": "truthtable",
+          "inputs": [
+            "x",
+            "y",
+            "z"
+          ],
+          "outputs": [
+            "F",
+            "G"
+          ],
+          "rows": [
+            [
+              "1",
+              "0"
+            ],
+            [
+              "1",
+              "0"
+            ],
+            [
+              "1",
+              "0"
+            ],
+            [
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "0"
+            ]
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "1. Express the function F as a product of maxterms.",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "F = Π(4,5,6)"
+          },
+          "rubric": "1 = Π of exactly the rows where F = 0; 0 = Σ and Π swapped (Π lists the rows where the output is 1, or Σ lists the 0 rows) — the exact mistake from Quiz 5",
+          "check": {
+            "text_any": [
+              "F = Π(4,5,6)",
+              "Π(4,5,6)",
+              "ΠM(4,5,6)",
+              "prod(4,5,6)",
+              "∏(4,5,6)",
+              "M(4,5,6)",
+              "F=ΠM(4,5,6)",
+              "F=prod(4,5,6)",
+              "F=∏(4,5,6)",
+              "F=M(4,5,6)",
+              "F(x,y,z)=Π(4,5,6)",
+              "F(x,y,z)=ΠM(4,5,6)",
+              "F(x,y,z)=prod(4,5,6)",
+              "F(x,y,z)=∏(4,5,6)",
+              "F(x,y,z)=M(4,5,6)",
+              "(x' + y + z)(x' + y + z')(x' + y' + z)"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "b",
+          "prompt": "2. Express the function F as a sum of minterms.",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "F = Σ(0,1,2,3,7)"
+          },
+          "rubric": "1 = Σ of exactly the rows where F = 1; 0 = Σ and Π swapped (Π lists the rows where the output is 1, or Σ lists the 0 rows) — the exact mistake from Quiz 5",
+          "check": {
+            "text_any": [
+              "F = Σ(0,1,2,3,7)",
+              "Σ(0,1,2,3,7)",
+              "Σm(0,1,2,3,7)",
+              "sum(0,1,2,3,7)",
+              "m(0,1,2,3,7)",
+              "F=Σm(0,1,2,3,7)",
+              "F=sum(0,1,2,3,7)",
+              "F=m(0,1,2,3,7)",
+              "F(x,y,z)=Σ(0,1,2,3,7)",
+              "F(x,y,z)=Σm(0,1,2,3,7)",
+              "F(x,y,z)=sum(0,1,2,3,7)",
+              "F(x,y,z)=m(0,1,2,3,7)",
+              "x'y'z' + x'y'z + x'yz' + x'yz + xyz"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "c",
+          "prompt": "3. Express the function G as a product of maxterms.",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "G = Π(0,1,2,3,5,6,7)"
+          },
+          "rubric": "1 = Π of exactly the rows where G = 0; 0 = Σ and Π swapped (Π lists the rows where the output is 1, or Σ lists the 0 rows) — the exact mistake from Quiz 5",
+          "check": {
+            "text_any": [
+              "G = Π(0,1,2,3,5,6,7)",
+              "Π(0,1,2,3,5,6,7)",
+              "ΠM(0,1,2,3,5,6,7)",
+              "prod(0,1,2,3,5,6,7)",
+              "∏(0,1,2,3,5,6,7)",
+              "M(0,1,2,3,5,6,7)",
+              "G=ΠM(0,1,2,3,5,6,7)",
+              "G=prod(0,1,2,3,5,6,7)",
+              "G=∏(0,1,2,3,5,6,7)",
+              "G=M(0,1,2,3,5,6,7)",
+              "G(x,y,z)=Π(0,1,2,3,5,6,7)",
+              "G(x,y,z)=ΠM(0,1,2,3,5,6,7)",
+              "G(x,y,z)=prod(0,1,2,3,5,6,7)",
+              "G(x,y,z)=∏(0,1,2,3,5,6,7)",
+              "G(x,y,z)=M(0,1,2,3,5,6,7)",
+              "(x + y + z)(x + y + z')(x + y' + z)(x + y' + z')(x' + y + z')(x' + y' + z)(x' + y' + z')"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "d",
+          "prompt": "4. Express the function G as a sum of minterms.",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "G = Σ(4)"
+          },
+          "rubric": "1 = Σ of exactly the rows where G = 1; 0 = Σ and Π swapped (Π lists the rows where the output is 1, or Σ lists the 0 rows) — the exact mistake from Quiz 5",
+          "check": {
+            "text_any": [
+              "G = Σ(4)",
+              "Σ(4)",
+              "Σm(4)",
+              "sum(4)",
+              "m(4)",
+              "G=Σm(4)",
+              "G=sum(4)",
+              "G=m(4)",
+              "G(x,y,z)=Σ(4)",
+              "G(x,y,z)=Σm(4)",
+              "G(x,y,z)=sum(4)",
+              "G(x,y,z)=m(4)",
+              "xy'z'"
+            ],
+            "normalize": "spaces"
+          }
+        }
+      ],
+      "answer": "Rule: **Σ (sum of minterms) lists the rows where the output is 1**; each minterm primes the variables that are 0 in that row (row 3 = 011 → x'yz). **Π (product of maxterms) lists the rows where the output is 0**; each maxterm is an OR that primes the variables that are 1 (row 4 = 100 → (x' + y + z)). The two lists together contain every row exactly once.\n\nF = 1 on rows 0, 1, 2, 3, 7 → **F = Σ(0,1,2,3,7)** = x'y'z' + x'y'z + x'yz' + x'yz + xyz.\n\nF = 0 on rows 4, 5, 6 → **F = Π(4,5,6)** = (x' + y + z)(x' + y + z')(x' + y' + z).\n\nG = 1 on rows 4 → **G = Σ(4)** = xy'z'.\n\nG = 0 on rows 0, 1, 2, 3, 5, 6, 7 → **G = Π(0,1,2,3,5,6,7)** = (x + y + z)(x + y + z')(x + y' + z)(x + y' + z')(x' + y + z')(x' + y' + z)(x' + y' + z').",
+      "rubric": [
+        "1 point per box",
+        "Σ = rows with output 1; Π = rows with output 0 (swapping them earns 0)",
+        "either index notation or the written-out terms; written-out maxterms must be OR sums"
+      ]
+    },
+    {
+      "id": "canonical-009",
+      "type": "expr",
+      "points": 4,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "canonical",
+        "weak-spot"
+      ],
+      "prompt": "Use the truth table to answer each question.",
+      "figures": [
+        {
+          "kind": "truthtable",
+          "inputs": [
+            "x",
+            "y",
+            "z"
+          ],
+          "outputs": [
+            "F",
+            "G"
+          ],
+          "rows": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "1"
+            ],
+            [
+              "1",
+              "0"
+            ],
+            [
+              "1",
+              "1"
+            ]
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "1. Express the function F as a product of maxterms.",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "F = Π(0,1,2,3,4)"
+          },
+          "rubric": "1 = Π of exactly the rows where F = 0; 0 = Σ and Π swapped (Π lists the rows where the output is 1, or Σ lists the 0 rows) — the exact mistake from Quiz 5",
+          "check": {
+            "text_any": [
+              "F = Π(0,1,2,3,4)",
+              "Π(0,1,2,3,4)",
+              "ΠM(0,1,2,3,4)",
+              "prod(0,1,2,3,4)",
+              "∏(0,1,2,3,4)",
+              "M(0,1,2,3,4)",
+              "F=ΠM(0,1,2,3,4)",
+              "F=prod(0,1,2,3,4)",
+              "F=∏(0,1,2,3,4)",
+              "F=M(0,1,2,3,4)",
+              "F(x,y,z)=Π(0,1,2,3,4)",
+              "F(x,y,z)=ΠM(0,1,2,3,4)",
+              "F(x,y,z)=prod(0,1,2,3,4)",
+              "F(x,y,z)=∏(0,1,2,3,4)",
+              "F(x,y,z)=M(0,1,2,3,4)",
+              "(x + y + z)(x + y + z')(x + y' + z)(x + y' + z')(x' + y + z)"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "b",
+          "prompt": "2. Express the function F as a sum of minterms.",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "F = Σ(5,6,7)"
+          },
+          "rubric": "1 = Σ of exactly the rows where F = 1; 0 = Σ and Π swapped (Π lists the rows where the output is 1, or Σ lists the 0 rows) — the exact mistake from Quiz 5",
+          "check": {
+            "text_any": [
+              "F = Σ(5,6,7)",
+              "Σ(5,6,7)",
+              "Σm(5,6,7)",
+              "sum(5,6,7)",
+              "m(5,6,7)",
+              "F=Σm(5,6,7)",
+              "F=sum(5,6,7)",
+              "F=m(5,6,7)",
+              "F(x,y,z)=Σ(5,6,7)",
+              "F(x,y,z)=Σm(5,6,7)",
+              "F(x,y,z)=sum(5,6,7)",
+              "F(x,y,z)=m(5,6,7)",
+              "xy'z + xyz' + xyz"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "c",
+          "prompt": "3. Express the function G as a product of maxterms.",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "G = Π(0,1,4,6)"
+          },
+          "rubric": "1 = Π of exactly the rows where G = 0; 0 = Σ and Π swapped (Π lists the rows where the output is 1, or Σ lists the 0 rows) — the exact mistake from Quiz 5",
+          "check": {
+            "text_any": [
+              "G = Π(0,1,4,6)",
+              "Π(0,1,4,6)",
+              "ΠM(0,1,4,6)",
+              "prod(0,1,4,6)",
+              "∏(0,1,4,6)",
+              "M(0,1,4,6)",
+              "G=ΠM(0,1,4,6)",
+              "G=prod(0,1,4,6)",
+              "G=∏(0,1,4,6)",
+              "G=M(0,1,4,6)",
+              "G(x,y,z)=Π(0,1,4,6)",
+              "G(x,y,z)=ΠM(0,1,4,6)",
+              "G(x,y,z)=prod(0,1,4,6)",
+              "G(x,y,z)=∏(0,1,4,6)",
+              "G(x,y,z)=M(0,1,4,6)",
+              "(x + y + z)(x + y + z')(x' + y + z)(x' + y' + z)"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "d",
+          "prompt": "4. Express the function G as a sum of minterms.",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "G = Σ(2,3,5,7)"
+          },
+          "rubric": "1 = Σ of exactly the rows where G = 1; 0 = Σ and Π swapped (Π lists the rows where the output is 1, or Σ lists the 0 rows) — the exact mistake from Quiz 5",
+          "check": {
+            "text_any": [
+              "G = Σ(2,3,5,7)",
+              "Σ(2,3,5,7)",
+              "Σm(2,3,5,7)",
+              "sum(2,3,5,7)",
+              "m(2,3,5,7)",
+              "G=Σm(2,3,5,7)",
+              "G=sum(2,3,5,7)",
+              "G=m(2,3,5,7)",
+              "G(x,y,z)=Σ(2,3,5,7)",
+              "G(x,y,z)=Σm(2,3,5,7)",
+              "G(x,y,z)=sum(2,3,5,7)",
+              "G(x,y,z)=m(2,3,5,7)",
+              "x'yz' + x'yz + xy'z + xyz"
+            ],
+            "normalize": "spaces"
+          }
+        }
+      ],
+      "answer": "Rule: **Σ (sum of minterms) lists the rows where the output is 1**; each minterm primes the variables that are 0 in that row (row 3 = 011 → x'yz). **Π (product of maxterms) lists the rows where the output is 0**; each maxterm is an OR that primes the variables that are 1 (row 4 = 100 → (x' + y + z)). The two lists together contain every row exactly once.\n\nF = 1 on rows 5, 6, 7 → **F = Σ(5,6,7)** = xy'z + xyz' + xyz.\n\nF = 0 on rows 0, 1, 2, 3, 4 → **F = Π(0,1,2,3,4)** = (x + y + z)(x + y + z')(x + y' + z)(x + y' + z')(x' + y + z).\n\nG = 1 on rows 2, 3, 5, 7 → **G = Σ(2,3,5,7)** = x'yz' + x'yz + xy'z + xyz.\n\nG = 0 on rows 0, 1, 4, 6 → **G = Π(0,1,4,6)** = (x + y + z)(x + y + z')(x' + y + z)(x' + y' + z).",
+      "rubric": [
+        "1 point per box",
+        "Σ = rows with output 1; Π = rows with output 0 (swapping them earns 0)",
+        "either index notation or the written-out terms; written-out maxterms must be OR sums"
+      ]
+    },
+    {
+      "id": "canonical-010",
+      "type": "expr",
+      "points": 4,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "canonical",
+        "weak-spot"
+      ],
+      "prompt": "Use the truth table to answer each question.",
+      "figures": [
+        {
+          "kind": "truthtable",
+          "inputs": [
+            "x",
+            "y",
+            "z"
+          ],
+          "outputs": [
+            "F",
+            "G"
+          ],
+          "rows": [
+            [
+              "0",
+              "1"
+            ],
+            [
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "1"
+            ],
+            [
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ]
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "1. Express the function F as a product of maxterms.",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "F = Π(0,2,4,6,7)"
+          },
+          "rubric": "1 = Π of exactly the rows where F = 0; 0 = Σ and Π swapped (Π lists the rows where the output is 1, or Σ lists the 0 rows) — the exact mistake from Quiz 5",
+          "check": {
+            "text_any": [
+              "F = Π(0,2,4,6,7)",
+              "Π(0,2,4,6,7)",
+              "ΠM(0,2,4,6,7)",
+              "prod(0,2,4,6,7)",
+              "∏(0,2,4,6,7)",
+              "M(0,2,4,6,7)",
+              "F=ΠM(0,2,4,6,7)",
+              "F=prod(0,2,4,6,7)",
+              "F=∏(0,2,4,6,7)",
+              "F=M(0,2,4,6,7)",
+              "F(x,y,z)=Π(0,2,4,6,7)",
+              "F(x,y,z)=ΠM(0,2,4,6,7)",
+              "F(x,y,z)=prod(0,2,4,6,7)",
+              "F(x,y,z)=∏(0,2,4,6,7)",
+              "F(x,y,z)=M(0,2,4,6,7)",
+              "(x + y + z)(x + y' + z)(x' + y + z)(x' + y' + z)(x' + y' + z')"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "b",
+          "prompt": "2. Express the function F as a sum of minterms.",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "F = Σ(1,3,5)"
+          },
+          "rubric": "1 = Σ of exactly the rows where F = 1; 0 = Σ and Π swapped (Π lists the rows where the output is 1, or Σ lists the 0 rows) — the exact mistake from Quiz 5",
+          "check": {
+            "text_any": [
+              "F = Σ(1,3,5)",
+              "Σ(1,3,5)",
+              "Σm(1,3,5)",
+              "sum(1,3,5)",
+              "m(1,3,5)",
+              "F=Σm(1,3,5)",
+              "F=sum(1,3,5)",
+              "F=m(1,3,5)",
+              "F(x,y,z)=Σ(1,3,5)",
+              "F(x,y,z)=Σm(1,3,5)",
+              "F(x,y,z)=sum(1,3,5)",
+              "F(x,y,z)=m(1,3,5)",
+              "x'y'z + x'yz + xy'z"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "c",
+          "prompt": "3. Express the function G as a product of maxterms.",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "G = Π(1,3,4,5)"
+          },
+          "rubric": "1 = Π of exactly the rows where G = 0; 0 = Σ and Π swapped (Π lists the rows where the output is 1, or Σ lists the 0 rows) — the exact mistake from Quiz 5",
+          "check": {
+            "text_any": [
+              "G = Π(1,3,4,5)",
+              "Π(1,3,4,5)",
+              "ΠM(1,3,4,5)",
+              "prod(1,3,4,5)",
+              "∏(1,3,4,5)",
+              "M(1,3,4,5)",
+              "G=ΠM(1,3,4,5)",
+              "G=prod(1,3,4,5)",
+              "G=∏(1,3,4,5)",
+              "G=M(1,3,4,5)",
+              "G(x,y,z)=Π(1,3,4,5)",
+              "G(x,y,z)=ΠM(1,3,4,5)",
+              "G(x,y,z)=prod(1,3,4,5)",
+              "G(x,y,z)=∏(1,3,4,5)",
+              "G(x,y,z)=M(1,3,4,5)",
+              "(x + y + z')(x + y' + z')(x' + y + z)(x' + y + z')"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "d",
+          "prompt": "4. Express the function G as a sum of minterms.",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "G = Σ(0,2,6,7)"
+          },
+          "rubric": "1 = Σ of exactly the rows where G = 1; 0 = Σ and Π swapped (Π lists the rows where the output is 1, or Σ lists the 0 rows) — the exact mistake from Quiz 5",
+          "check": {
+            "text_any": [
+              "G = Σ(0,2,6,7)",
+              "Σ(0,2,6,7)",
+              "Σm(0,2,6,7)",
+              "sum(0,2,6,7)",
+              "m(0,2,6,7)",
+              "G=Σm(0,2,6,7)",
+              "G=sum(0,2,6,7)",
+              "G=m(0,2,6,7)",
+              "G(x,y,z)=Σ(0,2,6,7)",
+              "G(x,y,z)=Σm(0,2,6,7)",
+              "G(x,y,z)=sum(0,2,6,7)",
+              "G(x,y,z)=m(0,2,6,7)",
+              "x'y'z' + x'yz' + xyz' + xyz"
+            ],
+            "normalize": "spaces"
+          }
+        }
+      ],
+      "answer": "Rule: **Σ (sum of minterms) lists the rows where the output is 1**; each minterm primes the variables that are 0 in that row (row 3 = 011 → x'yz). **Π (product of maxterms) lists the rows where the output is 0**; each maxterm is an OR that primes the variables that are 1 (row 4 = 100 → (x' + y + z)). The two lists together contain every row exactly once.\n\nF = 1 on rows 1, 3, 5 → **F = Σ(1,3,5)** = x'y'z + x'yz + xy'z.\n\nF = 0 on rows 0, 2, 4, 6, 7 → **F = Π(0,2,4,6,7)** = (x + y + z)(x + y' + z)(x' + y + z)(x' + y' + z)(x' + y' + z').\n\nG = 1 on rows 0, 2, 6, 7 → **G = Σ(0,2,6,7)** = x'y'z' + x'yz' + xyz' + xyz.\n\nG = 0 on rows 1, 3, 4, 5 → **G = Π(1,3,4,5)** = (x + y + z')(x + y' + z')(x' + y + z)(x' + y + z').",
+      "rubric": [
+        "1 point per box",
+        "Σ = rows with output 1; Π = rows with output 0 (swapping them earns 0)",
+        "either index notation or the written-out terms; written-out maxterms must be OR sums"
+      ]
+    },
+    {
+      "id": "canonical-011",
+      "type": "expr",
+      "points": 2,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "canonical",
+        "weak-spot"
+      ],
+      "prompt": "Use the truth table to answer each question.",
+      "figures": [
+        {
+          "kind": "truthtable",
+          "inputs": [
+            "w",
+            "x",
+            "y",
+            "z"
+          ],
+          "outputs": [
+            "F"
+          ],
+          "rows": [
+            [
+              "1"
+            ],
+            [
+              "0"
+            ],
+            [
+              "1"
+            ],
+            [
+              "0"
+            ],
+            [
+              "0"
+            ],
+            [
+              "1"
+            ],
+            [
+              "0"
+            ],
+            [
+              "1"
+            ],
+            [
+              "1"
+            ],
+            [
+              "0"
+            ],
+            [
+              "0"
+            ],
+            [
+              "0"
+            ],
+            [
+              "0"
+            ],
+            [
+              "1"
+            ],
+            [
+              "0"
+            ],
+            [
+              "1"
+            ]
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "1. Express the function F as a product of maxterms.",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "F = Π(1,3,4,6,9,10,11,12,14)"
+          },
+          "rubric": "1 = Π of exactly the rows where F = 0; 0 = Σ and Π swapped (Π lists the rows where the output is 1, or Σ lists the 0 rows) — the exact mistake from Quiz 5",
+          "check": {
+            "text_any": [
+              "F = Π(1,3,4,6,9,10,11,12,14)",
+              "Π(1,3,4,6,9,10,11,12,14)",
+              "ΠM(1,3,4,6,9,10,11,12,14)",
+              "prod(1,3,4,6,9,10,11,12,14)",
+              "∏(1,3,4,6,9,10,11,12,14)",
+              "M(1,3,4,6,9,10,11,12,14)",
+              "F=ΠM(1,3,4,6,9,10,11,12,14)",
+              "F=prod(1,3,4,6,9,10,11,12,14)",
+              "F=∏(1,3,4,6,9,10,11,12,14)",
+              "F=M(1,3,4,6,9,10,11,12,14)",
+              "F(w,x,y,z)=Π(1,3,4,6,9,10,11,12,14)",
+              "F(w,x,y,z)=ΠM(1,3,4,6,9,10,11,12,14)",
+              "F(w,x,y,z)=prod(1,3,4,6,9,10,11,12,14)",
+              "F(w,x,y,z)=∏(1,3,4,6,9,10,11,12,14)",
+              "F(w,x,y,z)=M(1,3,4,6,9,10,11,12,14)",
+              "(w + x + y + z')(w + x + y' + z')(w + x' + y + z)(w + x' + y' + z)(w' + x + y + z')(w' + x + y' + z)(w' + x + y' + z')(w' + x' + y + z)(w' + x' + y' + z)"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "b",
+          "prompt": "2. Express the function F as a sum of minterms.",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "F = Σ(0,2,5,7,8,13,15)"
+          },
+          "rubric": "1 = Σ of exactly the rows where F = 1; 0 = Σ and Π swapped (Π lists the rows where the output is 1, or Σ lists the 0 rows) — the exact mistake from Quiz 5",
+          "check": {
+            "text_any": [
+              "F = Σ(0,2,5,7,8,13,15)",
+              "Σ(0,2,5,7,8,13,15)",
+              "Σm(0,2,5,7,8,13,15)",
+              "sum(0,2,5,7,8,13,15)",
+              "m(0,2,5,7,8,13,15)",
+              "F=Σm(0,2,5,7,8,13,15)",
+              "F=sum(0,2,5,7,8,13,15)",
+              "F=m(0,2,5,7,8,13,15)",
+              "F(w,x,y,z)=Σ(0,2,5,7,8,13,15)",
+              "F(w,x,y,z)=Σm(0,2,5,7,8,13,15)",
+              "F(w,x,y,z)=sum(0,2,5,7,8,13,15)",
+              "F(w,x,y,z)=m(0,2,5,7,8,13,15)",
+              "w'x'y'z' + w'x'yz' + w'xy'z + w'xyz + wx'y'z' + wxy'z + wxyz"
+            ],
+            "normalize": "spaces"
+          }
+        }
+      ],
+      "answer": "Rule: **Σ (sum of minterms) lists the rows where the output is 1**; each minterm primes the variables that are 0 in that row (row 3 = 011 → w'x'yz). **Π (product of maxterms) lists the rows where the output is 0**; each maxterm is an OR that primes the variables that are 1 (row 4 = 100 → (w + x' + y + z)). The two lists together contain every row exactly once.\n\nF = 1 on rows 0, 2, 5, 7, 8, 13, 15 → **F = Σ(0,2,5,7,8,13,15)** = w'x'y'z' + w'x'yz' + w'xy'z + w'xyz + wx'y'z' + wxy'z + wxyz.\n\nF = 0 on rows 1, 3, 4, 6, 9, 10, 11, 12, 14 → **F = Π(1,3,4,6,9,10,11,12,14)** = (w + x + y + z')(w + x + y' + z')(w + x' + y + z)(w + x' + y' + z)(w' + x + y + z')(w' + x + y' + z)(w' + x + y' + z')(w' + x' + y + z)(w' + x' + y' + z).",
+      "rubric": [
+        "1 point per box",
+        "Σ = rows with output 1; Π = rows with output 0 (swapping them earns 0)",
+        "either index notation or the written-out terms; written-out maxterms must be OR sums"
+      ]
+    },
+    {
+      "id": "canonical-012",
+      "type": "kmap",
+      "points": 3,
+      "difficulty": 1,
+      "source": "quiz5",
+      "tags": [
+        "kmap-read",
+        "extra-credit"
+      ],
+      "prompt": "Extra credit (Quiz 5): For each K-map, write the minterms that have been grouped.",
+      "figures": [
+        {
+          "kind": "kmap",
+          "vars": [
+            "x",
+            "y",
+            "z"
+          ],
+          "cells": {
+            "0": "0",
+            "1": "1",
+            "2": "1",
+            "3": "0",
+            "4": "1",
+            "5": "0",
+            "6": "0",
+            "7": "1"
+          },
+          "groups": [
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              4
+            ],
+            [
+              7
+            ]
+          ],
+          "show_minterm_numbers": true,
+          "show_cell_terms": false,
+          "caption": "Map 1 (S)"
+        },
+        {
+          "kind": "kmap",
+          "vars": [
+            "x",
+            "y",
+            "z"
+          ],
+          "cells": {
+            "0": "0",
+            "1": "0",
+            "2": "0",
+            "3": "1",
+            "4": "0",
+            "5": "1",
+            "6": "1",
+            "7": "1"
+          },
+          "groups": [
+            [
+              3,
+              7
+            ],
+            [
+              5,
+              7
+            ],
+            [
+              6,
+              7
+            ]
+          ],
+          "show_minterm_numbers": true,
+          "show_cell_terms": false,
+          "caption": "Map 2 (C)"
+        }
+      ],
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Map 1: the grouped minterms",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "{1}; {2}; {4}; {7}"
+          },
+          "rubric": "1 = m1, m2, m4, m7, each alone (no two 1s are adjacent)",
+          "check": {
+            "text_any": [
+              "{1}; {2}; {4}; {7}",
+              "1, 2, 4, 7",
+              "m1, m2, m4, m7",
+              "{1},{2},{4},{7}",
+              "Σ(1,2,4,7)",
+              "(1)(2)(4)(7)"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "b",
+          "prompt": "Map 2: the grouped minterms",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "{3,7}; {5,7}; {6,7}"
+          },
+          "rubric": "1 = the three pairs {3,7}, {5,7}, {6,7}; 0 = single cells listed one at a time",
+          "check": {
+            "text_any": [
+              "{3,7}; {5,7}; {6,7}",
+              "(3,7),(5,7),(6,7)",
+              "{3,7},{5,7},{6,7}",
+              "3,7; 5,7; 6,7",
+              "m3,m7; m5,m7; m6,m7",
+              "(3,7) (5,7) (6,7)"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "c",
+          "prompt": "Write map 2 as a sum of one product term per group.",
+          "points": 1,
+          "answer_kind": "expr",
+          "config": {
+            "vars": [
+              "x",
+              "y",
+              "z"
+            ],
+            "label": "C ="
+          },
+          "answer": {
+            "text": "yz + xz + xy"
+          },
+          "check": {
+            "equiv": "yz + xz + xy",
+            "vars": [
+              "x",
+              "y",
+              "z"
+            ],
+            "form": "sop"
+          },
+          "rubric": "1 = yz + xz + xy (one term per pair)"
+        }
+      ],
+      "answer": "Map 1 (the full-adder sum S): the 1s are m1, m2, m4, m7 and no two are adjacent, so each is its own group: S = x′y′z + x′yz′ + xy′z′ + xyz.\n\nMap 2 (the carry C): the groups are {m3, m7} (column yz = 11 → yz), {m5, m7} (x = 1, z = 1 → xz), {m6, m7} (x = 1, y = 1 → xy). m7 is shared by all three. C = xy + xz + yz.",
+      "rubric": [
+        "1 point per part",
+        "a group is a set of adjacent cells read together as one product term"
+      ]
+    },
+    {
+      "id": "canonical-013",
+      "type": "kmap",
+      "points": 2,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "kmap-read",
+        "weak-spot"
+      ],
+      "prompt": "For the K-map below, write the minterms that have been grouped, then read each group as one product term.",
+      "figures": [
+        {
+          "kind": "kmap",
+          "vars": [
+            "x",
+            "y",
+            "z"
+          ],
+          "cells": {
+            "0": "1",
+            "1": "1",
+            "2": "0",
+            "3": "0",
+            "4": "1",
+            "5": "1",
+            "6": "0",
+            "7": "1"
+          },
+          "groups": [
+            [
+              0,
+              1,
+              4,
+              5
+            ],
+            [
+              5,
+              7
+            ]
+          ],
+          "show_minterm_numbers": true,
+          "show_cell_terms": false
+        }
+      ],
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "List the minterms in each group (one group per set of braces).",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "{0,1,4,5}; {5,7}"
+          },
+          "rubric": "1 = every group listed with exactly its cells (don’t-care cells inside a group count); 0 = single cells listed instead of groups",
+          "check": {
+            "text_any": [
+              "{0,1,4,5}; {5,7}",
+              "(0,1,4,5) (5,7)",
+              "0,1,4,5; 5,7",
+              "{m0, m1, m4, m5}; {m5, m7}",
+              "{0,1,4,5}, {5,7}"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "b",
+          "prompt": "Write the product term for each group and OR them: F =",
+          "points": 1,
+          "answer_kind": "expr",
+          "config": {
+            "vars": [
+              "x",
+              "y",
+              "z"
+            ],
+            "label": "F ="
+          },
+          "answer": {
+            "text": "y' + xz"
+          },
+          "check": {
+            "function": {
+              "vars": [
+                "x",
+                "y",
+                "z"
+              ],
+              "minterms": [
+                0,
+                1,
+                4,
+                5,
+                7
+              ],
+              "dontcare": []
+            },
+            "form": "sop"
+          },
+          "rubric": "1 = one product term per group, keeping only the variables that are constant over the whole group; 0 = otherwise"
+        }
+      ],
+      "answer": "Groups: {0,1,4,5}; {5,7}. For each group keep the variables that do not change inside it: {0,1,4,5} → y'; {5,7} → xz. So F = y' + xz.",
+      "rubric": [
+        "1 point per part",
+        "a group of 2ᵏ cells becomes ONE product term with n − k literals"
+      ]
+    },
+    {
+      "id": "canonical-014",
+      "type": "kmap",
+      "points": 2,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "kmap-read",
+        "weak-spot"
+      ],
+      "prompt": "For the K-map below, write the minterms that have been grouped, then read each group as one product term.",
+      "figures": [
+        {
+          "kind": "kmap",
+          "vars": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "cells": {
+            "0": "1",
+            "1": "0",
+            "2": "1",
+            "3": "0",
+            "4": "0",
+            "5": "1",
+            "6": "0",
+            "7": "1",
+            "8": "1",
+            "9": "0",
+            "10": "1",
+            "11": "0",
+            "12": "0",
+            "13": "1",
+            "14": "0",
+            "15": "1"
+          },
+          "groups": [
+            [
+              0,
+              2,
+              8,
+              10
+            ],
+            [
+              5,
+              7,
+              13,
+              15
+            ]
+          ],
+          "show_minterm_numbers": true,
+          "show_cell_terms": false
+        }
+      ],
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "List the minterms in each group (one group per set of braces).",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "{0,2,8,10}; {5,7,13,15}"
+          },
+          "rubric": "1 = every group listed with exactly its cells (don’t-care cells inside a group count); 0 = single cells listed instead of groups",
+          "check": {
+            "text_any": [
+              "{0,2,8,10}; {5,7,13,15}",
+              "(0,2,8,10) (5,7,13,15)",
+              "0,2,8,10; 5,7,13,15",
+              "{m0, m2, m8, m10}; {m5, m7, m13, m15}",
+              "{0,2,8,10}, {5,7,13,15}"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "b",
+          "prompt": "Write the product term for each group and OR them: F =",
+          "points": 1,
+          "answer_kind": "expr",
+          "config": {
+            "vars": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "label": "F ="
+          },
+          "answer": {
+            "text": "B'D' + BD"
+          },
+          "check": {
+            "function": {
+              "vars": [
+                "A",
+                "B",
+                "C",
+                "D"
+              ],
+              "minterms": [
+                0,
+                2,
+                5,
+                7,
+                8,
+                10,
+                13,
+                15
+              ],
+              "dontcare": []
+            },
+            "form": "sop"
+          },
+          "rubric": "1 = one product term per group, keeping only the variables that are constant over the whole group; 0 = otherwise"
+        }
+      ],
+      "answer": "Groups: {0,2,8,10}; {5,7,13,15}. For each group keep the variables that do not change inside it: {0,2,8,10} → B'D'; {5,7,13,15} → BD. So F = B'D' + BD.",
+      "rubric": [
+        "1 point per part",
+        "a group of 2ᵏ cells becomes ONE product term with n − k literals"
+      ]
+    },
+    {
+      "id": "canonical-015",
+      "type": "kmap",
+      "points": 2,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "kmap-read",
+        "weak-spot"
+      ],
+      "prompt": "For the K-map below, write the minterms that have been grouped, then read each group as one product term.",
+      "figures": [
+        {
+          "kind": "kmap",
+          "vars": [
+            "w",
+            "x",
+            "y",
+            "z"
+          ],
+          "cells": {
+            "0": "0",
+            "1": "1",
+            "2": "0",
+            "3": "1",
+            "4": "0",
+            "5": "0",
+            "6": "0",
+            "7": "0",
+            "8": "0",
+            "9": "1",
+            "10": "0",
+            "11": "1",
+            "12": "1",
+            "13": "1",
+            "14": "0",
+            "15": "X"
+          },
+          "groups": [
+            [
+              1,
+              3,
+              9,
+              11
+            ],
+            [
+              12,
+              13
+            ]
+          ],
+          "show_minterm_numbers": true,
+          "show_cell_terms": false
+        }
+      ],
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "List the minterms in each group (one group per set of braces).",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "{1,3,9,11}; {12,13}"
+          },
+          "rubric": "1 = every group listed with exactly its cells (don’t-care cells inside a group count); 0 = single cells listed instead of groups",
+          "check": {
+            "text_any": [
+              "{1,3,9,11}; {12,13}",
+              "(1,3,9,11) (12,13)",
+              "1,3,9,11; 12,13",
+              "{m1, m3, m9, m11}; {m12, m13}",
+              "{1,3,9,11}, {12,13}"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "b",
+          "prompt": "Write the product term for each group and OR them: F =",
+          "points": 1,
+          "answer_kind": "expr",
+          "config": {
+            "vars": [
+              "w",
+              "x",
+              "y",
+              "z"
+            ],
+            "label": "F ="
+          },
+          "answer": {
+            "text": "x'z + wxy'"
+          },
+          "check": {
+            "function": {
+              "vars": [
+                "w",
+                "x",
+                "y",
+                "z"
+              ],
+              "minterms": [
+                1,
+                3,
+                9,
+                11,
+                12,
+                13
+              ],
+              "dontcare": [
+                15
+              ]
+            },
+            "form": "sop"
+          },
+          "rubric": "1 = one product term per group, keeping only the variables that are constant over the whole group; 0 = otherwise"
+        }
+      ],
+      "answer": "Groups: {1,3,9,11}; {12,13}. For each group keep the variables that do not change inside it: {1,3,9,11} → x'z; {12,13} → wxy'. So F = x'z + wxy'.",
+      "rubric": [
+        "1 point per part",
+        "a group of 2ᵏ cells becomes ONE product term with n − k literals"
+      ]
+    },
+    {
+      "id": "canonical-016",
+      "type": "kmap",
+      "points": 2,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "kmap-read",
+        "weak-spot"
+      ],
+      "prompt": "For the K-map below, write the minterms that have been grouped, then read each group as one product term.",
+      "figures": [
+        {
+          "kind": "kmap",
+          "vars": [
+            "x",
+            "y",
+            "z"
+          ],
+          "cells": {
+            "0": "0",
+            "1": "0",
+            "2": "1",
+            "3": "1",
+            "4": "0",
+            "5": "0",
+            "6": "1",
+            "7": "X"
+          },
+          "groups": [
+            [
+              2,
+              3,
+              6,
+              7
+            ]
+          ],
+          "show_minterm_numbers": true,
+          "show_cell_terms": false
+        }
+      ],
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "List the minterms in each group (one group per set of braces).",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "{2,3,6,7}"
+          },
+          "rubric": "1 = every group listed with exactly its cells (don’t-care cells inside a group count); 0 = single cells listed instead of groups",
+          "check": {
+            "text_any": [
+              "{2,3,6,7}",
+              "(2,3,6,7)",
+              "2,3,6,7",
+              "{m2, m3, m6, m7}"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "b",
+          "prompt": "Write the product term for each group and OR them: F =",
+          "points": 1,
+          "answer_kind": "expr",
+          "config": {
+            "vars": [
+              "x",
+              "y",
+              "z"
+            ],
+            "label": "F ="
+          },
+          "answer": {
+            "text": "y"
+          },
+          "check": {
+            "function": {
+              "vars": [
+                "x",
+                "y",
+                "z"
+              ],
+              "minterms": [
+                2,
+                3,
+                6
+              ],
+              "dontcare": [
+                7
+              ]
+            },
+            "form": "sop"
+          },
+          "rubric": "1 = one product term per group, keeping only the variables that are constant over the whole group; 0 = otherwise"
+        }
+      ],
+      "answer": "Groups: {2,3,6,7}. For each group keep the variables that do not change inside it: {2,3,6,7} → y. So F = y.",
+      "rubric": [
+        "1 point per part",
+        "a group of 2ᵏ cells becomes ONE product term with n − k literals"
+      ]
+    },
+    {
+      "id": "canonical-017",
+      "type": "expr",
+      "points": 3,
+      "difficulty": 1,
+      "source": "textbook-2.17",
+      "tags": [
+        "canonical",
+        "2.17"
+      ],
+      "prompt": "(Mano 2.17a) Obtain the truth table of F(b, c, d) = (b + cd)(c + bd), and express F in sum-of-minterms and product-of-maxterms form.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Truth table (ascending)",
+          "points": 1,
+          "answer_kind": "truthtable",
+          "config": {
+            "inputs": [
+              "b",
+              "c",
+              "d"
+            ],
+            "outputs": [
+              "F"
+            ],
+            "editable_headers": false,
+            "dontcare": false
+          },
+          "answer": {
+            "inputs": [
+              "b",
+              "c",
+              "d"
+            ],
+            "outputs": [
+              "F"
+            ],
+            "rows": [
+              [
+                "0"
+              ],
+              [
+                "0"
+              ],
+              [
+                "0"
+              ],
+              [
+                "1"
+              ],
+              [
+                "0"
+              ],
+              [
+                "1"
+              ],
+              [
+                "1"
+              ],
+              [
+                "1"
+              ]
+            ]
+          },
+          "check": {
+            "rows": {
+              "F": [
+                0,
+                0,
+                0,
+                1,
+                0,
+                1,
+                1,
+                1
+              ]
+            }
+          },
+          "rubric": "1 = all rows correct and listed in ascending order (000 first); 0 = any wrong row or wrong order"
+        },
+        {
+          "id": "b",
+          "prompt": "Sum of minterms",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "F = Σ(3,5,6,7)"
+          },
+          "rubric": "1 = Σ of exactly the rows where F = 1; 0 = Σ and Π swapped (Π lists the rows where the output is 1, or Σ lists the 0 rows) — the exact mistake from Quiz 5",
+          "check": {
+            "text_any": [
+              "F = Σ(3,5,6,7)",
+              "Σ(3,5,6,7)",
+              "Σm(3,5,6,7)",
+              "sum(3,5,6,7)",
+              "m(3,5,6,7)",
+              "F=Σm(3,5,6,7)",
+              "F=sum(3,5,6,7)",
+              "F=m(3,5,6,7)",
+              "F(b,c,d)=Σ(3,5,6,7)",
+              "F(b,c,d)=Σm(3,5,6,7)",
+              "F(b,c,d)=sum(3,5,6,7)",
+              "F(b,c,d)=m(3,5,6,7)",
+              "b'cd + bc'd + bcd' + bcd"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "c",
+          "prompt": "Product of maxterms",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "F = Π(0,1,2,4)"
+          },
+          "rubric": "1 = Π of exactly the rows where F = 0; 0 = Σ and Π swapped (Π lists the rows where the output is 1, or Σ lists the 0 rows) — the exact mistake from Quiz 5",
+          "check": {
+            "text_any": [
+              "F = Π(0,1,2,4)",
+              "Π(0,1,2,4)",
+              "ΠM(0,1,2,4)",
+              "prod(0,1,2,4)",
+              "∏(0,1,2,4)",
+              "M(0,1,2,4)",
+              "F=ΠM(0,1,2,4)",
+              "F=prod(0,1,2,4)",
+              "F=∏(0,1,2,4)",
+              "F=M(0,1,2,4)",
+              "F(b,c,d)=Π(0,1,2,4)",
+              "F(b,c,d)=ΠM(0,1,2,4)",
+              "F(b,c,d)=prod(0,1,2,4)",
+              "F(b,c,d)=∏(0,1,2,4)",
+              "F(b,c,d)=M(0,1,2,4)",
+              "(b + c + d)(b + c + d')(b + c' + d)(b' + c + d)"
+            ],
+            "normalize": "spaces"
+          }
+        }
+      ],
+      "answer": "F = 1 on rows 3, 5, 6, 7 → **F = Σ(3,5,6,7)** = b'cd + bc'd + bcd' + bcd.\n\nF = 0 on rows 0, 1, 2, 4 → **F = Π(0,1,2,4)** = (b + c + d)(b + c + d')(b + c' + d)(b' + c + d).",
+      "rubric": [
+        "1 point per part"
+      ]
+    },
+    {
+      "id": "canonical-018",
+      "type": "expr",
+      "points": 2,
+      "difficulty": 1,
+      "source": "textbook-2.19",
+      "tags": [
+        "canonical",
+        "2.19"
+      ],
+      "prompt": "(Mano 2.19) Express F(A, B, C, D) = B′D + A′D + BD as a sum of minterms and as a product of maxterms.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Sum of minterms",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "F = Σ(1,3,5,7,9,11,13,15)"
+          },
+          "rubric": "1 = Σ of exactly the rows where F = 1; 0 = Σ and Π swapped (Π lists the rows where the output is 1, or Σ lists the 0 rows) — the exact mistake from Quiz 5",
+          "check": {
+            "text_any": [
+              "F = Σ(1,3,5,7,9,11,13,15)",
+              "Σ(1,3,5,7,9,11,13,15)",
+              "Σm(1,3,5,7,9,11,13,15)",
+              "sum(1,3,5,7,9,11,13,15)",
+              "m(1,3,5,7,9,11,13,15)",
+              "F=Σm(1,3,5,7,9,11,13,15)",
+              "F=sum(1,3,5,7,9,11,13,15)",
+              "F=m(1,3,5,7,9,11,13,15)",
+              "F(A,B,C,D)=Σ(1,3,5,7,9,11,13,15)",
+              "F(A,B,C,D)=Σm(1,3,5,7,9,11,13,15)",
+              "F(A,B,C,D)=sum(1,3,5,7,9,11,13,15)",
+              "F(A,B,C,D)=m(1,3,5,7,9,11,13,15)",
+              "A'B'C'D + A'B'CD + A'BC'D + A'BCD + AB'C'D + AB'CD + ABC'D + ABCD"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "b",
+          "prompt": "Product of maxterms",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "F = Π(0,2,4,6,8,10,12,14)"
+          },
+          "rubric": "1 = Π of exactly the rows where F = 0; 0 = Σ and Π swapped (Π lists the rows where the output is 1, or Σ lists the 0 rows) — the exact mistake from Quiz 5",
+          "check": {
+            "text_any": [
+              "F = Π(0,2,4,6,8,10,12,14)",
+              "Π(0,2,4,6,8,10,12,14)",
+              "ΠM(0,2,4,6,8,10,12,14)",
+              "prod(0,2,4,6,8,10,12,14)",
+              "∏(0,2,4,6,8,10,12,14)",
+              "M(0,2,4,6,8,10,12,14)",
+              "F=ΠM(0,2,4,6,8,10,12,14)",
+              "F=prod(0,2,4,6,8,10,12,14)",
+              "F=∏(0,2,4,6,8,10,12,14)",
+              "F=M(0,2,4,6,8,10,12,14)",
+              "F(A,B,C,D)=Π(0,2,4,6,8,10,12,14)",
+              "F(A,B,C,D)=ΠM(0,2,4,6,8,10,12,14)",
+              "F(A,B,C,D)=prod(0,2,4,6,8,10,12,14)",
+              "F(A,B,C,D)=∏(0,2,4,6,8,10,12,14)",
+              "F(A,B,C,D)=M(0,2,4,6,8,10,12,14)",
+              "(A + B + C + D)(A + B + C' + D)(A + B' + C + D)(A + B' + C' + D)(A' + B + C + D)(A' + B + C' + D)(A' + B' + C + D)(A' + B' + C' + D)"
+            ],
+            "normalize": "spaces"
+          }
+        }
+      ],
+      "answer": "B′D + BD = D, so F = D: every odd row. F = Σ(1,3,5,7,9,11,13,15), F = Π(0,2,4,6,8,10,12,14).",
+      "rubric": [
+        "1 point each"
+      ]
+    },
+    {
+      "id": "canonical-019",
+      "type": "expr",
+      "points": 2,
+      "difficulty": 2,
+      "source": "textbook-2.20",
+      "tags": [
+        "canonical",
+        "complement",
+        "2.20"
+      ],
+      "prompt": "(Mano 2.20) Express the complement of each function in sum-of-minterms form: (a) F(A, B, C, D) = Σ(2, 4, 7, 10, 12, 14); (b) F(x, y, z) = Π(3, 5, 7).",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "(a) F′(A,B,C,D) =",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "F' = Σ(0,1,3,5,6,8,9,11,13,15)"
+          },
+          "rubric": "1 = the minterms NOT in F",
+          "check": {
+            "text_any": [
+              "F' = Σ(0,1,3,5,6,8,9,11,13,15)",
+              "Σ(0,1,3,5,6,8,9,11,13,15)",
+              "Σm(0,1,3,5,6,8,9,11,13,15)",
+              "sum(0,1,3,5,6,8,9,11,13,15)",
+              "m(0,1,3,5,6,8,9,11,13,15)",
+              "F'=Σm(0,1,3,5,6,8,9,11,13,15)",
+              "F'=sum(0,1,3,5,6,8,9,11,13,15)",
+              "F'=m(0,1,3,5,6,8,9,11,13,15)",
+              "F'(A,B,C,D)=Σ(0,1,3,5,6,8,9,11,13,15)",
+              "F'(A,B,C,D)=Σm(0,1,3,5,6,8,9,11,13,15)",
+              "F'(A,B,C,D)=sum(0,1,3,5,6,8,9,11,13,15)",
+              "F'(A,B,C,D)=m(0,1,3,5,6,8,9,11,13,15)",
+              "A'B'C'D' + A'B'C'D + A'B'CD + A'BC'D + A'BCD' + AB'C'D' + AB'C'D + AB'CD + ABC'D + ABCD"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "b",
+          "prompt": "(b) F′(x,y,z) =",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "F' = Σ(3,5,7)"
+          },
+          "rubric": "1 = Σ(3,5,7): F’s maxterm list is exactly F′’s minterm list",
+          "check": {
+            "text_any": [
+              "F' = Σ(3,5,7)",
+              "Σ(3,5,7)",
+              "Σm(3,5,7)",
+              "sum(3,5,7)",
+              "m(3,5,7)",
+              "F'=Σm(3,5,7)",
+              "F'=sum(3,5,7)",
+              "F'=m(3,5,7)",
+              "F'(x,y,z)=Σ(3,5,7)",
+              "F'(x,y,z)=Σm(3,5,7)",
+              "F'(x,y,z)=sum(3,5,7)",
+              "F'(x,y,z)=m(3,5,7)",
+              "x'yz + xy'z + xyz"
+            ],
+            "normalize": "spaces"
+          }
+        }
+      ],
+      "answer": "(a) F′ contains the minterms missing from F: Σ(0,1,3,5,6,8,9,11,13,15). (b) F = Π(3,5,7) means F = 0 on rows 3, 5, 7, so F′ = 1 exactly there: F′ = Σ(3,5,7).",
+      "rubric": [
+        "1 point each"
+      ]
+    },
+    {
+      "id": "canonical-020",
+      "type": "expr",
+      "points": 2,
+      "difficulty": 1,
+      "source": "textbook-2.21",
+      "tags": [
+        "canonical",
+        "2.21"
+      ],
+      "prompt": "(Mano 2.21) Convert each of the following to the other canonical form: (a) F(x, y, z) = Σ(1, 3, 5); (b) F(A, B, C, D) = Π(3, 5, 8, 11).",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "(a) as a product of maxterms",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "F = Π(0,2,4,6,7)"
+          },
+          "rubric": "1 = Π of exactly the rows where F = 0; 0 = Σ and Π swapped (Π lists the rows where the output is 1, or Σ lists the 0 rows) — the exact mistake from Quiz 5",
+          "check": {
+            "text_any": [
+              "F = Π(0,2,4,6,7)",
+              "Π(0,2,4,6,7)",
+              "ΠM(0,2,4,6,7)",
+              "prod(0,2,4,6,7)",
+              "∏(0,2,4,6,7)",
+              "M(0,2,4,6,7)",
+              "F=ΠM(0,2,4,6,7)",
+              "F=prod(0,2,4,6,7)",
+              "F=∏(0,2,4,6,7)",
+              "F=M(0,2,4,6,7)",
+              "F(x,y,z)=Π(0,2,4,6,7)",
+              "F(x,y,z)=ΠM(0,2,4,6,7)",
+              "F(x,y,z)=prod(0,2,4,6,7)",
+              "F(x,y,z)=∏(0,2,4,6,7)",
+              "F(x,y,z)=M(0,2,4,6,7)",
+              "(x + y + z)(x + y' + z)(x' + y + z)(x' + y' + z)(x' + y' + z')"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "b",
+          "prompt": "(b) as a sum of minterms",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "F = Σ(0,1,2,4,6,7,9,10,12,13,14,15)"
+          },
+          "rubric": "1 = Σ of exactly the rows where F = 1; 0 = Σ and Π swapped (Π lists the rows where the output is 1, or Σ lists the 0 rows) — the exact mistake from Quiz 5",
+          "check": {
+            "text_any": [
+              "F = Σ(0,1,2,4,6,7,9,10,12,13,14,15)",
+              "Σ(0,1,2,4,6,7,9,10,12,13,14,15)",
+              "Σm(0,1,2,4,6,7,9,10,12,13,14,15)",
+              "sum(0,1,2,4,6,7,9,10,12,13,14,15)",
+              "m(0,1,2,4,6,7,9,10,12,13,14,15)",
+              "F=Σm(0,1,2,4,6,7,9,10,12,13,14,15)",
+              "F=sum(0,1,2,4,6,7,9,10,12,13,14,15)",
+              "F=m(0,1,2,4,6,7,9,10,12,13,14,15)",
+              "F(A,B,C,D)=Σ(0,1,2,4,6,7,9,10,12,13,14,15)",
+              "F(A,B,C,D)=Σm(0,1,2,4,6,7,9,10,12,13,14,15)",
+              "F(A,B,C,D)=sum(0,1,2,4,6,7,9,10,12,13,14,15)",
+              "F(A,B,C,D)=m(0,1,2,4,6,7,9,10,12,13,14,15)",
+              "A'B'C'D' + A'B'C'D + A'B'CD' + A'BC'D' + A'BCD' + A'BCD + AB'C'D + AB'CD' + ABC'D' + ABC'D + ABCD' + ABCD"
+            ],
+            "normalize": "spaces"
+          }
+        }
+      ],
+      "answer": "The other canonical form lists the missing numbers. (a) Π(0,2,4,6,7). (b) Σ(0,1,2,4,6,7,9,10,12,13,14,15).",
+      "rubric": [
+        "1 point each"
+      ]
+    },
+    {
+      "id": "canonical-021",
+      "type": "expr",
+      "points": 2,
+      "difficulty": 1,
+      "source": "textbook-2.15",
+      "tags": [
+        "simplify",
+        "2.15"
+      ],
+      "prompt": "(Mano 2.15) Simplify the Boolean functions T1 and T2 (given by the truth table) to a minimum number of literals.",
+      "figures": [
+        {
+          "kind": "truthtable",
+          "inputs": [
+            "A",
+            "B",
+            "C"
+          ],
+          "outputs": [
+            "T1",
+            "T2"
+          ],
+          "rows": [
+            [
+              "1",
+              "0"
+            ],
+            [
+              "1",
+              "0"
+            ],
+            [
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ]
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "T1 =",
+          "points": 1,
+          "answer_kind": "expr",
+          "config": {
+            "vars": [
+              "A",
+              "B",
+              "C"
+            ],
+            "label": "T1 ="
+          },
+          "answer": {
+            "text": "A'B' + A'C'"
+          },
+          "check": {
+            "function": {
+              "vars": [
+                "A",
+                "B",
+                "C"
+              ],
+              "minterms": [
+                0,
+                1,
+                2
+              ],
+              "dontcare": []
+            },
+            "form": "sop",
+            "literals_max": 4
+          },
+          "rubric": "1 = correct simplified expression; 0 = otherwise"
+        },
+        {
+          "id": "b",
+          "prompt": "T2 =",
+          "points": 1,
+          "answer_kind": "expr",
+          "config": {
+            "vars": [
+              "A",
+              "B",
+              "C"
+            ],
+            "label": "T2 ="
+          },
+          "answer": {
+            "text": "A + BC"
+          },
+          "check": {
+            "function": {
+              "vars": [
+                "A",
+                "B",
+                "C"
+              ],
+              "minterms": [
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "dontcare": []
+            },
+            "form": "sop",
+            "literals_max": 3
+          },
+          "rubric": "1 = correct simplified expression; 0 = otherwise"
+        }
+      ],
+      "answer": "T1 = Σ(0,1,2) = A′B′C′ + A′B′C + A′BC′ = A′B′ + A′C′. T2 = Σ(3,4,5,6,7) = A + BC (T2 = T1′ here: rows 0–2 vs 3–7).",
+      "rubric": [
+        "1 point each, minimal literals"
+      ]
+    },
+    {
+      "id": "canonical-022",
+      "type": "truthtable",
+      "points": 3,
+      "difficulty": 2,
+      "source": "textbook-2.18",
+      "tags": [
+        "truth-table",
+        "simplify",
+        "canonical",
+        "2.18"
+      ],
+      "prompt": "(Mano 2.18) For F = xy′z + x′y′z + w′xy + wx′y + wxy: (a) obtain the truth table of F; (c) simplify the function to a minimum number of literals; give F as a sum of minterms.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "(a) Truth table (w x y z ascending)",
+          "points": 1,
+          "answer_kind": "truthtable",
+          "config": {
+            "inputs": [
+              "w",
+              "x",
+              "y",
+              "z"
+            ],
+            "outputs": [
+              "F"
+            ],
+            "editable_headers": false,
+            "dontcare": false
+          },
+          "answer": {
+            "inputs": [
+              "w",
+              "x",
+              "y",
+              "z"
+            ],
+            "outputs": [
+              "F"
+            ],
+            "rows": [
+              [
+                "0"
+              ],
+              [
+                "1"
+              ],
+              [
+                "0"
+              ],
+              [
+                "0"
+              ],
+              [
+                "0"
+              ],
+              [
+                "1"
+              ],
+              [
+                "1"
+              ],
+              [
+                "1"
+              ],
+              [
+                "0"
+              ],
+              [
+                "1"
+              ],
+              [
+                "1"
+              ],
+              [
+                "1"
+              ],
+              [
+                "0"
+              ],
+              [
+                "1"
+              ],
+              [
+                "1"
+              ],
+              [
+                "1"
+              ]
+            ]
+          },
+          "check": {
+            "rows": {
+              "F": [
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                1,
+                1,
+                0,
+                1,
+                1,
+                1,
+                0,
+                1,
+                1,
+                1
+              ]
+            }
+          },
+          "rubric": "1 = all rows correct and listed in ascending order (000 first); 0 = any wrong row or wrong order"
+        },
+        {
+          "id": "b",
+          "prompt": "(c) simplified F =",
+          "points": 1,
+          "answer_kind": "expr",
+          "config": {
+            "vars": [
+              "w",
+              "x",
+              "y",
+              "z"
+            ],
+            "label": "F ="
+          },
+          "answer": {
+            "text": "y'z + xy + wy"
+          },
+          "check": {
+            "equiv": "xy'z + x'y'z + w'xy + wx'y + wxy",
+            "vars": [
+              "w",
+              "x",
+              "y",
+              "z"
+            ],
+            "form": "sop",
+            "literals_max": 6
+          },
+          "rubric": "1 = correct simplified expression; 0 = otherwise"
+        },
+        {
+          "id": "c",
+          "prompt": "F as a sum of minterms",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "F = Σ(1,5,6,7,9,10,11,13,14,15)"
+          },
+          "rubric": "1 = Σ of exactly the rows where F = 1; 0 = Σ and Π swapped (Π lists the rows where the output is 1, or Σ lists the 0 rows) — the exact mistake from Quiz 5",
+          "check": {
+            "text_any": [
+              "F = Σ(1,5,6,7,9,10,11,13,14,15)",
+              "Σ(1,5,6,7,9,10,11,13,14,15)",
+              "Σm(1,5,6,7,9,10,11,13,14,15)",
+              "sum(1,5,6,7,9,10,11,13,14,15)",
+              "m(1,5,6,7,9,10,11,13,14,15)",
+              "F=Σm(1,5,6,7,9,10,11,13,14,15)",
+              "F=sum(1,5,6,7,9,10,11,13,14,15)",
+              "F=m(1,5,6,7,9,10,11,13,14,15)",
+              "F(w,x,y,z)=Σ(1,5,6,7,9,10,11,13,14,15)",
+              "F(w,x,y,z)=Σm(1,5,6,7,9,10,11,13,14,15)",
+              "F(w,x,y,z)=sum(1,5,6,7,9,10,11,13,14,15)",
+              "F(w,x,y,z)=m(1,5,6,7,9,10,11,13,14,15)",
+              "w'x'y'z + w'xy'z + w'xyz' + w'xyz + wx'y'z + wx'yz' + wx'yz + wxy'z + wxyz' + wxyz"
+            ],
+            "normalize": "spaces"
+          }
+        }
+      ],
+      "answer": "xy′z + x′y′z = y′z; w′xy + wxy = xy; wx′y stays, and wx′y + wxy = wy. F = y′z + xy + wy (6 literals). Minterms: Σ(1,5,6,7,9,10,11,13,14,15).",
+      "rubric": [
+        "1 point per part"
+      ]
+    },
+    {
+      "id": "canonical-023",
+      "type": "expr",
+      "points": 2,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "canonical",
+        "weak-spot"
+      ],
+      "prompt": "Express F(x, y, z) = x'y + yz' + xz as a sum of minterms and as a product of maxterms.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Sum of minterms",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "F = Σ(2,3,5,6,7)"
+          },
+          "rubric": "1 = Σ of exactly the rows where F = 1; 0 = Σ and Π swapped (Π lists the rows where the output is 1, or Σ lists the 0 rows) — the exact mistake from Quiz 5",
+          "check": {
+            "text_any": [
+              "F = Σ(2,3,5,6,7)",
+              "Σ(2,3,5,6,7)",
+              "Σm(2,3,5,6,7)",
+              "sum(2,3,5,6,7)",
+              "m(2,3,5,6,7)",
+              "F=Σm(2,3,5,6,7)",
+              "F=sum(2,3,5,6,7)",
+              "F=m(2,3,5,6,7)",
+              "F(x,y,z)=Σ(2,3,5,6,7)",
+              "F(x,y,z)=Σm(2,3,5,6,7)",
+              "F(x,y,z)=sum(2,3,5,6,7)",
+              "F(x,y,z)=m(2,3,5,6,7)",
+              "x'yz' + x'yz + xy'z + xyz' + xyz"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "b",
+          "prompt": "Product of maxterms",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "F = Π(0,1,4)"
+          },
+          "rubric": "1 = Π of exactly the rows where F = 0; 0 = Σ and Π swapped (Π lists the rows where the output is 1, or Σ lists the 0 rows) — the exact mistake from Quiz 5",
+          "check": {
+            "text_any": [
+              "F = Π(0,1,4)",
+              "Π(0,1,4)",
+              "ΠM(0,1,4)",
+              "prod(0,1,4)",
+              "∏(0,1,4)",
+              "M(0,1,4)",
+              "F=ΠM(0,1,4)",
+              "F=prod(0,1,4)",
+              "F=∏(0,1,4)",
+              "F=M(0,1,4)",
+              "F(x,y,z)=Π(0,1,4)",
+              "F(x,y,z)=ΠM(0,1,4)",
+              "F(x,y,z)=prod(0,1,4)",
+              "F(x,y,z)=∏(0,1,4)",
+              "F(x,y,z)=M(0,1,4)",
+              "(x + y + z)(x + y + z')(x' + y + z)"
+            ],
+            "normalize": "spaces"
+          }
+        }
+      ],
+      "answer": "Fill a truth table (or a K-map) from the expression, then read it: F = 1 on rows 2, 3, 5, 6, 7 → **F = Σ(2,3,5,6,7)** = x'yz' + x'yz + xy'z + xyz' + xyz.\n\nF = 0 on rows 0, 1, 4 → **F = Π(0,1,4)** = (x + y + z)(x + y + z')(x' + y + z).",
+      "rubric": [
+        "1 point each",
+        "Σ = rows where F = 1; Π = rows where F = 0"
+      ]
+    },
+    {
+      "id": "canonical-024",
+      "type": "expr",
+      "points": 2,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "canonical",
+        "weak-spot"
+      ],
+      "prompt": "Express F(A, B, C) = A + B'C as a sum of minterms and as a product of maxterms.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Sum of minterms",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "F = Σ(1,4,5,6,7)"
+          },
+          "rubric": "1 = Σ of exactly the rows where F = 1; 0 = Σ and Π swapped (Π lists the rows where the output is 1, or Σ lists the 0 rows) — the exact mistake from Quiz 5",
+          "check": {
+            "text_any": [
+              "F = Σ(1,4,5,6,7)",
+              "Σ(1,4,5,6,7)",
+              "Σm(1,4,5,6,7)",
+              "sum(1,4,5,6,7)",
+              "m(1,4,5,6,7)",
+              "F=Σm(1,4,5,6,7)",
+              "F=sum(1,4,5,6,7)",
+              "F=m(1,4,5,6,7)",
+              "F(A,B,C)=Σ(1,4,5,6,7)",
+              "F(A,B,C)=Σm(1,4,5,6,7)",
+              "F(A,B,C)=sum(1,4,5,6,7)",
+              "F(A,B,C)=m(1,4,5,6,7)",
+              "A'B'C + AB'C' + AB'C + ABC' + ABC"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "b",
+          "prompt": "Product of maxterms",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "F = Π(0,2,3)"
+          },
+          "rubric": "1 = Π of exactly the rows where F = 0; 0 = Σ and Π swapped (Π lists the rows where the output is 1, or Σ lists the 0 rows) — the exact mistake from Quiz 5",
+          "check": {
+            "text_any": [
+              "F = Π(0,2,3)",
+              "Π(0,2,3)",
+              "ΠM(0,2,3)",
+              "prod(0,2,3)",
+              "∏(0,2,3)",
+              "M(0,2,3)",
+              "F=ΠM(0,2,3)",
+              "F=prod(0,2,3)",
+              "F=∏(0,2,3)",
+              "F=M(0,2,3)",
+              "F(A,B,C)=Π(0,2,3)",
+              "F(A,B,C)=ΠM(0,2,3)",
+              "F(A,B,C)=prod(0,2,3)",
+              "F(A,B,C)=∏(0,2,3)",
+              "F(A,B,C)=M(0,2,3)",
+              "(A + B + C)(A + B' + C)(A + B' + C')"
+            ],
+            "normalize": "spaces"
+          }
+        }
+      ],
+      "answer": "Fill a truth table (or a K-map) from the expression, then read it: F = 1 on rows 1, 4, 5, 6, 7 → **F = Σ(1,4,5,6,7)** = A'B'C + AB'C' + AB'C + ABC' + ABC.\n\nF = 0 on rows 0, 2, 3 → **F = Π(0,2,3)** = (A + B + C)(A + B' + C)(A + B' + C').",
+      "rubric": [
+        "1 point each",
+        "Σ = rows where F = 1; Π = rows where F = 0"
+      ]
+    },
+    {
+      "id": "canonical-025",
+      "type": "expr",
+      "points": 2,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "canonical",
+        "weak-spot"
+      ],
+      "prompt": "Express F(x, y, z) = (x + y')(y + z) as a sum of minterms and as a product of maxterms.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Sum of minterms",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "F = Σ(1,5,6,7)"
+          },
+          "rubric": "1 = Σ of exactly the rows where F = 1; 0 = Σ and Π swapped (Π lists the rows where the output is 1, or Σ lists the 0 rows) — the exact mistake from Quiz 5",
+          "check": {
+            "text_any": [
+              "F = Σ(1,5,6,7)",
+              "Σ(1,5,6,7)",
+              "Σm(1,5,6,7)",
+              "sum(1,5,6,7)",
+              "m(1,5,6,7)",
+              "F=Σm(1,5,6,7)",
+              "F=sum(1,5,6,7)",
+              "F=m(1,5,6,7)",
+              "F(x,y,z)=Σ(1,5,6,7)",
+              "F(x,y,z)=Σm(1,5,6,7)",
+              "F(x,y,z)=sum(1,5,6,7)",
+              "F(x,y,z)=m(1,5,6,7)",
+              "x'y'z + xy'z + xyz' + xyz"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "b",
+          "prompt": "Product of maxterms",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "F = Π(0,2,3,4)"
+          },
+          "rubric": "1 = Π of exactly the rows where F = 0; 0 = Σ and Π swapped (Π lists the rows where the output is 1, or Σ lists the 0 rows) — the exact mistake from Quiz 5",
+          "check": {
+            "text_any": [
+              "F = Π(0,2,3,4)",
+              "Π(0,2,3,4)",
+              "ΠM(0,2,3,4)",
+              "prod(0,2,3,4)",
+              "∏(0,2,3,4)",
+              "M(0,2,3,4)",
+              "F=ΠM(0,2,3,4)",
+              "F=prod(0,2,3,4)",
+              "F=∏(0,2,3,4)",
+              "F=M(0,2,3,4)",
+              "F(x,y,z)=Π(0,2,3,4)",
+              "F(x,y,z)=ΠM(0,2,3,4)",
+              "F(x,y,z)=prod(0,2,3,4)",
+              "F(x,y,z)=∏(0,2,3,4)",
+              "F(x,y,z)=M(0,2,3,4)",
+              "(x + y + z)(x + y' + z)(x + y' + z')(x' + y + z)"
+            ],
+            "normalize": "spaces"
+          }
+        }
+      ],
+      "answer": "Fill a truth table (or a K-map) from the expression, then read it: F = 1 on rows 1, 5, 6, 7 → **F = Σ(1,5,6,7)** = x'y'z + xy'z + xyz' + xyz.\n\nF = 0 on rows 0, 2, 3, 4 → **F = Π(0,2,3,4)** = (x + y + z)(x + y' + z)(x + y' + z')(x' + y + z).",
+      "rubric": [
+        "1 point each",
+        "Σ = rows where F = 1; Π = rows where F = 0"
+      ]
+    },
+    {
+      "id": "canonical-026",
+      "type": "expr",
+      "points": 2,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "canonical",
+        "weak-spot"
+      ],
+      "prompt": "Express F(w, x, y, z) = w'x + yz' as a sum of minterms and as a product of maxterms.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Sum of minterms",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "F = Σ(2,4,5,6,7,10,14)"
+          },
+          "rubric": "1 = Σ of exactly the rows where F = 1; 0 = Σ and Π swapped (Π lists the rows where the output is 1, or Σ lists the 0 rows) — the exact mistake from Quiz 5",
+          "check": {
+            "text_any": [
+              "F = Σ(2,4,5,6,7,10,14)",
+              "Σ(2,4,5,6,7,10,14)",
+              "Σm(2,4,5,6,7,10,14)",
+              "sum(2,4,5,6,7,10,14)",
+              "m(2,4,5,6,7,10,14)",
+              "F=Σm(2,4,5,6,7,10,14)",
+              "F=sum(2,4,5,6,7,10,14)",
+              "F=m(2,4,5,6,7,10,14)",
+              "F(w,x,y,z)=Σ(2,4,5,6,7,10,14)",
+              "F(w,x,y,z)=Σm(2,4,5,6,7,10,14)",
+              "F(w,x,y,z)=sum(2,4,5,6,7,10,14)",
+              "F(w,x,y,z)=m(2,4,5,6,7,10,14)",
+              "w'x'yz' + w'xy'z' + w'xy'z + w'xyz' + w'xyz + wx'yz' + wxyz'"
+            ],
+            "normalize": "spaces"
+          }
+        },
+        {
+          "id": "b",
+          "prompt": "Product of maxterms",
+          "points": 1,
+          "answer_kind": "text",
+          "config": {
+            "lines": 1
+          },
+          "answer": {
+            "text": "F = Π(0,1,3,8,9,11,12,13,15)"
+          },
+          "rubric": "1 = Π of exactly the rows where F = 0; 0 = Σ and Π swapped (Π lists the rows where the output is 1, or Σ lists the 0 rows) — the exact mistake from Quiz 5",
+          "check": {
+            "text_any": [
+              "F = Π(0,1,3,8,9,11,12,13,15)",
+              "Π(0,1,3,8,9,11,12,13,15)",
+              "ΠM(0,1,3,8,9,11,12,13,15)",
+              "prod(0,1,3,8,9,11,12,13,15)",
+              "∏(0,1,3,8,9,11,12,13,15)",
+              "M(0,1,3,8,9,11,12,13,15)",
+              "F=ΠM(0,1,3,8,9,11,12,13,15)",
+              "F=prod(0,1,3,8,9,11,12,13,15)",
+              "F=∏(0,1,3,8,9,11,12,13,15)",
+              "F=M(0,1,3,8,9,11,12,13,15)",
+              "F(w,x,y,z)=Π(0,1,3,8,9,11,12,13,15)",
+              "F(w,x,y,z)=ΠM(0,1,3,8,9,11,12,13,15)",
+              "F(w,x,y,z)=prod(0,1,3,8,9,11,12,13,15)",
+              "F(w,x,y,z)=∏(0,1,3,8,9,11,12,13,15)",
+              "F(w,x,y,z)=M(0,1,3,8,9,11,12,13,15)",
+              "(w + x + y + z)(w + x + y + z')(w + x + y' + z')(w' + x + y + z)(w' + x + y + z')(w' + x + y' + z')(w' + x' + y + z)(w' + x' + y + z')(w' + x' + y' + z')"
+            ],
+            "normalize": "spaces"
+          }
+        }
+      ],
+      "answer": "Fill a truth table (or a K-map) from the expression, then read it: F = 1 on rows 2, 4, 5, 6, 7, 10, 14 → **F = Σ(2,4,5,6,7,10,14)** = w'x'yz' + w'xy'z' + w'xy'z + w'xyz' + w'xyz + wx'yz' + wxyz'.\n\nF = 0 on rows 0, 1, 3, 8, 9, 11, 12, 13, 15 → **F = Π(0,1,3,8,9,11,12,13,15)** = (w + x + y + z)(w + x + y + z')(w + x + y' + z')(w' + x + y + z)(w' + x + y + z')(w' + x + y' + z')(w' + x' + y + z)(w' + x' + y + z')(w' + x' + y' + z').",
+      "rubric": [
+        "1 point each",
+        "Σ = rows where F = 1; Π = rows where F = 0"
+      ]
+    },
+    {
+      "id": "canonical-027",
+      "type": "expr",
+      "points": 4,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "canonical",
+        "weak-spot"
+      ],
+      "prompt": "For a function F(x, y, z): write minterm m₅ and maxterm M₅, and minterm m₂ and maxterm M₂, as expressions.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "m₅ =",
+          "points": 1,
+          "answer_kind": "expr",
+          "config": {
+            "vars": [
+              "x",
+              "y",
+              "z"
+            ],
+            "label": "m₅ ="
+          },
+          "answer": {
+            "text": "xy'z"
+          },
+          "check": {
+            "equiv": "xy'z",
+            "vars": [
+              "x",
+              "y",
+              "z"
+            ],
+            "form": "sop"
+          },
+          "rubric": "1 = xy′z (row 101: prime the 0 bit)"
+        },
+        {
+          "id": "b",
+          "prompt": "M₅ =",
+          "points": 1,
+          "answer_kind": "expr",
+          "config": {
+            "vars": [
+              "x",
+              "y",
+              "z"
+            ],
+            "label": "M₅ ="
+          },
+          "answer": {
+            "text": "x' + y + z'"
+          },
+          "check": {
+            "equiv": "x' + y + z'",
+            "vars": [
+              "x",
+              "y",
+              "z"
+            ],
+            "form": "pos"
+          },
+          "rubric": "1 = x′ + y + z′ (prime the 1 bits; an OR)"
+        },
+        {
+          "id": "c",
+          "prompt": "m₂ =",
+          "points": 1,
+          "answer_kind": "expr",
+          "config": {
+            "vars": [
+              "x",
+              "y",
+              "z"
+            ],
+            "label": "m₂ ="
+          },
+          "answer": {
+            "text": "x'yz'"
+          },
+          "check": {
+            "equiv": "x'yz'",
+            "vars": [
+              "x",
+              "y",
+              "z"
+            ],
+            "form": "sop"
+          },
+          "rubric": "1 = x′yz′"
+        },
+        {
+          "id": "d",
+          "prompt": "M₂ =",
+          "points": 1,
+          "answer_kind": "expr",
+          "config": {
+            "vars": [
+              "x",
+              "y",
+              "z"
+            ],
+            "label": "M₂ ="
+          },
+          "answer": {
+            "text": "x + y' + z"
+          },
+          "check": {
+            "equiv": "x + y' + z",
+            "vars": [
+              "x",
+              "y",
+              "z"
+            ],
+            "form": "pos"
+          },
+          "rubric": "1 = x + y′ + z"
+        }
+      ],
+      "answer": "Row 5 = 101: the minterm is 1 only on that row, so prime the 0 bits: m₅ = xy′z. The maxterm is 0 only on that row, so it is an OR that primes the 1 bits: M₅ = x′ + y + z′ (= m₅′). Row 2 = 010: m₂ = x′yz′, M₂ = x + y′ + z.",
+      "rubric": [
+        "1 point each"
+      ]
+    },
+    {
+      "id": "canonical-028",
+      "type": "expr",
+      "points": 2,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "canonical"
+      ],
+      "prompt": "For a function F(A, B, C, D): write minterm m₁₁ and maxterm M₆.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "m₁₁ =",
+          "points": 1,
+          "answer_kind": "expr",
+          "config": {
+            "vars": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "label": "m₁₁ ="
+          },
+          "answer": {
+            "text": "AB'CD"
+          },
+          "check": {
+            "equiv": "AB'CD",
+            "vars": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "form": "sop"
+          },
+          "rubric": "1 = correct simplified expression; 0 = otherwise"
+        },
+        {
+          "id": "b",
+          "prompt": "M₆ =",
+          "points": 1,
+          "answer_kind": "expr",
+          "config": {
+            "vars": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "label": "M₆ ="
+          },
+          "answer": {
+            "text": "A + B' + C' + D"
+          },
+          "check": {
+            "equiv": "A + B' + C' + D",
+            "vars": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "form": "pos"
+          },
+          "rubric": "1 = correct simplified expression; 0 = otherwise"
+        }
+      ],
+      "answer": "11 = 1011 → m₁₁ = AB′CD. 6 = 0110 → M₆ = A + B′ + C′ + D.",
+      "rubric": [
+        "1 point each"
+      ]
+    }
+  ]
+}

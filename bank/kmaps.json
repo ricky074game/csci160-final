@@ -1,0 +1,4591 @@
+{
+  "topic": "kmaps",
+  "title": "K-maps (2–4 variables), don’t-cares, minimal SOP/POS (Ch 3)",
+  "questions": [
+    {
+      "id": "kmaps-001",
+      "type": "kmap",
+      "points": 2,
+      "difficulty": 1,
+      "source": "quiz6",
+      "tags": [
+        "kmap-read",
+        "4var",
+        "dontcare",
+        "weak-spot"
+      ],
+      "prompt": "Given the following K-maps, write the correct simplified expression based on the groups.",
+      "figures": [
+        {
+          "kind": "kmap",
+          "vars": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "cells": {
+            "0": "1",
+            "1": "0",
+            "2": "1",
+            "3": "0",
+            "4": "0",
+            "5": "0",
+            "6": "1",
+            "7": "0",
+            "8": "1",
+            "9": "0",
+            "10": "X",
+            "11": "X",
+            "12": "X",
+            "13": "X",
+            "14": "X",
+            "15": "X"
+          },
+          "groups": [
+            [
+              0,
+              2,
+              8,
+              10
+            ],
+            [
+              2,
+              6,
+              10,
+              14
+            ]
+          ],
+          "show_minterm_numbers": true,
+          "show_cell_terms": false,
+          "caption": "Map 1"
+        },
+        {
+          "kind": "kmap",
+          "vars": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "cells": {
+            "0": "1",
+            "1": "1",
+            "2": "1",
+            "3": "1",
+            "4": "1",
+            "5": "0",
+            "6": "0",
+            "7": "1",
+            "8": "1",
+            "9": "1",
+            "10": "X",
+            "11": "X",
+            "12": "X",
+            "13": "X",
+            "14": "X",
+            "15": "X"
+          },
+          "groups": [
+            [
+              0,
+              4,
+              8,
+              12
+            ],
+            [
+              3,
+              7,
+              11,
+              15
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              8,
+              9,
+              10,
+              11
+            ]
+          ],
+          "show_minterm_numbers": true,
+          "show_cell_terms": false,
+          "caption": "Map 2"
+        }
+      ],
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Map 1: the simplified expression from the groups shown.",
+          "points": 1,
+          "answer_kind": "expr",
+          "config": {
+            "vars": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "label": "F ="
+          },
+          "answer": {
+            "text": "B'D' + CD'"
+          },
+          "check": {
+            "function": {
+              "vars": [
+                "A",
+                "B",
+                "C",
+                "D"
+              ],
+              "minterms": [
+                0,
+                2,
+                6,
+                8
+              ],
+              "dontcare": [
+                10,
+                11,
+                12,
+                13,
+                14,
+                15
+              ]
+            },
+            "form": "sop"
+          },
+          "rubric": "1 = one product term per drawn group (only the variables constant over the group), ORed; the X cells are don’t-cares; 0 = otherwise"
+        },
+        {
+          "id": "b",
+          "prompt": "Map 2: the simplified expression from the groups shown.",
+          "points": 1,
+          "answer_kind": "expr",
+          "config": {
+            "vars": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "label": "F ="
+          },
+          "answer": {
+            "text": "C'D' + CD + B'"
+          },
+          "check": {
+            "function": {
+              "vars": [
+                "A",
+                "B",
+                "C",
+                "D"
+              ],
+              "minterms": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                7,
+                8,
+                9
+              ],
+              "dontcare": [
+                10,
+                11,
+                12,
+                13,
+                14,
+                15
+              ]
+            },
+            "form": "sop"
+          },
+          "rubric": "1 = one product term per drawn group (only the variables constant over the group), ORed; the X cells are don’t-cares; 0 = otherwise"
+        }
+      ],
+      "answer": "For each group, keep only the variables whose value is the same in every cell of the group (rows AB, columns CD in Gray order 00 01 11 10; the outer edges wrap around).\n\nMap 1: {0,2,8,10} → B'D'; {2,6,10,14} → CD' → **F = B'D' + CD'**\n\nMap 2: {0,4,8,12} → C'D'; {3,7,11,15} → CD; {0,1,2,3,8,9,10,11} → B' → **F = C'D' + CD + B'**",
+      "rubric": [
+        "1 point per map",
+        "each group gives exactly one product term; a group of 2ᵏ cells drops k variables",
+        "X = don’t care: only used to make groups bigger"
+      ]
+    },
+    {
+      "id": "kmaps-002",
+      "type": "kmap",
+      "points": 2,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "kmap-read",
+        "4var",
+        "dontcare",
+        "weak-spot"
+      ],
+      "prompt": "Given the following K-maps, write the correct simplified expression based on the groups.",
+      "figures": [
+        {
+          "kind": "kmap",
+          "vars": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "cells": {
+            "0": "0",
+            "1": "1",
+            "2": "0",
+            "3": "1",
+            "4": "0",
+            "5": "1",
+            "6": "0",
+            "7": "X",
+            "8": "0",
+            "9": "1",
+            "10": "0",
+            "11": "X",
+            "12": "0",
+            "13": "1",
+            "14": "0",
+            "15": "0"
+          },
+          "groups": [
+            [
+              1,
+              3,
+              5,
+              7
+            ],
+            [
+              1,
+              5,
+              9,
+              13
+            ]
+          ],
+          "show_minterm_numbers": true,
+          "show_cell_terms": false,
+          "caption": "Map 1"
+        },
+        {
+          "kind": "kmap",
+          "vars": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "cells": {
+            "0": "1",
+            "1": "0",
+            "2": "1",
+            "3": "0",
+            "4": "X",
+            "5": "1",
+            "6": "1",
+            "7": "0",
+            "8": "1",
+            "9": "1",
+            "10": "1",
+            "11": "1",
+            "12": "X",
+            "13": "0",
+            "14": "X",
+            "15": "0"
+          },
+          "groups": [
+            [
+              0,
+              2,
+              4,
+              6,
+              8,
+              10,
+              12,
+              14
+            ],
+            [
+              8,
+              9,
+              10,
+              11
+            ],
+            [
+              4,
+              5
+            ]
+          ],
+          "show_minterm_numbers": true,
+          "show_cell_terms": false,
+          "caption": "Map 2"
+        }
+      ],
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Map 1: the simplified expression from the groups shown.",
+          "points": 1,
+          "answer_kind": "expr",
+          "config": {
+            "vars": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "label": "F ="
+          },
+          "answer": {
+            "text": "A'D + C'D"
+          },
+          "check": {
+            "function": {
+              "vars": [
+                "A",
+                "B",
+                "C",
+                "D"
+              ],
+              "minterms": [
+                1,
+                3,
+                5,
+                9,
+                13
+              ],
+              "dontcare": [
+                7,
+                11
+              ]
+            },
+            "form": "sop"
+          },
+          "rubric": "1 = one product term per drawn group (only the variables constant over the group), ORed; the X cells are don’t-cares; 0 = otherwise"
+        },
+        {
+          "id": "b",
+          "prompt": "Map 2: the simplified expression from the groups shown.",
+          "points": 1,
+          "answer_kind": "expr",
+          "config": {
+            "vars": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "label": "F ="
+          },
+          "answer": {
+            "text": "D' + AB' + A'BC'"
+          },
+          "check": {
+            "function": {
+              "vars": [
+                "A",
+                "B",
+                "C",
+                "D"
+              ],
+              "minterms": [
+                0,
+                2,
+                5,
+                6,
+                8,
+                9,
+                10,
+                11
+              ],
+              "dontcare": [
+                4,
+                12,
+                14
+              ]
+            },
+            "form": "sop"
+          },
+          "rubric": "1 = one product term per drawn group (only the variables constant over the group), ORed; the X cells are don’t-cares; 0 = otherwise"
+        }
+      ],
+      "answer": "For each group, keep only the variables whose value is the same in every cell of the group (rows AB, columns CD in Gray order 00 01 11 10; the outer edges wrap around).\n\nMap 1: {1,3,5,7} → A'D; {1,5,9,13} → C'D → **F = A'D + C'D**\n\nMap 2: {0,2,4,6,8,10,12,14} → D'; {8,9,10,11} → AB'; {4,5} → A'BC' → **F = D' + AB' + A'BC'**",
+      "rubric": [
+        "1 point per map",
+        "each group gives exactly one product term; a group of 2ᵏ cells drops k variables",
+        "X = don’t care: only used to make groups bigger"
+      ]
+    },
+    {
+      "id": "kmaps-003",
+      "type": "kmap",
+      "points": 2,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "kmap-read",
+        "4var",
+        "dontcare",
+        "weak-spot"
+      ],
+      "prompt": "Given the following K-maps, write the correct simplified expression based on the groups.",
+      "figures": [
+        {
+          "kind": "kmap",
+          "vars": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "cells": {
+            "0": "1",
+            "1": "0",
+            "2": "1",
+            "3": "0",
+            "4": "1",
+            "5": "0",
+            "6": "X",
+            "7": "0",
+            "8": "1",
+            "9": "0",
+            "10": "1",
+            "11": "0",
+            "12": "X",
+            "13": "0",
+            "14": "0",
+            "15": "0"
+          },
+          "groups": [
+            [
+              0,
+              2,
+              4,
+              6
+            ],
+            [
+              0,
+              2,
+              8,
+              10
+            ]
+          ],
+          "show_minterm_numbers": true,
+          "show_cell_terms": false,
+          "caption": "Map 1"
+        },
+        {
+          "kind": "kmap",
+          "vars": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "cells": {
+            "0": "1",
+            "1": "1",
+            "2": "X",
+            "3": "X",
+            "4": "1",
+            "5": "0",
+            "6": "0",
+            "7": "0",
+            "8": "1",
+            "9": "X",
+            "10": "1",
+            "11": "1",
+            "12": "1",
+            "13": "0",
+            "14": "1",
+            "15": "0"
+          },
+          "groups": [
+            [
+              0,
+              1,
+              2,
+              3,
+              8,
+              9,
+              10,
+              11
+            ],
+            [
+              0,
+              4,
+              8,
+              12
+            ],
+            [
+              8,
+              10,
+              12,
+              14
+            ]
+          ],
+          "show_minterm_numbers": true,
+          "show_cell_terms": false,
+          "caption": "Map 2"
+        }
+      ],
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Map 1: the simplified expression from the groups shown.",
+          "points": 1,
+          "answer_kind": "expr",
+          "config": {
+            "vars": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "label": "F ="
+          },
+          "answer": {
+            "text": "A'D' + B'D'"
+          },
+          "check": {
+            "function": {
+              "vars": [
+                "A",
+                "B",
+                "C",
+                "D"
+              ],
+              "minterms": [
+                0,
+                2,
+                4,
+                8,
+                10
+              ],
+              "dontcare": [
+                6,
+                12
+              ]
+            },
+            "form": "sop"
+          },
+          "rubric": "1 = one product term per drawn group (only the variables constant over the group), ORed; the X cells are don’t-cares; 0 = otherwise"
+        },
+        {
+          "id": "b",
+          "prompt": "Map 2: the simplified expression from the groups shown.",
+          "points": 1,
+          "answer_kind": "expr",
+          "config": {
+            "vars": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "label": "F ="
+          },
+          "answer": {
+            "text": "B' + C'D' + AD'"
+          },
+          "check": {
+            "function": {
+              "vars": [
+                "A",
+                "B",
+                "C",
+                "D"
+              ],
+              "minterms": [
+                0,
+                1,
+                4,
+                8,
+                10,
+                11,
+                12,
+                14
+              ],
+              "dontcare": [
+                2,
+                3,
+                9
+              ]
+            },
+            "form": "sop"
+          },
+          "rubric": "1 = one product term per drawn group (only the variables constant over the group), ORed; the X cells are don’t-cares; 0 = otherwise"
+        }
+      ],
+      "answer": "For each group, keep only the variables whose value is the same in every cell of the group (rows AB, columns CD in Gray order 00 01 11 10; the outer edges wrap around).\n\nMap 1: {0,2,4,6} → A'D'; {0,2,8,10} → B'D' → **F = A'D' + B'D'**\n\nMap 2: {0,1,2,3,8,9,10,11} → B'; {0,4,8,12} → C'D'; {8,10,12,14} → AD' → **F = B' + C'D' + AD'**",
+      "rubric": [
+        "1 point per map",
+        "each group gives exactly one product term; a group of 2ᵏ cells drops k variables",
+        "X = don’t care: only used to make groups bigger"
+      ]
+    },
+    {
+      "id": "kmaps-004",
+      "type": "kmap",
+      "points": 2,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "kmap-read",
+        "4var",
+        "dontcare",
+        "weak-spot"
+      ],
+      "prompt": "Given the following K-maps, write the correct simplified expression based on the groups.",
+      "figures": [
+        {
+          "kind": "kmap",
+          "vars": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "cells": {
+            "0": "0",
+            "1": "0",
+            "2": "0",
+            "3": "0",
+            "4": "X",
+            "5": "1",
+            "6": "1",
+            "7": "1",
+            "8": "0",
+            "9": "0",
+            "10": "0",
+            "11": "0",
+            "12": "0",
+            "13": "1",
+            "14": "1",
+            "15": "X"
+          },
+          "groups": [
+            [
+              5,
+              7,
+              13,
+              15
+            ],
+            [
+              6,
+              7,
+              14,
+              15
+            ]
+          ],
+          "show_minterm_numbers": true,
+          "show_cell_terms": false,
+          "caption": "Map 1"
+        },
+        {
+          "kind": "kmap",
+          "vars": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "cells": {
+            "0": "1",
+            "1": "X",
+            "2": "1",
+            "3": "0",
+            "4": "1",
+            "5": "0",
+            "6": "X",
+            "7": "1",
+            "8": "1",
+            "9": "0",
+            "10": "X",
+            "11": "0",
+            "12": "1",
+            "13": "1",
+            "14": "1",
+            "15": "0"
+          },
+          "groups": [
+            [
+              0,
+              2,
+              4,
+              6,
+              8,
+              10,
+              12,
+              14
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              12,
+              13
+            ]
+          ],
+          "show_minterm_numbers": true,
+          "show_cell_terms": false,
+          "caption": "Map 2"
+        }
+      ],
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Map 1: the simplified expression from the groups shown.",
+          "points": 1,
+          "answer_kind": "expr",
+          "config": {
+            "vars": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "label": "F ="
+          },
+          "answer": {
+            "text": "BD + BC"
+          },
+          "check": {
+            "function": {
+              "vars": [
+                "A",
+                "B",
+                "C",
+                "D"
+              ],
+              "minterms": [
+                5,
+                6,
+                7,
+                13,
+                14
+              ],
+              "dontcare": [
+                4,
+                15
+              ]
+            },
+            "form": "sop"
+          },
+          "rubric": "1 = one product term per drawn group (only the variables constant over the group), ORed; the X cells are don’t-cares; 0 = otherwise"
+        },
+        {
+          "id": "b",
+          "prompt": "Map 2: the simplified expression from the groups shown.",
+          "points": 1,
+          "answer_kind": "expr",
+          "config": {
+            "vars": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "label": "F ="
+          },
+          "answer": {
+            "text": "D' + A'BC + ABC'"
+          },
+          "check": {
+            "function": {
+              "vars": [
+                "A",
+                "B",
+                "C",
+                "D"
+              ],
+              "minterms": [
+                0,
+                2,
+                4,
+                7,
+                8,
+                12,
+                13,
+                14
+              ],
+              "dontcare": [
+                1,
+                6,
+                10
+              ]
+            },
+            "form": "sop"
+          },
+          "rubric": "1 = one product term per drawn group (only the variables constant over the group), ORed; the X cells are don’t-cares; 0 = otherwise"
+        }
+      ],
+      "answer": "For each group, keep only the variables whose value is the same in every cell of the group (rows AB, columns CD in Gray order 00 01 11 10; the outer edges wrap around).\n\nMap 1: {5,7,13,15} → BD; {6,7,14,15} → BC → **F = BD + BC**\n\nMap 2: {0,2,4,6,8,10,12,14} → D'; {6,7} → A'BC; {12,13} → ABC' → **F = D' + A'BC + ABC'**",
+      "rubric": [
+        "1 point per map",
+        "each group gives exactly one product term; a group of 2ᵏ cells drops k variables",
+        "X = don’t care: only used to make groups bigger"
+      ]
+    },
+    {
+      "id": "kmaps-005",
+      "type": "kmap",
+      "points": 2,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "kmap-read",
+        "4var",
+        "dontcare",
+        "weak-spot"
+      ],
+      "prompt": "Given the following K-maps, write the correct simplified expression based on the groups.",
+      "figures": [
+        {
+          "kind": "kmap",
+          "vars": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "cells": {
+            "0": "1",
+            "1": "1",
+            "2": "X",
+            "3": "0",
+            "4": "0",
+            "5": "0",
+            "6": "0",
+            "7": "0",
+            "8": "1",
+            "9": "1",
+            "10": "1",
+            "11": "X",
+            "12": "0",
+            "13": "0",
+            "14": "0",
+            "15": "0"
+          },
+          "groups": [
+            [
+              0,
+              1,
+              8,
+              9
+            ],
+            [
+              8,
+              9,
+              10,
+              11
+            ]
+          ],
+          "show_minterm_numbers": true,
+          "show_cell_terms": false,
+          "caption": "Map 1"
+        },
+        {
+          "kind": "kmap",
+          "vars": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "cells": {
+            "0": "1",
+            "1": "1",
+            "2": "1",
+            "3": "1",
+            "4": "1",
+            "5": "X",
+            "6": "X",
+            "7": "X",
+            "8": "0",
+            "9": "0",
+            "10": "1",
+            "11": "0",
+            "12": "1",
+            "13": "1",
+            "14": "0",
+            "15": "0"
+          },
+          "groups": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            [
+              4,
+              5,
+              12,
+              13
+            ],
+            [
+              2,
+              10
+            ]
+          ],
+          "show_minterm_numbers": true,
+          "show_cell_terms": false,
+          "caption": "Map 2"
+        }
+      ],
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Map 1: the simplified expression from the groups shown.",
+          "points": 1,
+          "answer_kind": "expr",
+          "config": {
+            "vars": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "label": "F ="
+          },
+          "answer": {
+            "text": "B'C' + AB'"
+          },
+          "check": {
+            "function": {
+              "vars": [
+                "A",
+                "B",
+                "C",
+                "D"
+              ],
+              "minterms": [
+                0,
+                1,
+                8,
+                9,
+                10
+              ],
+              "dontcare": [
+                2,
+                11
+              ]
+            },
+            "form": "sop"
+          },
+          "rubric": "1 = one product term per drawn group (only the variables constant over the group), ORed; the X cells are don’t-cares; 0 = otherwise"
+        },
+        {
+          "id": "b",
+          "prompt": "Map 2: the simplified expression from the groups shown.",
+          "points": 1,
+          "answer_kind": "expr",
+          "config": {
+            "vars": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "label": "F ="
+          },
+          "answer": {
+            "text": "A' + BC' + B'CD'"
+          },
+          "check": {
+            "function": {
+              "vars": [
+                "A",
+                "B",
+                "C",
+                "D"
+              ],
+              "minterms": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                10,
+                12,
+                13
+              ],
+              "dontcare": [
+                5,
+                6,
+                7
+              ]
+            },
+            "form": "sop"
+          },
+          "rubric": "1 = one product term per drawn group (only the variables constant over the group), ORed; the X cells are don’t-cares; 0 = otherwise"
+        }
+      ],
+      "answer": "For each group, keep only the variables whose value is the same in every cell of the group (rows AB, columns CD in Gray order 00 01 11 10; the outer edges wrap around).\n\nMap 1: {0,1,8,9} → B'C'; {8,9,10,11} → AB' → **F = B'C' + AB'**\n\nMap 2: {0,1,2,3,4,5,6,7} → A'; {4,5,12,13} → BC'; {2,10} → B'CD' → **F = A' + BC' + B'CD'**",
+      "rubric": [
+        "1 point per map",
+        "each group gives exactly one product term; a group of 2ᵏ cells drops k variables",
+        "X = don’t care: only used to make groups bigger"
+      ]
+    },
+    {
+      "id": "kmaps-006",
+      "type": "kmap",
+      "points": 2,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "kmap-read",
+        "4var",
+        "dontcare",
+        "weak-spot"
+      ],
+      "prompt": "Given the following K-maps, write the correct simplified expression based on the groups.",
+      "figures": [
+        {
+          "kind": "kmap",
+          "vars": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "cells": {
+            "0": "0",
+            "1": "0",
+            "2": "X",
+            "3": "1",
+            "4": "0",
+            "5": "0",
+            "6": "1",
+            "7": "1",
+            "8": "0",
+            "9": "0",
+            "10": "0",
+            "11": "1",
+            "12": "0",
+            "13": "0",
+            "14": "X",
+            "15": "X"
+          },
+          "groups": [
+            [
+              2,
+              3,
+              6,
+              7
+            ],
+            [
+              3,
+              7,
+              11,
+              15
+            ]
+          ],
+          "show_minterm_numbers": true,
+          "show_cell_terms": false,
+          "caption": "Map 1"
+        },
+        {
+          "kind": "kmap",
+          "vars": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "cells": {
+            "0": "1",
+            "1": "1",
+            "2": "0",
+            "3": "0",
+            "4": "1",
+            "5": "1",
+            "6": "1",
+            "7": "X",
+            "8": "X",
+            "9": "X",
+            "10": "1",
+            "11": "0",
+            "12": "1",
+            "13": "1",
+            "14": "0",
+            "15": "0"
+          },
+          "groups": [
+            [
+              0,
+              1,
+              4,
+              5,
+              8,
+              9,
+              12,
+              13
+            ],
+            [
+              4,
+              5,
+              6,
+              7
+            ],
+            [
+              8,
+              10
+            ]
+          ],
+          "show_minterm_numbers": true,
+          "show_cell_terms": false,
+          "caption": "Map 2"
+        }
+      ],
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Map 1: the simplified expression from the groups shown.",
+          "points": 1,
+          "answer_kind": "expr",
+          "config": {
+            "vars": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "label": "F ="
+          },
+          "answer": {
+            "text": "A'C + CD"
+          },
+          "check": {
+            "function": {
+              "vars": [
+                "A",
+                "B",
+                "C",
+                "D"
+              ],
+              "minterms": [
+                3,
+                6,
+                7,
+                11
+              ],
+              "dontcare": [
+                2,
+                14,
+                15
+              ]
+            },
+            "form": "sop"
+          },
+          "rubric": "1 = one product term per drawn group (only the variables constant over the group), ORed; the X cells are don’t-cares; 0 = otherwise"
+        },
+        {
+          "id": "b",
+          "prompt": "Map 2: the simplified expression from the groups shown.",
+          "points": 1,
+          "answer_kind": "expr",
+          "config": {
+            "vars": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "label": "F ="
+          },
+          "answer": {
+            "text": "C' + A'B + AB'D'"
+          },
+          "check": {
+            "function": {
+              "vars": [
+                "A",
+                "B",
+                "C",
+                "D"
+              ],
+              "minterms": [
+                0,
+                1,
+                4,
+                5,
+                6,
+                10,
+                12,
+                13
+              ],
+              "dontcare": [
+                7,
+                8,
+                9
+              ]
+            },
+            "form": "sop"
+          },
+          "rubric": "1 = one product term per drawn group (only the variables constant over the group), ORed; the X cells are don’t-cares; 0 = otherwise"
+        }
+      ],
+      "answer": "For each group, keep only the variables whose value is the same in every cell of the group (rows AB, columns CD in Gray order 00 01 11 10; the outer edges wrap around).\n\nMap 1: {2,3,6,7} → A'C; {3,7,11,15} → CD → **F = A'C + CD**\n\nMap 2: {0,1,4,5,8,9,12,13} → C'; {4,5,6,7} → A'B; {8,10} → AB'D' → **F = C' + A'B + AB'D'**",
+      "rubric": [
+        "1 point per map",
+        "each group gives exactly one product term; a group of 2ᵏ cells drops k variables",
+        "X = don’t care: only used to make groups bigger"
+      ]
+    },
+    {
+      "id": "kmaps-007",
+      "type": "kmap",
+      "points": 2,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "kmap-read",
+        "4var",
+        "dontcare",
+        "weak-spot"
+      ],
+      "prompt": "Given the following K-maps, write the correct simplified expression based on the groups.",
+      "figures": [
+        {
+          "kind": "kmap",
+          "vars": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "cells": {
+            "0": "0",
+            "1": "0",
+            "2": "0",
+            "3": "0",
+            "4": "0",
+            "5": "0",
+            "6": "0",
+            "7": "0",
+            "8": "1",
+            "9": "0",
+            "10": "X",
+            "11": "0",
+            "12": "1",
+            "13": "1",
+            "14": "1",
+            "15": "X"
+          },
+          "groups": [
+            [
+              8,
+              10,
+              12,
+              14
+            ],
+            [
+              12,
+              13,
+              14,
+              15
+            ]
+          ],
+          "show_minterm_numbers": true,
+          "show_cell_terms": false,
+          "caption": "Map 1"
+        },
+        {
+          "kind": "kmap",
+          "vars": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "cells": {
+            "0": "1",
+            "1": "1",
+            "2": "X",
+            "3": "X",
+            "4": "1",
+            "5": "1",
+            "6": "1",
+            "7": "X",
+            "8": "1",
+            "9": "0",
+            "10": "0",
+            "11": "0",
+            "12": "1",
+            "13": "0",
+            "14": "1",
+            "15": "0"
+          },
+          "groups": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            [
+              0,
+              4,
+              8,
+              12
+            ],
+            [
+              4,
+              6,
+              12,
+              14
+            ]
+          ],
+          "show_minterm_numbers": true,
+          "show_cell_terms": false,
+          "caption": "Map 2"
+        }
+      ],
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Map 1: the simplified expression from the groups shown.",
+          "points": 1,
+          "answer_kind": "expr",
+          "config": {
+            "vars": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "label": "F ="
+          },
+          "answer": {
+            "text": "AD' + AB"
+          },
+          "check": {
+            "function": {
+              "vars": [
+                "A",
+                "B",
+                "C",
+                "D"
+              ],
+              "minterms": [
+                8,
+                12,
+                13,
+                14
+              ],
+              "dontcare": [
+                10,
+                15
+              ]
+            },
+            "form": "sop"
+          },
+          "rubric": "1 = one product term per drawn group (only the variables constant over the group), ORed; the X cells are don’t-cares; 0 = otherwise"
+        },
+        {
+          "id": "b",
+          "prompt": "Map 2: the simplified expression from the groups shown.",
+          "points": 1,
+          "answer_kind": "expr",
+          "config": {
+            "vars": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "label": "F ="
+          },
+          "answer": {
+            "text": "A' + C'D' + BD'"
+          },
+          "check": {
+            "function": {
+              "vars": [
+                "A",
+                "B",
+                "C",
+                "D"
+              ],
+              "minterms": [
+                0,
+                1,
+                4,
+                5,
+                6,
+                8,
+                12,
+                14
+              ],
+              "dontcare": [
+                2,
+                3,
+                7
+              ]
+            },
+            "form": "sop"
+          },
+          "rubric": "1 = one product term per drawn group (only the variables constant over the group), ORed; the X cells are don’t-cares; 0 = otherwise"
+        }
+      ],
+      "answer": "For each group, keep only the variables whose value is the same in every cell of the group (rows AB, columns CD in Gray order 00 01 11 10; the outer edges wrap around).\n\nMap 1: {8,10,12,14} → AD'; {12,13,14,15} → AB → **F = AD' + AB**\n\nMap 2: {0,1,2,3,4,5,6,7} → A'; {0,4,8,12} → C'D'; {4,6,12,14} → BD' → **F = A' + C'D' + BD'**",
+      "rubric": [
+        "1 point per map",
+        "each group gives exactly one product term; a group of 2ᵏ cells drops k variables",
+        "X = don’t care: only used to make groups bigger"
+      ]
+    },
+    {
+      "id": "kmaps-008",
+      "type": "kmap",
+      "points": 2,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "kmap-read",
+        "4var",
+        "dontcare",
+        "weak-spot"
+      ],
+      "prompt": "Given the following K-maps, write the correct simplified expression based on the groups.",
+      "figures": [
+        {
+          "kind": "kmap",
+          "vars": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "cells": {
+            "0": "X",
+            "1": "1",
+            "2": "0",
+            "3": "0",
+            "4": "1",
+            "5": "1",
+            "6": "0",
+            "7": "0",
+            "8": "0",
+            "9": "1",
+            "10": "0",
+            "11": "0",
+            "12": "X",
+            "13": "1",
+            "14": "0",
+            "15": "0"
+          },
+          "groups": [
+            [
+              0,
+              1,
+              4,
+              5
+            ],
+            [
+              1,
+              5,
+              9,
+              13
+            ]
+          ],
+          "show_minterm_numbers": true,
+          "show_cell_terms": false,
+          "caption": "Map 1"
+        },
+        {
+          "kind": "kmap",
+          "vars": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "cells": {
+            "0": "0",
+            "1": "0",
+            "2": "1",
+            "3": "1",
+            "4": "0",
+            "5": "0",
+            "6": "X",
+            "7": "1",
+            "8": "0",
+            "9": "0",
+            "10": "1",
+            "11": "1",
+            "12": "0",
+            "13": "0",
+            "14": "0",
+            "15": "X"
+          },
+          "groups": [
+            [
+              2,
+              3,
+              6,
+              7
+            ],
+            [
+              2,
+              3,
+              10,
+              11
+            ]
+          ],
+          "show_minterm_numbers": true,
+          "show_cell_terms": false,
+          "caption": "Map 2"
+        }
+      ],
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Map 1: the simplified expression from the groups shown.",
+          "points": 1,
+          "answer_kind": "expr",
+          "config": {
+            "vars": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "label": "F ="
+          },
+          "answer": {
+            "text": "A'C' + C'D"
+          },
+          "check": {
+            "function": {
+              "vars": [
+                "A",
+                "B",
+                "C",
+                "D"
+              ],
+              "minterms": [
+                1,
+                4,
+                5,
+                9,
+                13
+              ],
+              "dontcare": [
+                0,
+                12
+              ]
+            },
+            "form": "sop"
+          },
+          "rubric": "1 = one product term per drawn group (only the variables constant over the group), ORed; the X cells are don’t-cares; 0 = otherwise"
+        },
+        {
+          "id": "b",
+          "prompt": "Map 2: the simplified expression from the groups shown.",
+          "points": 1,
+          "answer_kind": "expr",
+          "config": {
+            "vars": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "label": "F ="
+          },
+          "answer": {
+            "text": "A'C + B'C"
+          },
+          "check": {
+            "function": {
+              "vars": [
+                "A",
+                "B",
+                "C",
+                "D"
+              ],
+              "minterms": [
+                2,
+                3,
+                7,
+                10,
+                11
+              ],
+              "dontcare": [
+                6,
+                15
+              ]
+            },
+            "form": "sop"
+          },
+          "rubric": "1 = one product term per drawn group (only the variables constant over the group), ORed; the X cells are don’t-cares; 0 = otherwise"
+        }
+      ],
+      "answer": "For each group, keep only the variables whose value is the same in every cell of the group (rows AB, columns CD in Gray order 00 01 11 10; the outer edges wrap around).\n\nMap 1: {0,1,4,5} → A'C'; {1,5,9,13} → C'D → **F = A'C' + C'D**\n\nMap 2: {2,3,6,7} → A'C; {2,3,10,11} → B'C → **F = A'C + B'C**",
+      "rubric": [
+        "1 point per map",
+        "each group gives exactly one product term; a group of 2ᵏ cells drops k variables",
+        "X = don’t care: only used to make groups bigger"
+      ]
+    },
+    {
+      "id": "kmaps-009",
+      "type": "kmap",
+      "points": 4,
+      "difficulty": 1,
+      "source": "quiz6",
+      "tags": [
+        "kmap",
+        "3var"
+      ],
+      "prompt": "Use a 3-variable K-map to reduce the following functions.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Reduce F(x, y, z) = Σ(1, 2, 3) with a 3-variable K-map.",
+          "points": 2,
+          "answer_kind": "kmap",
+          "config": {
+            "vars": [
+              "x",
+              "y",
+              "z"
+            ],
+            "fill": "student",
+            "expr": true
+          },
+          "answer": {
+            "vars": [
+              "x",
+              "y",
+              "z"
+            ],
+            "cells": {
+              "0": "0",
+              "1": "1",
+              "2": "1",
+              "3": "1",
+              "4": "0",
+              "5": "0",
+              "6": "0",
+              "7": "0"
+            },
+            "groups": [
+              [
+                1,
+                3
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "expr": "x'z + x'y"
+          },
+          "check": {
+            "kmap": {
+              "minterms": [
+                1,
+                2,
+                3
+              ],
+              "dontcare": [],
+              "minimal": true
+            },
+            "function": {
+              "vars": [
+                "x",
+                "y",
+                "z"
+              ],
+              "minterms": [
+                1,
+                2,
+                3
+              ],
+              "dontcare": []
+            },
+            "form": "sop"
+          },
+          "rubric": "2 = map filled correctly, every group a valid prime rectangle, minimal number of groups, and the matching minimal SOP; 1 = correct function but not minimal or one bad group; 0 = wrong function"
+        },
+        {
+          "id": "b",
+          "prompt": "Reduce G(x, y, z) = Σ(0, 2, 3, 7) with a 3-variable K-map.",
+          "points": 2,
+          "answer_kind": "kmap",
+          "config": {
+            "vars": [
+              "x",
+              "y",
+              "z"
+            ],
+            "fill": "student",
+            "expr": true
+          },
+          "answer": {
+            "vars": [
+              "x",
+              "y",
+              "z"
+            ],
+            "cells": {
+              "0": "1",
+              "1": "0",
+              "2": "1",
+              "3": "1",
+              "4": "0",
+              "5": "0",
+              "6": "0",
+              "7": "1"
+            },
+            "groups": [
+              [
+                0,
+                2
+              ],
+              [
+                3,
+                7
+              ]
+            ],
+            "expr": "x'z' + yz"
+          },
+          "check": {
+            "kmap": {
+              "minterms": [
+                0,
+                2,
+                3,
+                7
+              ],
+              "dontcare": [],
+              "minimal": true
+            },
+            "function": {
+              "vars": [
+                "x",
+                "y",
+                "z"
+              ],
+              "minterms": [
+                0,
+                2,
+                3,
+                7
+              ],
+              "dontcare": []
+            },
+            "form": "sop"
+          },
+          "rubric": "2 = map filled correctly, every group a valid prime rectangle, minimal number of groups, and the matching minimal SOP; 1 = correct function but not minimal or one bad group; 0 = wrong function"
+        }
+      ],
+      "answer": "Plot a 1 in each listed cell (X for don’t-cares), make the largest possible rectangles of 1, 2, 4, 8 cells (wrapping around the edges), use as few as possible, and write one product term per group.\n\n**F(x, y, z) = Σ(1, 2, 3)**: groups {1,3}, {2,3} → **F = x'z + x'y**\n\n**G(x, y, z) = Σ(0, 2, 3, 7)**: groups {0,2}, {3,7} → **G = x'z' + yz**",
+      "rubric": [
+        "2 points per function: map + groups (1) and minimal SOP (1)",
+        "a correct but non-minimal expression earns 1 of 2"
+      ]
+    },
+    {
+      "id": "kmaps-010",
+      "type": "kmap",
+      "points": 4,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "kmap",
+        "3var"
+      ],
+      "prompt": "Use a 3-variable K-map to reduce the following functions.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Reduce F(x, y, z) = Σ(0, 1, 4, 6) with a 3-variable K-map.",
+          "points": 2,
+          "answer_kind": "kmap",
+          "config": {
+            "vars": [
+              "x",
+              "y",
+              "z"
+            ],
+            "fill": "student",
+            "expr": true
+          },
+          "answer": {
+            "vars": [
+              "x",
+              "y",
+              "z"
+            ],
+            "cells": {
+              "0": "1",
+              "1": "1",
+              "2": "0",
+              "3": "0",
+              "4": "1",
+              "5": "0",
+              "6": "1",
+              "7": "0"
+            },
+            "groups": [
+              [
+                0,
+                1
+              ],
+              [
+                4,
+                6
+              ]
+            ],
+            "expr": "x'y' + xz'"
+          },
+          "check": {
+            "kmap": {
+              "minterms": [
+                0,
+                1,
+                4,
+                6
+              ],
+              "dontcare": [],
+              "minimal": true
+            },
+            "function": {
+              "vars": [
+                "x",
+                "y",
+                "z"
+              ],
+              "minterms": [
+                0,
+                1,
+                4,
+                6
+              ],
+              "dontcare": []
+            },
+            "form": "sop"
+          },
+          "rubric": "2 = map filled correctly, every group a valid prime rectangle, minimal number of groups, and the matching minimal SOP; 1 = correct function but not minimal or one bad group; 0 = wrong function"
+        },
+        {
+          "id": "b",
+          "prompt": "Reduce G(x, y, z) = Σ(2, 3, 7) with a 3-variable K-map.",
+          "points": 2,
+          "answer_kind": "kmap",
+          "config": {
+            "vars": [
+              "x",
+              "y",
+              "z"
+            ],
+            "fill": "student",
+            "expr": true
+          },
+          "answer": {
+            "vars": [
+              "x",
+              "y",
+              "z"
+            ],
+            "cells": {
+              "0": "0",
+              "1": "0",
+              "2": "1",
+              "3": "1",
+              "4": "0",
+              "5": "0",
+              "6": "0",
+              "7": "1"
+            },
+            "groups": [
+              [
+                2,
+                3
+              ],
+              [
+                3,
+                7
+              ]
+            ],
+            "expr": "x'y + yz"
+          },
+          "check": {
+            "kmap": {
+              "minterms": [
+                2,
+                3,
+                7
+              ],
+              "dontcare": [],
+              "minimal": true
+            },
+            "function": {
+              "vars": [
+                "x",
+                "y",
+                "z"
+              ],
+              "minterms": [
+                2,
+                3,
+                7
+              ],
+              "dontcare": []
+            },
+            "form": "sop"
+          },
+          "rubric": "2 = map filled correctly, every group a valid prime rectangle, minimal number of groups, and the matching minimal SOP; 1 = correct function but not minimal or one bad group; 0 = wrong function"
+        }
+      ],
+      "answer": "Plot a 1 in each listed cell (X for don’t-cares), make the largest possible rectangles of 1, 2, 4, 8 cells (wrapping around the edges), use as few as possible, and write one product term per group.\n\n**F(x, y, z) = Σ(0, 1, 4, 6)**: groups {0,1}, {4,6} → **F = x'y' + xz'**\n\n**G(x, y, z) = Σ(2, 3, 7)**: groups {2,3}, {3,7} → **G = x'y + yz**",
+      "rubric": [
+        "2 points per function: map + groups (1) and minimal SOP (1)",
+        "a correct but non-minimal expression earns 1 of 2"
+      ]
+    },
+    {
+      "id": "kmaps-011",
+      "type": "kmap",
+      "points": 4,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "kmap",
+        "3var"
+      ],
+      "prompt": "Use a 3-variable K-map to reduce the following functions.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Reduce F(x, y, z) = Σ(1, 3, 5, 6) with a 3-variable K-map.",
+          "points": 2,
+          "answer_kind": "kmap",
+          "config": {
+            "vars": [
+              "x",
+              "y",
+              "z"
+            ],
+            "fill": "student",
+            "expr": true
+          },
+          "answer": {
+            "vars": [
+              "x",
+              "y",
+              "z"
+            ],
+            "cells": {
+              "0": "0",
+              "1": "1",
+              "2": "0",
+              "3": "1",
+              "4": "0",
+              "5": "1",
+              "6": "1",
+              "7": "0"
+            },
+            "groups": [
+              [
+                1,
+                3
+              ],
+              [
+                1,
+                5
+              ],
+              [
+                6
+              ]
+            ],
+            "expr": "x'z + y'z + xyz'"
+          },
+          "check": {
+            "kmap": {
+              "minterms": [
+                1,
+                3,
+                5,
+                6
+              ],
+              "dontcare": [],
+              "minimal": true
+            },
+            "function": {
+              "vars": [
+                "x",
+                "y",
+                "z"
+              ],
+              "minterms": [
+                1,
+                3,
+                5,
+                6
+              ],
+              "dontcare": []
+            },
+            "form": "sop"
+          },
+          "rubric": "2 = map filled correctly, every group a valid prime rectangle, minimal number of groups, and the matching minimal SOP; 1 = correct function but not minimal or one bad group; 0 = wrong function"
+        },
+        {
+          "id": "b",
+          "prompt": "Reduce G(x, y, z) = Σ(0, 4, 5, 7) with a 3-variable K-map.",
+          "points": 2,
+          "answer_kind": "kmap",
+          "config": {
+            "vars": [
+              "x",
+              "y",
+              "z"
+            ],
+            "fill": "student",
+            "expr": true
+          },
+          "answer": {
+            "vars": [
+              "x",
+              "y",
+              "z"
+            ],
+            "cells": {
+              "0": "1",
+              "1": "0",
+              "2": "0",
+              "3": "0",
+              "4": "1",
+              "5": "1",
+              "6": "0",
+              "7": "1"
+            },
+            "groups": [
+              [
+                0,
+                4
+              ],
+              [
+                5,
+                7
+              ]
+            ],
+            "expr": "y'z' + xz"
+          },
+          "check": {
+            "kmap": {
+              "minterms": [
+                0,
+                4,
+                5,
+                7
+              ],
+              "dontcare": [],
+              "minimal": true
+            },
+            "function": {
+              "vars": [
+                "x",
+                "y",
+                "z"
+              ],
+              "minterms": [
+                0,
+                4,
+                5,
+                7
+              ],
+              "dontcare": []
+            },
+            "form": "sop"
+          },
+          "rubric": "2 = map filled correctly, every group a valid prime rectangle, minimal number of groups, and the matching minimal SOP; 1 = correct function but not minimal or one bad group; 0 = wrong function"
+        }
+      ],
+      "answer": "Plot a 1 in each listed cell (X for don’t-cares), make the largest possible rectangles of 1, 2, 4, 8 cells (wrapping around the edges), use as few as possible, and write one product term per group.\n\n**F(x, y, z) = Σ(1, 3, 5, 6)**: groups {1,3}, {1,5}, {6} → **F = x'z + y'z + xyz'**\n\n**G(x, y, z) = Σ(0, 4, 5, 7)**: groups {0,4}, {5,7} → **G = y'z' + xz**",
+      "rubric": [
+        "2 points per function: map + groups (1) and minimal SOP (1)",
+        "a correct but non-minimal expression earns 1 of 2"
+      ]
+    },
+    {
+      "id": "kmaps-012",
+      "type": "kmap",
+      "points": 4,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "kmap",
+        "3var"
+      ],
+      "prompt": "Use a 3-variable K-map to reduce the following functions.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Reduce F(x, y, z) = Σ(2, 6, 7) with a 3-variable K-map.",
+          "points": 2,
+          "answer_kind": "kmap",
+          "config": {
+            "vars": [
+              "x",
+              "y",
+              "z"
+            ],
+            "fill": "student",
+            "expr": true
+          },
+          "answer": {
+            "vars": [
+              "x",
+              "y",
+              "z"
+            ],
+            "cells": {
+              "0": "0",
+              "1": "0",
+              "2": "1",
+              "3": "0",
+              "4": "0",
+              "5": "0",
+              "6": "1",
+              "7": "1"
+            },
+            "groups": [
+              [
+                2,
+                6
+              ],
+              [
+                6,
+                7
+              ]
+            ],
+            "expr": "yz' + xy"
+          },
+          "check": {
+            "kmap": {
+              "minterms": [
+                2,
+                6,
+                7
+              ],
+              "dontcare": [],
+              "minimal": true
+            },
+            "function": {
+              "vars": [
+                "x",
+                "y",
+                "z"
+              ],
+              "minterms": [
+                2,
+                6,
+                7
+              ],
+              "dontcare": []
+            },
+            "form": "sop"
+          },
+          "rubric": "2 = map filled correctly, every group a valid prime rectangle, minimal number of groups, and the matching minimal SOP; 1 = correct function but not minimal or one bad group; 0 = wrong function"
+        },
+        {
+          "id": "b",
+          "prompt": "Reduce G(x, y, z) = Σ(0, 1, 2, 3, 6) with a 3-variable K-map.",
+          "points": 2,
+          "answer_kind": "kmap",
+          "config": {
+            "vars": [
+              "x",
+              "y",
+              "z"
+            ],
+            "fill": "student",
+            "expr": true
+          },
+          "answer": {
+            "vars": [
+              "x",
+              "y",
+              "z"
+            ],
+            "cells": {
+              "0": "1",
+              "1": "1",
+              "2": "1",
+              "3": "1",
+              "4": "0",
+              "5": "0",
+              "6": "1",
+              "7": "0"
+            },
+            "groups": [
+              [
+                0,
+                1,
+                2,
+                3
+              ],
+              [
+                2,
+                6
+              ]
+            ],
+            "expr": "x' + yz'"
+          },
+          "check": {
+            "kmap": {
+              "minterms": [
+                0,
+                1,
+                2,
+                3,
+                6
+              ],
+              "dontcare": [],
+              "minimal": true
+            },
+            "function": {
+              "vars": [
+                "x",
+                "y",
+                "z"
+              ],
+              "minterms": [
+                0,
+                1,
+                2,
+                3,
+                6
+              ],
+              "dontcare": []
+            },
+            "form": "sop"
+          },
+          "rubric": "2 = map filled correctly, every group a valid prime rectangle, minimal number of groups, and the matching minimal SOP; 1 = correct function but not minimal or one bad group; 0 = wrong function"
+        }
+      ],
+      "answer": "Plot a 1 in each listed cell (X for don’t-cares), make the largest possible rectangles of 1, 2, 4, 8 cells (wrapping around the edges), use as few as possible, and write one product term per group.\n\n**F(x, y, z) = Σ(2, 6, 7)**: groups {2,6}, {6,7} → **F = yz' + xy**\n\n**G(x, y, z) = Σ(0, 1, 2, 3, 6)**: groups {0,1,2,3}, {2,6} → **G = x' + yz'**",
+      "rubric": [
+        "2 points per function: map + groups (1) and minimal SOP (1)",
+        "a correct but non-minimal expression earns 1 of 2"
+      ]
+    },
+    {
+      "id": "kmaps-013",
+      "type": "kmap",
+      "points": 4,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "kmap",
+        "3var"
+      ],
+      "prompt": "Use a 3-variable K-map to reduce the following functions.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Reduce F(x, y, z) = Σ(0, 2, 5, 7) with a 3-variable K-map.",
+          "points": 2,
+          "answer_kind": "kmap",
+          "config": {
+            "vars": [
+              "x",
+              "y",
+              "z"
+            ],
+            "fill": "student",
+            "expr": true
+          },
+          "answer": {
+            "vars": [
+              "x",
+              "y",
+              "z"
+            ],
+            "cells": {
+              "0": "1",
+              "1": "0",
+              "2": "1",
+              "3": "0",
+              "4": "0",
+              "5": "1",
+              "6": "0",
+              "7": "1"
+            },
+            "groups": [
+              [
+                0,
+                2
+              ],
+              [
+                5,
+                7
+              ]
+            ],
+            "expr": "x'z' + xz"
+          },
+          "check": {
+            "kmap": {
+              "minterms": [
+                0,
+                2,
+                5,
+                7
+              ],
+              "dontcare": [],
+              "minimal": true
+            },
+            "function": {
+              "vars": [
+                "x",
+                "y",
+                "z"
+              ],
+              "minterms": [
+                0,
+                2,
+                5,
+                7
+              ],
+              "dontcare": []
+            },
+            "form": "sop"
+          },
+          "rubric": "2 = map filled correctly, every group a valid prime rectangle, minimal number of groups, and the matching minimal SOP; 1 = correct function but not minimal or one bad group; 0 = wrong function"
+        },
+        {
+          "id": "b",
+          "prompt": "Reduce G(x, y, z) = Σ(1, 4, 5, 6, 7) with a 3-variable K-map.",
+          "points": 2,
+          "answer_kind": "kmap",
+          "config": {
+            "vars": [
+              "x",
+              "y",
+              "z"
+            ],
+            "fill": "student",
+            "expr": true
+          },
+          "answer": {
+            "vars": [
+              "x",
+              "y",
+              "z"
+            ],
+            "cells": {
+              "0": "0",
+              "1": "1",
+              "2": "0",
+              "3": "0",
+              "4": "1",
+              "5": "1",
+              "6": "1",
+              "7": "1"
+            },
+            "groups": [
+              [
+                4,
+                5,
+                6,
+                7
+              ],
+              [
+                1,
+                5
+              ]
+            ],
+            "expr": "x + y'z"
+          },
+          "check": {
+            "kmap": {
+              "minterms": [
+                1,
+                4,
+                5,
+                6,
+                7
+              ],
+              "dontcare": [],
+              "minimal": true
+            },
+            "function": {
+              "vars": [
+                "x",
+                "y",
+                "z"
+              ],
+              "minterms": [
+                1,
+                4,
+                5,
+                6,
+                7
+              ],
+              "dontcare": []
+            },
+            "form": "sop"
+          },
+          "rubric": "2 = map filled correctly, every group a valid prime rectangle, minimal number of groups, and the matching minimal SOP; 1 = correct function but not minimal or one bad group; 0 = wrong function"
+        }
+      ],
+      "answer": "Plot a 1 in each listed cell (X for don’t-cares), make the largest possible rectangles of 1, 2, 4, 8 cells (wrapping around the edges), use as few as possible, and write one product term per group.\n\n**F(x, y, z) = Σ(0, 2, 5, 7)**: groups {0,2}, {5,7} → **F = x'z' + xz**\n\n**G(x, y, z) = Σ(1, 4, 5, 6, 7)**: groups {4,5,6,7}, {1,5} → **G = x + y'z**",
+      "rubric": [
+        "2 points per function: map + groups (1) and minimal SOP (1)",
+        "a correct but non-minimal expression earns 1 of 2"
+      ]
+    },
+    {
+      "id": "kmaps-014",
+      "type": "kmap",
+      "points": 4,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "kmap",
+        "3var"
+      ],
+      "prompt": "Use a 3-variable K-map to reduce the following functions.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Reduce F(x, y, z) = Σ(3, 4, 5) with a 3-variable K-map.",
+          "points": 2,
+          "answer_kind": "kmap",
+          "config": {
+            "vars": [
+              "x",
+              "y",
+              "z"
+            ],
+            "fill": "student",
+            "expr": true
+          },
+          "answer": {
+            "vars": [
+              "x",
+              "y",
+              "z"
+            ],
+            "cells": {
+              "0": "0",
+              "1": "0",
+              "2": "0",
+              "3": "1",
+              "4": "1",
+              "5": "1",
+              "6": "0",
+              "7": "0"
+            },
+            "groups": [
+              [
+                4,
+                5
+              ],
+              [
+                3
+              ]
+            ],
+            "expr": "xy' + x'yz"
+          },
+          "check": {
+            "kmap": {
+              "minterms": [
+                3,
+                4,
+                5
+              ],
+              "dontcare": [],
+              "minimal": true
+            },
+            "function": {
+              "vars": [
+                "x",
+                "y",
+                "z"
+              ],
+              "minterms": [
+                3,
+                4,
+                5
+              ],
+              "dontcare": []
+            },
+            "form": "sop"
+          },
+          "rubric": "2 = map filled correctly, every group a valid prime rectangle, minimal number of groups, and the matching minimal SOP; 1 = correct function but not minimal or one bad group; 0 = wrong function"
+        },
+        {
+          "id": "b",
+          "prompt": "Reduce G(x, y, z) = Σ(0, 1, 3, 7) with a 3-variable K-map.",
+          "points": 2,
+          "answer_kind": "kmap",
+          "config": {
+            "vars": [
+              "x",
+              "y",
+              "z"
+            ],
+            "fill": "student",
+            "expr": true
+          },
+          "answer": {
+            "vars": [
+              "x",
+              "y",
+              "z"
+            ],
+            "cells": {
+              "0": "1",
+              "1": "1",
+              "2": "0",
+              "3": "1",
+              "4": "0",
+              "5": "0",
+              "6": "0",
+              "7": "1"
+            },
+            "groups": [
+              [
+                0,
+                1
+              ],
+              [
+                3,
+                7
+              ]
+            ],
+            "expr": "x'y' + yz"
+          },
+          "check": {
+            "kmap": {
+              "minterms": [
+                0,
+                1,
+                3,
+                7
+              ],
+              "dontcare": [],
+              "minimal": true
+            },
+            "function": {
+              "vars": [
+                "x",
+                "y",
+                "z"
+              ],
+              "minterms": [
+                0,
+                1,
+                3,
+                7
+              ],
+              "dontcare": []
+            },
+            "form": "sop"
+          },
+          "rubric": "2 = map filled correctly, every group a valid prime rectangle, minimal number of groups, and the matching minimal SOP; 1 = correct function but not minimal or one bad group; 0 = wrong function"
+        }
+      ],
+      "answer": "Plot a 1 in each listed cell (X for don’t-cares), make the largest possible rectangles of 1, 2, 4, 8 cells (wrapping around the edges), use as few as possible, and write one product term per group.\n\n**F(x, y, z) = Σ(3, 4, 5)**: groups {4,5}, {3} → **F = xy' + x'yz**\n\n**G(x, y, z) = Σ(0, 1, 3, 7)**: groups {0,1}, {3,7} → **G = x'y' + yz**",
+      "rubric": [
+        "2 points per function: map + groups (1) and minimal SOP (1)",
+        "a correct but non-minimal expression earns 1 of 2"
+      ]
+    },
+    {
+      "id": "kmaps-015",
+      "type": "kmap",
+      "points": 4,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "kmap",
+        "3var"
+      ],
+      "prompt": "Use a 3-variable K-map to reduce the following functions.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Reduce F(x, y, z) = Σ(1, 2, 5, 6) with a 3-variable K-map.",
+          "points": 2,
+          "answer_kind": "kmap",
+          "config": {
+            "vars": [
+              "x",
+              "y",
+              "z"
+            ],
+            "fill": "student",
+            "expr": true
+          },
+          "answer": {
+            "vars": [
+              "x",
+              "y",
+              "z"
+            ],
+            "cells": {
+              "0": "0",
+              "1": "1",
+              "2": "1",
+              "3": "0",
+              "4": "0",
+              "5": "1",
+              "6": "1",
+              "7": "0"
+            },
+            "groups": [
+              [
+                1,
+                5
+              ],
+              [
+                2,
+                6
+              ]
+            ],
+            "expr": "y'z + yz'"
+          },
+          "check": {
+            "kmap": {
+              "minterms": [
+                1,
+                2,
+                5,
+                6
+              ],
+              "dontcare": [],
+              "minimal": true
+            },
+            "function": {
+              "vars": [
+                "x",
+                "y",
+                "z"
+              ],
+              "minterms": [
+                1,
+                2,
+                5,
+                6
+              ],
+              "dontcare": []
+            },
+            "form": "sop"
+          },
+          "rubric": "2 = map filled correctly, every group a valid prime rectangle, minimal number of groups, and the matching minimal SOP; 1 = correct function but not minimal or one bad group; 0 = wrong function"
+        },
+        {
+          "id": "b",
+          "prompt": "Reduce G(x, y, z) = Σ(0, 2, 4, 6, 7) with a 3-variable K-map.",
+          "points": 2,
+          "answer_kind": "kmap",
+          "config": {
+            "vars": [
+              "x",
+              "y",
+              "z"
+            ],
+            "fill": "student",
+            "expr": true
+          },
+          "answer": {
+            "vars": [
+              "x",
+              "y",
+              "z"
+            ],
+            "cells": {
+              "0": "1",
+              "1": "0",
+              "2": "1",
+              "3": "0",
+              "4": "1",
+              "5": "0",
+              "6": "1",
+              "7": "1"
+            },
+            "groups": [
+              [
+                0,
+                2,
+                4,
+                6
+              ],
+              [
+                6,
+                7
+              ]
+            ],
+            "expr": "z' + xy"
+          },
+          "check": {
+            "kmap": {
+              "minterms": [
+                0,
+                2,
+                4,
+                6,
+                7
+              ],
+              "dontcare": [],
+              "minimal": true
+            },
+            "function": {
+              "vars": [
+                "x",
+                "y",
+                "z"
+              ],
+              "minterms": [
+                0,
+                2,
+                4,
+                6,
+                7
+              ],
+              "dontcare": []
+            },
+            "form": "sop"
+          },
+          "rubric": "2 = map filled correctly, every group a valid prime rectangle, minimal number of groups, and the matching minimal SOP; 1 = correct function but not minimal or one bad group; 0 = wrong function"
+        }
+      ],
+      "answer": "Plot a 1 in each listed cell (X for don’t-cares), make the largest possible rectangles of 1, 2, 4, 8 cells (wrapping around the edges), use as few as possible, and write one product term per group.\n\n**F(x, y, z) = Σ(1, 2, 5, 6)**: groups {1,5}, {2,6} → **F = y'z + yz'**\n\n**G(x, y, z) = Σ(0, 2, 4, 6, 7)**: groups {0,2,4,6}, {6,7} → **G = z' + xy**",
+      "rubric": [
+        "2 points per function: map + groups (1) and minimal SOP (1)",
+        "a correct but non-minimal expression earns 1 of 2"
+      ]
+    },
+    {
+      "id": "kmaps-016",
+      "type": "kmap",
+      "points": 4,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "kmap",
+        "3var"
+      ],
+      "prompt": "Use a 3-variable K-map to reduce the following functions.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Reduce F(x, y, z) = Σ(4, 5, 6) with a 3-variable K-map.",
+          "points": 2,
+          "answer_kind": "kmap",
+          "config": {
+            "vars": [
+              "x",
+              "y",
+              "z"
+            ],
+            "fill": "student",
+            "expr": true
+          },
+          "answer": {
+            "vars": [
+              "x",
+              "y",
+              "z"
+            ],
+            "cells": {
+              "0": "0",
+              "1": "0",
+              "2": "0",
+              "3": "0",
+              "4": "1",
+              "5": "1",
+              "6": "1",
+              "7": "0"
+            },
+            "groups": [
+              [
+                4,
+                5
+              ],
+              [
+                4,
+                6
+              ]
+            ],
+            "expr": "xy' + xz'"
+          },
+          "check": {
+            "kmap": {
+              "minterms": [
+                4,
+                5,
+                6
+              ],
+              "dontcare": [],
+              "minimal": true
+            },
+            "function": {
+              "vars": [
+                "x",
+                "y",
+                "z"
+              ],
+              "minterms": [
+                4,
+                5,
+                6
+              ],
+              "dontcare": []
+            },
+            "form": "sop"
+          },
+          "rubric": "2 = map filled correctly, every group a valid prime rectangle, minimal number of groups, and the matching minimal SOP; 1 = correct function but not minimal or one bad group; 0 = wrong function"
+        },
+        {
+          "id": "b",
+          "prompt": "Reduce G(x, y, z) = Σ(1, 3, 4, 6) with a 3-variable K-map.",
+          "points": 2,
+          "answer_kind": "kmap",
+          "config": {
+            "vars": [
+              "x",
+              "y",
+              "z"
+            ],
+            "fill": "student",
+            "expr": true
+          },
+          "answer": {
+            "vars": [
+              "x",
+              "y",
+              "z"
+            ],
+            "cells": {
+              "0": "0",
+              "1": "1",
+              "2": "0",
+              "3": "1",
+              "4": "1",
+              "5": "0",
+              "6": "1",
+              "7": "0"
+            },
+            "groups": [
+              [
+                1,
+                3
+              ],
+              [
+                4,
+                6
+              ]
+            ],
+            "expr": "x'z + xz'"
+          },
+          "check": {
+            "kmap": {
+              "minterms": [
+                1,
+                3,
+                4,
+                6
+              ],
+              "dontcare": [],
+              "minimal": true
+            },
+            "function": {
+              "vars": [
+                "x",
+                "y",
+                "z"
+              ],
+              "minterms": [
+                1,
+                3,
+                4,
+                6
+              ],
+              "dontcare": []
+            },
+            "form": "sop"
+          },
+          "rubric": "2 = map filled correctly, every group a valid prime rectangle, minimal number of groups, and the matching minimal SOP; 1 = correct function but not minimal or one bad group; 0 = wrong function"
+        }
+      ],
+      "answer": "Plot a 1 in each listed cell (X for don’t-cares), make the largest possible rectangles of 1, 2, 4, 8 cells (wrapping around the edges), use as few as possible, and write one product term per group.\n\n**F(x, y, z) = Σ(4, 5, 6)**: groups {4,5}, {4,6} → **F = xy' + xz'**\n\n**G(x, y, z) = Σ(1, 3, 4, 6)**: groups {1,3}, {4,6} → **G = x'z + xz'**",
+      "rubric": [
+        "2 points per function: map + groups (1) and minimal SOP (1)",
+        "a correct but non-minimal expression earns 1 of 2"
+      ]
+    },
+    {
+      "id": "kmaps-017",
+      "type": "kmap",
+      "points": 4,
+      "difficulty": 1,
+      "source": "generated",
+      "tags": [
+        "kmap",
+        "3var"
+      ],
+      "prompt": "Use a 3-variable K-map to reduce the following functions.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Reduce F(x, y, z) = Σ(0, 1, 2, 6) with a 3-variable K-map.",
+          "points": 2,
+          "answer_kind": "kmap",
+          "config": {
+            "vars": [
+              "x",
+              "y",
+              "z"
+            ],
+            "fill": "student",
+            "expr": true
+          },
+          "answer": {
+            "vars": [
+              "x",
+              "y",
+              "z"
+            ],
+            "cells": {
+              "0": "1",
+              "1": "1",
+              "2": "1",
+              "3": "0",
+              "4": "0",
+              "5": "0",
+              "6": "1",
+              "7": "0"
+            },
+            "groups": [
+              [
+                0,
+                1
+              ],
+              [
+                2,
+                6
+              ]
+            ],
+            "expr": "x'y' + yz'"
+          },
+          "check": {
+            "kmap": {
+              "minterms": [
+                0,
+                1,
+                2,
+                6
+              ],
+              "dontcare": [],
+              "minimal": true
+            },
+            "function": {
+              "vars": [
+                "x",
+                "y",
+                "z"
+              ],
+              "minterms": [
+                0,
+                1,
+                2,
+                6
+              ],
+              "dontcare": []
+            },
+            "form": "sop"
+          },
+          "rubric": "2 = map filled correctly, every group a valid prime rectangle, minimal number of groups, and the matching minimal SOP; 1 = correct function but not minimal or one bad group; 0 = wrong function"
+        },
+        {
+          "id": "b",
+          "prompt": "Reduce G(x, y, z) = Σ(3, 5, 6, 7) with a 3-variable K-map.",
+          "points": 2,
+          "answer_kind": "kmap",
+          "config": {
+            "vars": [
+              "x",
+              "y",
+              "z"
+            ],
+            "fill": "student",
+            "expr": true
+          },
+          "answer": {
+            "vars": [
+              "x",
+              "y",
+              "z"
+            ],
+            "cells": {
+              "0": "0",
+              "1": "0",
+              "2": "0",
+              "3": "1",
+              "4": "0",
+              "5": "1",
+              "6": "1",
+              "7": "1"
+            },
+            "groups": [
+              [
+                3,
+                7
+              ],
+              [
+                5,
+                7
+              ],
+              [
+                6,
+                7
+              ]
+            ],
+            "expr": "yz + xz + xy"
+          },
+          "check": {
+            "kmap": {
+              "minterms": [
+                3,
+                5,
+                6,
+                7
+              ],
+              "dontcare": [],
+              "minimal": true
+            },
+            "function": {
+              "vars": [
+                "x",
+                "y",
+                "z"
+              ],
+              "minterms": [
+                3,
+                5,
+                6,
+                7
+              ],
+              "dontcare": []
+            },
+            "form": "sop"
+          },
+          "rubric": "2 = map filled correctly, every group a valid prime rectangle, minimal number of groups, and the matching minimal SOP; 1 = correct function but not minimal or one bad group; 0 = wrong function"
+        }
+      ],
+      "answer": "Plot a 1 in each listed cell (X for don’t-cares), make the largest possible rectangles of 1, 2, 4, 8 cells (wrapping around the edges), use as few as possible, and write one product term per group.\n\n**F(x, y, z) = Σ(0, 1, 2, 6)**: groups {0,1}, {2,6} → **F = x'y' + yz'**\n\n**G(x, y, z) = Σ(3, 5, 6, 7)**: groups {3,7}, {5,7}, {6,7} → **G = yz + xz + xy**",
+      "rubric": [
+        "2 points per function: map + groups (1) and minimal SOP (1)",
+        "a correct but non-minimal expression earns 1 of 2"
+      ]
+    },
+    {
+      "id": "kmaps-018",
+      "type": "kmap",
+      "points": 4,
+      "difficulty": 1,
+      "source": "textbook-3.1",
+      "tags": [
+        "kmap",
+        "3var"
+      ],
+      "prompt": "(Mano 3.1) Simplify the following Boolean functions, using three-variable maps.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Reduce F(x, y, z) = Σ(0, 2, 4, 5) with a 3-variable K-map.",
+          "points": 2,
+          "answer_kind": "kmap",
+          "config": {
+            "vars": [
+              "x",
+              "y",
+              "z"
+            ],
+            "fill": "student",
+            "expr": true
+          },
+          "answer": {
+            "vars": [
+              "x",
+              "y",
+              "z"
+            ],
+            "cells": {
+              "0": "1",
+              "1": "0",
+              "2": "1",
+              "3": "0",
+              "4": "1",
+              "5": "1",
+              "6": "0",
+              "7": "0"
+            },
+            "groups": [
+              [
+                0,
+                2
+              ],
+              [
+                4,
+                5
+              ]
+            ],
+            "expr": "x'z' + xy'"
+          },
+          "check": {
+            "kmap": {
+              "minterms": [
+                0,
+                2,
+                4,
+                5
+              ],
+              "dontcare": [],
+              "minimal": true
+            },
+            "function": {
+              "vars": [
+                "x",
+                "y",
+                "z"
+              ],
+              "minterms": [
+                0,
+                2,
+                4,
+                5
+              ],
+              "dontcare": []
+            },
+            "form": "sop"
+          },
+          "rubric": "2 = map filled correctly, every group a valid prime rectangle, minimal number of groups, and the matching minimal SOP; 1 = correct function but not minimal or one bad group; 0 = wrong function"
+        },
+        {
+          "id": "b",
+          "prompt": "Reduce F(x, y, z) = Σ(0, 2, 4, 5, 6) with a 3-variable K-map.",
+          "points": 2,
+          "answer_kind": "kmap",
+          "config": {
+            "vars": [
+              "x",
+              "y",
+              "z"
+            ],
+            "fill": "student",
+            "expr": true
+          },
+          "answer": {
+            "vars": [
+              "x",
+              "y",
+              "z"
+            ],
+            "cells": {
+              "0": "1",
+              "1": "0",
+              "2": "1",
+              "3": "0",
+              "4": "1",
+              "5": "1",
+              "6": "1",
+              "7": "0"
+            },
+            "groups": [
+              [
+                0,
+                2,
+                4,
+                6
+              ],
+              [
+                4,
+                5
+              ]
+            ],
+            "expr": "z' + xy'"
+          },
+          "check": {
+            "kmap": {
+              "minterms": [
+                0,
+                2,
+                4,
+                5,
+                6
+              ],
+              "dontcare": [],
+              "minimal": true
+            },
+            "function": {
+              "vars": [
+                "x",
+                "y",
+                "z"
+              ],
+              "minterms": [
+                0,
+                2,
+                4,
+                5,
+                6
+              ],
+              "dontcare": []
+            },
+            "form": "sop"
+          },
+          "rubric": "2 = map filled correctly, every group a valid prime rectangle, minimal number of groups, and the matching minimal SOP; 1 = correct function but not minimal or one bad group; 0 = wrong function"
+        }
+      ],
+      "answer": "Plot a 1 in each listed cell (X for don’t-cares), make the largest possible rectangles of 1, 2, 4, 8 cells (wrapping around the edges), use as few as possible, and write one product term per group.\n\n**F(x, y, z) = Σ(0, 2, 4, 5)**: groups {0,2}, {4,5} → **F = x'z' + xy'**\n\n**F(x, y, z) = Σ(0, 2, 4, 5, 6)**: groups {0,2,4,6}, {4,5} → **F = z' + xy'**",
+      "rubric": [
+        "2 points per function: map + groups (1) and minimal SOP (1)",
+        "a correct but non-minimal expression earns 1 of 2"
+      ]
+    },
+    {
+      "id": "kmaps-019",
+      "type": "kmap",
+      "points": 4,
+      "difficulty": 1,
+      "source": "textbook-3.2",
+      "tags": [
+        "kmap",
+        "3var"
+      ],
+      "prompt": "(Mano 3.2) Simplify the following Boolean functions, using three-variable maps.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Reduce F(x, y, z) = Σ(0, 1, 5, 7) with a 3-variable K-map.",
+          "points": 2,
+          "answer_kind": "kmap",
+          "config": {
+            "vars": [
+              "x",
+              "y",
+              "z"
+            ],
+            "fill": "student",
+            "expr": true
+          },
+          "answer": {
+            "vars": [
+              "x",
+              "y",
+              "z"
+            ],
+            "cells": {
+              "0": "1",
+              "1": "1",
+              "2": "0",
+              "3": "0",
+              "4": "0",
+              "5": "1",
+              "6": "0",
+              "7": "1"
+            },
+            "groups": [
+              [
+                0,
+                1
+              ],
+              [
+                5,
+                7
+              ]
+            ],
+            "expr": "x'y' + xz"
+          },
+          "check": {
+            "kmap": {
+              "minterms": [
+                0,
+                1,
+                5,
+                7
+              ],
+              "dontcare": [],
+              "minimal": true
+            },
+            "function": {
+              "vars": [
+                "x",
+                "y",
+                "z"
+              ],
+              "minterms": [
+                0,
+                1,
+                5,
+                7
+              ],
+              "dontcare": []
+            },
+            "form": "sop"
+          },
+          "rubric": "2 = map filled correctly, every group a valid prime rectangle, minimal number of groups, and the matching minimal SOP; 1 = correct function but not minimal or one bad group; 0 = wrong function"
+        },
+        {
+          "id": "b",
+          "prompt": "Reduce F(x, y, z) = Σ(1, 2, 3, 6, 7) with a 3-variable K-map.",
+          "points": 2,
+          "answer_kind": "kmap",
+          "config": {
+            "vars": [
+              "x",
+              "y",
+              "z"
+            ],
+            "fill": "student",
+            "expr": true
+          },
+          "answer": {
+            "vars": [
+              "x",
+              "y",
+              "z"
+            ],
+            "cells": {
+              "0": "0",
+              "1": "1",
+              "2": "1",
+              "3": "1",
+              "4": "0",
+              "5": "0",
+              "6": "1",
+              "7": "1"
+            },
+            "groups": [
+              [
+                2,
+                3,
+                6,
+                7
+              ],
+              [
+                1,
+                3
+              ]
+            ],
+            "expr": "y + x'z"
+          },
+          "check": {
+            "kmap": {
+              "minterms": [
+                1,
+                2,
+                3,
+                6,
+                7
+              ],
+              "dontcare": [],
+              "minimal": true
+            },
+            "function": {
+              "vars": [
+                "x",
+                "y",
+                "z"
+              ],
+              "minterms": [
+                1,
+                2,
+                3,
+                6,
+                7
+              ],
+              "dontcare": []
+            },
+            "form": "sop"
+          },
+          "rubric": "2 = map filled correctly, every group a valid prime rectangle, minimal number of groups, and the matching minimal SOP; 1 = correct function but not minimal or one bad group; 0 = wrong function"
+        }
+      ],
+      "answer": "Plot a 1 in each listed cell (X for don’t-cares), make the largest possible rectangles of 1, 2, 4, 8 cells (wrapping around the edges), use as few as possible, and write one product term per group.\n\n**F(x, y, z) = Σ(0, 1, 5, 7)**: groups {0,1}, {5,7} → **F = x'y' + xz**\n\n**F(x, y, z) = Σ(1, 2, 3, 6, 7)**: groups {2,3,6,7}, {1,3} → **F = y + x'z**",
+      "rubric": [
+        "2 points per function: map + groups (1) and minimal SOP (1)",
+        "a correct but non-minimal expression earns 1 of 2"
+      ]
+    },
+    {
+      "id": "kmaps-020",
+      "type": "kmap",
+      "points": 4,
+      "difficulty": 1,
+      "source": "textbook-3.4",
+      "tags": [
+        "kmap",
+        "4var"
+      ],
+      "prompt": "(Mano 3.4) Simplify the following Boolean functions, using Karnaugh maps.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Reduce F(A, B, C, D) = Σ(4, 6, 7, 15) with a 4-variable K-map.",
+          "points": 2,
+          "answer_kind": "kmap",
+          "config": {
+            "vars": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "fill": "student",
+            "expr": true
+          },
+          "answer": {
+            "vars": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "cells": {
+              "0": "0",
+              "1": "0",
+              "2": "0",
+              "3": "0",
+              "4": "1",
+              "5": "0",
+              "6": "1",
+              "7": "1",
+              "8": "0",
+              "9": "0",
+              "10": "0",
+              "11": "0",
+              "12": "0",
+              "13": "0",
+              "14": "0",
+              "15": "1"
+            },
+            "groups": [
+              [
+                4,
+                6
+              ],
+              [
+                7,
+                15
+              ]
+            ],
+            "expr": "A'BD' + BCD"
+          },
+          "check": {
+            "kmap": {
+              "minterms": [
+                4,
+                6,
+                7,
+                15
+              ],
+              "dontcare": [],
+              "minimal": true
+            },
+            "function": {
+              "vars": [
+                "A",
+                "B",
+                "C",
+                "D"
+              ],
+              "minterms": [
+                4,
+                6,
+                7,
+                15
+              ],
+              "dontcare": []
+            },
+            "form": "sop"
+          },
+          "rubric": "2 = map filled correctly, every group a valid prime rectangle, minimal number of groups, and the matching minimal SOP; 1 = correct function but not minimal or one bad group; 0 = wrong function"
+        },
+        {
+          "id": "b",
+          "prompt": "Reduce F(A, B, C, D) = Σ(3, 7, 11, 13, 14, 15) with a 4-variable K-map.",
+          "points": 2,
+          "answer_kind": "kmap",
+          "config": {
+            "vars": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "fill": "student",
+            "expr": true
+          },
+          "answer": {
+            "vars": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "cells": {
+              "0": "0",
+              "1": "0",
+              "2": "0",
+              "3": "1",
+              "4": "0",
+              "5": "0",
+              "6": "0",
+              "7": "1",
+              "8": "0",
+              "9": "0",
+              "10": "0",
+              "11": "1",
+              "12": "0",
+              "13": "1",
+              "14": "1",
+              "15": "1"
+            },
+            "groups": [
+              [
+                3,
+                7,
+                11,
+                15
+              ],
+              [
+                13,
+                15
+              ],
+              [
+                14,
+                15
+              ]
+            ],
+            "expr": "CD + ABD + ABC"
+          },
+          "check": {
+            "kmap": {
+              "minterms": [
+                3,
+                7,
+                11,
+                13,
+                14,
+                15
+              ],
+              "dontcare": [],
+              "minimal": true
+            },
+            "function": {
+              "vars": [
+                "A",
+                "B",
+                "C",
+                "D"
+              ],
+              "minterms": [
+                3,
+                7,
+                11,
+                13,
+                14,
+                15
+              ],
+              "dontcare": []
+            },
+            "form": "sop"
+          },
+          "rubric": "2 = map filled correctly, every group a valid prime rectangle, minimal number of groups, and the matching minimal SOP; 1 = correct function but not minimal or one bad group; 0 = wrong function"
+        }
+      ],
+      "answer": "Plot a 1 in each listed cell (X for don’t-cares), make the largest possible rectangles of 1, 2, 4, 8 cells (wrapping around the edges), use as few as possible, and write one product term per group.\n\n**F(A, B, C, D) = Σ(4, 6, 7, 15)**: groups {4,6}, {7,15} → **F = A'BD' + BCD**\n\n**F(A, B, C, D) = Σ(3, 7, 11, 13, 14, 15)**: groups {3,7,11,15}, {13,15}, {14,15} → **F = CD + ABD + ABC**",
+      "rubric": [
+        "2 points per function: map + groups (1) and minimal SOP (1)",
+        "a correct but non-minimal expression earns 1 of 2"
+      ]
+    },
+    {
+      "id": "kmaps-021",
+      "type": "kmap",
+      "points": 4,
+      "difficulty": 2,
+      "source": "textbook-3.5",
+      "tags": [
+        "kmap",
+        "4var"
+      ],
+      "prompt": "(Mano 3.5) Simplify the following Boolean functions, using four-variable maps.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Reduce F(w, x, y, z) = Σ(1, 4, 5, 6, 12, 14, 15) with a 4-variable K-map.",
+          "points": 2,
+          "answer_kind": "kmap",
+          "config": {
+            "vars": [
+              "w",
+              "x",
+              "y",
+              "z"
+            ],
+            "fill": "student",
+            "expr": true
+          },
+          "answer": {
+            "vars": [
+              "w",
+              "x",
+              "y",
+              "z"
+            ],
+            "cells": {
+              "0": "0",
+              "1": "1",
+              "2": "0",
+              "3": "0",
+              "4": "1",
+              "5": "1",
+              "6": "1",
+              "7": "0",
+              "8": "0",
+              "9": "0",
+              "10": "0",
+              "11": "0",
+              "12": "1",
+              "13": "0",
+              "14": "1",
+              "15": "1"
+            },
+            "groups": [
+              [
+                4,
+                6,
+                12,
+                14
+              ],
+              [
+                1,
+                5
+              ],
+              [
+                14,
+                15
+              ]
+            ],
+            "expr": "xz' + w'y'z + wxy"
+          },
+          "check": {
+            "kmap": {
+              "minterms": [
+                1,
+                4,
+                5,
+                6,
+                12,
+                14,
+                15
+              ],
+              "dontcare": [],
+              "minimal": true
+            },
+            "function": {
+              "vars": [
+                "w",
+                "x",
+                "y",
+                "z"
+              ],
+              "minterms": [
+                1,
+                4,
+                5,
+                6,
+                12,
+                14,
+                15
+              ],
+              "dontcare": []
+            },
+            "form": "sop"
+          },
+          "rubric": "2 = map filled correctly, every group a valid prime rectangle, minimal number of groups, and the matching minimal SOP; 1 = correct function but not minimal or one bad group; 0 = wrong function"
+        },
+        {
+          "id": "b",
+          "prompt": "Reduce F(A, B, C, D) = Σ(0, 2, 4, 5, 6, 7, 8, 10, 13, 15) with a 4-variable K-map.",
+          "points": 2,
+          "answer_kind": "kmap",
+          "config": {
+            "vars": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "fill": "student",
+            "expr": true
+          },
+          "answer": {
+            "vars": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "cells": {
+              "0": "1",
+              "1": "0",
+              "2": "1",
+              "3": "0",
+              "4": "1",
+              "5": "1",
+              "6": "1",
+              "7": "1",
+              "8": "1",
+              "9": "0",
+              "10": "1",
+              "11": "0",
+              "12": "0",
+              "13": "1",
+              "14": "0",
+              "15": "1"
+            },
+            "groups": [
+              [
+                0,
+                2,
+                8,
+                10
+              ],
+              [
+                4,
+                5,
+                6,
+                7
+              ],
+              [
+                5,
+                7,
+                13,
+                15
+              ]
+            ],
+            "expr": "B'D' + A'B + BD"
+          },
+          "check": {
+            "kmap": {
+              "minterms": [
+                0,
+                2,
+                4,
+                5,
+                6,
+                7,
+                8,
+                10,
+                13,
+                15
+              ],
+              "dontcare": [],
+              "minimal": true
+            },
+            "function": {
+              "vars": [
+                "A",
+                "B",
+                "C",
+                "D"
+              ],
+              "minterms": [
+                0,
+                2,
+                4,
+                5,
+                6,
+                7,
+                8,
+                10,
+                13,
+                15
+              ],
+              "dontcare": []
+            },
+            "form": "sop"
+          },
+          "rubric": "2 = map filled correctly, every group a valid prime rectangle, minimal number of groups, and the matching minimal SOP; 1 = correct function but not minimal or one bad group; 0 = wrong function"
+        }
+      ],
+      "answer": "Plot a 1 in each listed cell (X for don’t-cares), make the largest possible rectangles of 1, 2, 4, 8 cells (wrapping around the edges), use as few as possible, and write one product term per group.\n\n**F(w, x, y, z) = Σ(1, 4, 5, 6, 12, 14, 15)**: groups {4,6,12,14}, {1,5}, {14,15} → **F = xz' + w'y'z + wxy**\n\n**F(A, B, C, D) = Σ(0, 2, 4, 5, 6, 7, 8, 10, 13, 15)**: groups {0,2,8,10}, {4,5,6,7}, {5,7,13,15} → **F = B'D' + A'B + BD** (another minimal grouping exists and is equally correct)",
+      "rubric": [
+        "2 points per function: map + groups (1) and minimal SOP (1)",
+        "a correct but non-minimal expression earns 1 of 2"
+      ]
+    },
+    {
+      "id": "kmaps-022",
+      "type": "kmap",
+      "points": 2,
+      "difficulty": 1,
+      "source": "textbook-3.15",
+      "tags": [
+        "kmap",
+        "dontcare"
+      ],
+      "prompt": "(Mano 3.15a) Simplify the function F together with the don’t-care conditions d.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Reduce F(x, y, z) = Σ(0, 1, 4, 5, 6), d(x, y, z) = Σ(2, 3, 7) with a 3-variable K-map.",
+          "points": 2,
+          "answer_kind": "kmap",
+          "config": {
+            "vars": [
+              "x",
+              "y",
+              "z"
+            ],
+            "fill": "student",
+            "expr": true
+          },
+          "answer": {
+            "vars": [
+              "x",
+              "y",
+              "z"
+            ],
+            "cells": {
+              "0": "1",
+              "1": "1",
+              "2": "X",
+              "3": "X",
+              "4": "1",
+              "5": "1",
+              "6": "1",
+              "7": "X"
+            },
+            "groups": [
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            ],
+            "expr": "1"
+          },
+          "check": {
+            "kmap": {
+              "minterms": [
+                0,
+                1,
+                4,
+                5,
+                6
+              ],
+              "dontcare": [
+                2,
+                3,
+                7
+              ],
+              "minimal": true
+            },
+            "function": {
+              "vars": [
+                "x",
+                "y",
+                "z"
+              ],
+              "minterms": [
+                0,
+                1,
+                4,
+                5,
+                6
+              ],
+              "dontcare": [
+                2,
+                3,
+                7
+              ]
+            },
+            "form": "sop"
+          },
+          "rubric": "2 = map filled correctly, every group a valid prime rectangle, minimal number of groups, and the matching minimal SOP; 1 = correct function but not minimal or one bad group; 0 = wrong function"
+        }
+      ],
+      "answer": "Plot a 1 in each listed cell (X for don’t-cares), make the largest possible rectangles of 1, 2, 4, 8 cells (wrapping around the edges), use as few as possible, and write one product term per group.\n\n**F(x, y, z) = Σ(0, 1, 4, 5, 6), d(x, y, z) = Σ(2, 3, 7)**: groups {0,1,2,3,4,5,6,7} → **F = 1**\n\nEvery cell is a 1 or an X, so one group of all eight cells covers everything: F = 1.",
+      "rubric": [
+        "2 points per function: map + groups (1) and minimal SOP (1)",
+        "a correct but non-minimal expression earns 1 of 2"
+      ]
+    },
+    {
+      "id": "kmaps-023",
+      "type": "kmap",
+      "points": 2,
+      "difficulty": 2,
+      "source": "textbook-3.15",
+      "tags": [
+        "kmap",
+        "4var",
+        "dontcare"
+      ],
+      "prompt": "(Mano 3.15b) Simplify the function F together with the don’t-care conditions d.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Reduce F(A, B, C, D) = Σ(0, 6, 8, 13, 14), d(A, B, C, D) = Σ(2, 4, 10) with a 4-variable K-map.",
+          "points": 2,
+          "answer_kind": "kmap",
+          "config": {
+            "vars": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "fill": "student",
+            "expr": true
+          },
+          "answer": {
+            "vars": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "cells": {
+              "0": "1",
+              "1": "0",
+              "2": "X",
+              "3": "0",
+              "4": "X",
+              "5": "0",
+              "6": "1",
+              "7": "0",
+              "8": "1",
+              "9": "0",
+              "10": "X",
+              "11": "0",
+              "12": "0",
+              "13": "1",
+              "14": "1",
+              "15": "0"
+            },
+            "groups": [
+              [
+                0,
+                2,
+                8,
+                10
+              ],
+              [
+                2,
+                6,
+                10,
+                14
+              ],
+              [
+                13
+              ]
+            ],
+            "expr": "B'D' + CD' + ABC'D"
+          },
+          "check": {
+            "kmap": {
+              "minterms": [
+                0,
+                6,
+                8,
+                13,
+                14
+              ],
+              "dontcare": [
+                2,
+                4,
+                10
+              ],
+              "minimal": true
+            },
+            "function": {
+              "vars": [
+                "A",
+                "B",
+                "C",
+                "D"
+              ],
+              "minterms": [
+                0,
+                6,
+                8,
+                13,
+                14
+              ],
+              "dontcare": [
+                2,
+                4,
+                10
+              ]
+            },
+            "form": "sop"
+          },
+          "rubric": "2 = map filled correctly, every group a valid prime rectangle, minimal number of groups, and the matching minimal SOP; 1 = correct function but not minimal or one bad group; 0 = wrong function"
+        }
+      ],
+      "answer": "Plot a 1 in each listed cell (X for don’t-cares), make the largest possible rectangles of 1, 2, 4, 8 cells (wrapping around the edges), use as few as possible, and write one product term per group.\n\n**F(A, B, C, D) = Σ(0, 6, 8, 13, 14), d(A, B, C, D) = Σ(2, 4, 10)**: groups {0,2,8,10}, {2,6,10,14}, {13} → **F = B'D' + CD' + ABC'D**",
+      "rubric": [
+        "2 points per function: map + groups (1) and minimal SOP (1)",
+        "a correct but non-minimal expression earns 1 of 2"
+      ]
+    },
+    {
+      "id": "kmaps-024",
+      "type": "kmap",
+      "points": 2,
+      "difficulty": 2,
+      "source": "generated",
+      "tags": [
+        "kmap",
+        "4var",
+        "dontcare"
+      ],
+      "prompt": "Simplify F together with its don’t-care conditions d, using a four-variable K-map.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Reduce F(w, x, y, z) = Σ(1, 3, 7, 11, 15), d(w, x, y, z) = Σ(0, 2, 5) with a 4-variable K-map.",
+          "points": 2,
+          "answer_kind": "kmap",
+          "config": {
+            "vars": [
+              "w",
+              "x",
+              "y",
+              "z"
+            ],
+            "fill": "student",
+            "expr": true
+          },
+          "answer": {
+            "vars": [
+              "w",
+              "x",
+              "y",
+              "z"
+            ],
+            "cells": {
+              "0": "X",
+              "1": "1",
+              "2": "X",
+              "3": "1",
+              "4": "0",
+              "5": "X",
+              "6": "0",
+              "7": "1",
+              "8": "0",
+              "9": "0",
+              "10": "0",
+              "11": "1",
+              "12": "0",
+              "13": "0",
+              "14": "0",
+              "15": "1"
+            },
+            "groups": [
+              [
+                0,
+                1,
+                2,
+                3
+              ],
+              [
+                3,
+                7,
+                11,
+                15
+              ]
+            ],
+            "expr": "w'x' + yz"
+          },
+          "check": {
+            "kmap": {
+              "minterms": [
+                1,
+                3,
+                7,
+                11,
+                15
+              ],
+              "dontcare": [
+                0,
+                2,
+                5
+              ],
+              "minimal": true
+            },
+            "function": {
+              "vars": [
+                "w",
+                "x",
+                "y",
+                "z"
+              ],
+              "minterms": [
+                1,
+                3,
+                7,
+                11,
+                15
+              ],
+              "dontcare": [
+                0,
+                2,
+                5
+              ]
+            },
+            "form": "sop"
+          },
+          "rubric": "2 = map filled correctly, every group a valid prime rectangle, minimal number of groups, and the matching minimal SOP; 1 = correct function but not minimal or one bad group; 0 = wrong function"
+        }
+      ],
+      "answer": "Plot a 1 in each listed cell (X for don’t-cares), make the largest possible rectangles of 1, 2, 4, 8 cells (wrapping around the edges), use as few as possible, and write one product term per group.\n\n**F(w, x, y, z) = Σ(1, 3, 7, 11, 15), d(w, x, y, z) = Σ(0, 2, 5)**: groups {0,1,2,3}, {3,7,11,15} → **F = w'x' + yz** (another minimal grouping exists and is equally correct)",
+      "rubric": [
+        "2 points per function: map + groups (1) and minimal SOP (1)",
+        "a correct but non-minimal expression earns 1 of 2"
+      ]
+    },
+    {
+      "id": "kmaps-025",
+      "type": "kmap",
+      "points": 2,
+      "difficulty": 2,
+      "source": "generated",
+      "tags": [
+        "kmap",
+        "4var",
+        "dontcare"
+      ],
+      "prompt": "Simplify F together with its don’t-care conditions d, using a four-variable K-map.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Reduce F(w, x, y, z) = Σ(0, 3, 4, 8, 12, 15), d(w, x, y, z) = Σ(7, 11) with a 4-variable K-map.",
+          "points": 2,
+          "answer_kind": "kmap",
+          "config": {
+            "vars": [
+              "w",
+              "x",
+              "y",
+              "z"
+            ],
+            "fill": "student",
+            "expr": true
+          },
+          "answer": {
+            "vars": [
+              "w",
+              "x",
+              "y",
+              "z"
+            ],
+            "cells": {
+              "0": "1",
+              "1": "0",
+              "2": "0",
+              "3": "1",
+              "4": "1",
+              "5": "0",
+              "6": "0",
+              "7": "X",
+              "8": "1",
+              "9": "0",
+              "10": "0",
+              "11": "X",
+              "12": "1",
+              "13": "0",
+              "14": "0",
+              "15": "1"
+            },
+            "groups": [
+              [
+                0,
+                4,
+                8,
+                12
+              ],
+              [
+                3,
+                7,
+                11,
+                15
+              ]
+            ],
+            "expr": "y'z' + yz"
+          },
+          "check": {
+            "kmap": {
+              "minterms": [
+                0,
+                3,
+                4,
+                8,
+                12,
+                15
+              ],
+              "dontcare": [
+                7,
+                11
+              ],
+              "minimal": true
+            },
+            "function": {
+              "vars": [
+                "w",
+                "x",
+                "y",
+                "z"
+              ],
+              "minterms": [
+                0,
+                3,
+                4,
+                8,
+                12,
+                15
+              ],
+              "dontcare": [
+                7,
+                11
+              ]
+            },
+            "form": "sop"
+          },
+          "rubric": "2 = map filled correctly, every group a valid prime rectangle, minimal number of groups, and the matching minimal SOP; 1 = correct function but not minimal or one bad group; 0 = wrong function"
+        }
+      ],
+      "answer": "Plot a 1 in each listed cell (X for don’t-cares), make the largest possible rectangles of 1, 2, 4, 8 cells (wrapping around the edges), use as few as possible, and write one product term per group.\n\n**F(w, x, y, z) = Σ(0, 3, 4, 8, 12, 15), d(w, x, y, z) = Σ(7, 11)**: groups {0,4,8,12}, {3,7,11,15} → **F = y'z' + yz**",
+      "rubric": [
+        "2 points per function: map + groups (1) and minimal SOP (1)",
+        "a correct but non-minimal expression earns 1 of 2"
+      ]
+    },
+    {
+      "id": "kmaps-026",
+      "type": "kmap",
+      "points": 2,
+      "difficulty": 2,
+      "source": "generated",
+      "tags": [
+        "kmap",
+        "4var",
+        "dontcare"
+      ],
+      "prompt": "Simplify F together with its don’t-care conditions d, using a four-variable K-map.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Reduce F(w, x, y, z) = Σ(5, 6, 7, 12, 13), d(w, x, y, z) = Σ(4, 15) with a 4-variable K-map.",
+          "points": 2,
+          "answer_kind": "kmap",
+          "config": {
+            "vars": [
+              "w",
+              "x",
+              "y",
+              "z"
+            ],
+            "fill": "student",
+            "expr": true
+          },
+          "answer": {
+            "vars": [
+              "w",
+              "x",
+              "y",
+              "z"
+            ],
+            "cells": {
+              "0": "0",
+              "1": "0",
+              "2": "0",
+              "3": "0",
+              "4": "X",
+              "5": "1",
+              "6": "1",
+              "7": "1",
+              "8": "0",
+              "9": "0",
+              "10": "0",
+              "11": "0",
+              "12": "1",
+              "13": "1",
+              "14": "0",
+              "15": "X"
+            },
+            "groups": [
+              [
+                4,
+                5,
+                6,
+                7
+              ],
+              [
+                4,
+                5,
+                12,
+                13
+              ]
+            ],
+            "expr": "w'x + xy'"
+          },
+          "check": {
+            "kmap": {
+              "minterms": [
+                5,
+                6,
+                7,
+                12,
+                13
+              ],
+              "dontcare": [
+                4,
+                15
+              ],
+              "minimal": true
+            },
+            "function": {
+              "vars": [
+                "w",
+                "x",
+                "y",
+                "z"
+              ],
+              "minterms": [
+                5,
+                6,
+                7,
+                12,
+                13
+              ],
+              "dontcare": [
+                4,
+                15
+              ]
+            },
+            "form": "sop"
+          },
+          "rubric": "2 = map filled correctly, every group a valid prime rectangle, minimal number of groups, and the matching minimal SOP; 1 = correct function but not minimal or one bad group; 0 = wrong function"
+        }
+      ],
+      "answer": "Plot a 1 in each listed cell (X for don’t-cares), make the largest possible rectangles of 1, 2, 4, 8 cells (wrapping around the edges), use as few as possible, and write one product term per group.\n\n**F(w, x, y, z) = Σ(5, 6, 7, 12, 13), d(w, x, y, z) = Σ(4, 15)**: groups {4,5,6,7}, {4,5,12,13} → **F = w'x + xy'**",
+      "rubric": [
+        "2 points per function: map + groups (1) and minimal SOP (1)",
+        "a correct but non-minimal expression earns 1 of 2"
+      ]
+    },
+    {
+      "id": "kmaps-027",
+      "type": "kmap",
+      "points": 2,
+      "difficulty": 2,
+      "source": "generated",
+      "tags": [
+        "kmap",
+        "4var",
+        "dontcare"
+      ],
+      "prompt": "Simplify F together with its don’t-care conditions d, using a four-variable K-map.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "Reduce F(w, x, y, z) = Σ(0, 2, 8, 9, 10), d(w, x, y, z) = Σ(1, 11) with a 4-variable K-map.",
+          "points": 2,
+          "answer_kind": "kmap",
+          "config": {
+            "vars": [
+              "w",
+              "x",
+              "y",
+              "z"
+            ],
+            "fill": "student",
+            "expr": true
+          },
+          "answer": {
+            "vars": [
+              "w",
+              "x",
+              "y",
+              "z"
+            ],
+            "cells": {
+              "0": "1",
+              "1": "X",
+              "2": "1",
+              "3": "0",
+              "4": "0",
+              "5": "0",
+              "6": "0",
+              "7": "0",
+              "8": "1",
+              "9": "1",
+              "10": "1",
+              "11": "X",
+              "12": "0",
+              "13": "0",
+              "14": "0",
+              "15": "0"
+            },
+            "groups": [
+              [
+                0,
+                2,
+                8,
+                10
+              ],
+              [
+                8,
+                9,
+                10,
+                11
+              ]
+            ],
+            "expr": "x'z' + wx'"
+          },
+          "check": {
+            "kmap": {
+              "minterms": [
+                0,
+                2,
+                8,
+                9,
+                10
+              ],
+              "dontcare": [
+                1,
+                11
+              ],
+              "minimal": true
+            },
+            "function": {
+              "vars": [
+                "w",
+                "x",
+                "y",
+                "z"
+              ],
+              "minterms": [
+                0,
+                2,
+                8,
+                9,
+                10
+              ],
+              "dontcare": [
+                1,
+                11
+              ]
+            },
+            "form": "sop"
+          },
+          "rubric": "2 = map filled correctly, every group a valid prime rectangle, minimal number of groups, and the matching minimal SOP; 1 = correct function but not minimal or one bad group; 0 = wrong function"
+        }
+      ],
+      "answer": "Plot a 1 in each listed cell (X for don’t-cares), make the largest possible rectangles of 1, 2, 4, 8 cells (wrapping around the edges), use as few as possible, and write one product term per group.\n\n**F(w, x, y, z) = Σ(0, 2, 8, 9, 10), d(w, x, y, z) = Σ(1, 11)**: groups {0,2,8,10}, {8,9,10,11} → **F = x'z' + wx'** (another minimal grouping exists and is equally correct)",
+      "rubric": [
+        "2 points per function: map + groups (1) and minimal SOP (1)",
+        "a correct but non-minimal expression earns 1 of 2"
+      ]
+    },
+    {
+      "id": "kmaps-028",
+      "type": "kmap",
+      "points": 2,
+      "difficulty": 2,
+      "source": "textbook-3.12",
+      "tags": [
+        "kmap",
+        "pos",
+        "4var"
+      ],
+      "prompt": "(Mano 3.12a) Simplify F(A, B, C, D) = Π(1, 3, 5, 7, 13, 15) to a minimal **product of sums**.",
+      "parts": [
+        {
+          "id": "a",
+          "prompt": "F =",
+          "points": 2,
+          "answer_kind": "expr",
+          "config": {
+            "vars": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "label": "F ="
+          },
+          "answer": {
+            "text": "(A + D')(B' + D')"
+          },
+          "check": {
+            "function": {
+              "vars": [
+                "A",
+                "B",
+                "C",
+                "D"
+              ],
+              "minterms": [
+                0,
+                2,
+                4,
+                6,
+                8,
+                9,
+                10,
+                11,
+                12,
+                14
+              ],
+              "dontcare": []
+            },
+            "form": "pos"
+          },
+          "rubric": "2 = minimal POS; 1 = correct but not minimal; 0 = wrong function"
+        }
+      ],
+      "answer": "Mark the 0s (cells 1, 3, 5, 7, 13, 15) and group the 0s: F′ = A′D + BD. Complement (DeMorgan): F = (A + D′)(B′ + D′).",
+      "rubric": [
+        "2 = minimal POS"
+      ]
+    }
+  ]
+}

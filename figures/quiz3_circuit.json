@@ -1,0 +1,109 @@
+{
+ "kind": "circuit",
+ "caption": "Quiz 3 Q6: x and y, y through an inverter, OR -> A",
+ "components": [
+  {
+   "id": "x",
+   "type": "IN",
+   "name": "x",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "id": "y",
+   "type": "IN",
+   "name": "y",
+   "x": 0,
+   "y": 40
+  },
+  {
+   "id": "n1",
+   "type": "NOT",
+   "x": 80,
+   "y": 40
+  },
+  {
+   "id": "g1",
+   "type": "OR",
+   "n": 2,
+   "x": 170,
+   "y": 10
+  },
+  {
+   "id": "A",
+   "type": "OUT",
+   "name": "A",
+   "x": 280,
+   "y": 20
+  }
+ ],
+ "wires": [
+  {
+   "from": "y.out",
+   "to": "n1.in"
+  },
+  {
+   "from": "n1.out",
+   "to": "g1.in1"
+  },
+  {
+   "from": "x.out",
+   "to": "g1.in0"
+  },
+  {
+   "from": "g1.out",
+   "to": "A.in"
+  }
+ ],
+ "meta": {
+  "source": "Quiz 3 Q6 (quiz3_160.pdf and quiz3_160-v2.pdf, both versions): timing diagram for all input combinations in ascending order",
+  "answer": {
+   "A": "x + y'",
+   "truth_table": {
+    "inputs": [
+     "x",
+     "y"
+    ],
+    "outputs": [
+     "A"
+    ],
+    "rows": [
+     [
+      "1"
+     ],
+     [
+      "0"
+     ],
+     [
+      "1"
+     ],
+     [
+      "1"
+     ]
+    ]
+   },
+   "timing": {
+    "signals": [
+     {
+      "name": "x",
+      "wave": "0011"
+     },
+     {
+      "name": "y",
+      "wave": "0101"
+     },
+     {
+      "name": "A",
+      "wave": "1011"
+     }
+    ],
+    "labels": [
+     "00",
+     "01",
+     "10",
+     "11"
+    ]
+   }
+  }
+ }
+}
